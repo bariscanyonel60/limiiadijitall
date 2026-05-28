@@ -1,56 +1,81 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
+import { defaultSiteData } from "@/lib/content";
+import type { HeroContent } from "@/lib/types";
+import { HeroCarousel } from "./HeroCarousel";
 
-export function Hero() {
+type HeroProps = {
+  content?: HeroContent;
+};
+
+export function Hero({ content = defaultSiteData.hero }: HeroProps) {
+  const slides = [
+    {
+      image: content.imageUrl,
+      title: "Sosyal Medya ve İçerik Üretimi",
+      subtitle: "Dijital görünürlüğünüzü artırın",
+      description:
+        "Kreatif içerikler, reels planları ve marka diliyle hedef kitlenizin dikkatini düzenli olarak yakalıyoruz.",
+    },
+    {
+      image:
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80",
+      title: "Performans Odaklı Dijital Pazarlama",
+      subtitle: "Veriyle büyüyen kampanyalar",
+      description:
+        "Reklam, optimizasyon ve dönüşüm odaklı stratejilerle marka yatırımlarınızı daha ölçülebilir hale getiriyoruz.",
+    },
+    {
+      image:
+        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=80",
+      title: "Prodüksiyon ve Marka Hikayesi",
+      subtitle: "Etkileyici görsel anlatım",
+      description:
+        "Fotoğraf, video ve kurgu süreçlerini profesyonel ekip akışıyla yönetip güçlü bir marka algısı oluşturuyoruz.",
+    },
+  ];
+
   return (
     <section
       id="ana-sayfa"
-      className="relative isolate min-h-screen overflow-hidden bg-limia-dark pt-28 text-white"
+      className="relative isolate min-h-screen overflow-hidden bg-[#050010] pt-28 text-white"
     >
-      <Image
-        src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2400&q=85"
-        alt="Profesyonel prodüksiyon kamerası ve set ışıkları"
-        fill
-        priority
-        sizes="100vw"
-        className="absolute inset-0 -z-20 object-cover opacity-45 animate-slow-pan"
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#141414] via-[#242424]/85 to-[#3F403F]/60" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-limia-dark to-transparent" />
+      <HeroCarousel slides={slides} />
 
-      <div className="section-padding mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-12 py-20 lg:grid-cols-[1fr_120px]">
+      <div className="pointer-events-none absolute inset-0 z-1 bg-linear-to-r from-[#0a0a0a]/92 via-[#141414]/40 to-transparent lg:max-w-[55%] lg:via-[#141414]/25" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-1 h-40 bg-linear-to-t from-limia-dark to-transparent" />
+
+      <div className="section-padding relative z-10 mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(280px,42%)]">
         <div className="max-w-4xl animate-fade-in-up">
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.35em] text-primary">
-            Çanakkale Dijital Pazarlama Ajansı
+            {content.eyebrow}
           </p>
           <h1 className="text-balance text-4xl font-bold uppercase leading-[1.05] text-white md:text-6xl lg:text-7xl">
-            Dijitalde Görünür Olun,{" "}
-            <span className="text-primary">Değerinizi Yansıtın.</span>
+            {content.title} <span className="text-primary">{content.highlight}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/78 md:text-lg">
-            Limia Dijital; Çanakkale Sosyal Medya Yönetimi, Çanakkale
-            Gayrimenkul Pazarlama, video prodüksiyon ve yaratıcı içeriklerle
-            markanızın her temas noktasında güçlü bir algı inşa eder.
+            {content.description}
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <a
-              href="#hizmetlerimiz"
+              href={content.primaryButtonHref}
               className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-soft-orange transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary"
             >
-              Hizmetlerimiz
+              {content.primaryButtonLabel}
             </a>
             <a
-              href="#projeler"
+              href={content.secondaryButtonHref}
               className="inline-flex items-center justify-center gap-3 rounded-full border border-white/35 bg-white/5 px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary"
             >
-              Projeleri İncele
+              {content.secondaryButtonLabel}
               <ArrowRight size={18} />
             </a>
           </div>
         </div>
 
-        <div className="hidden justify-self-end lg:flex">
+        <div className="hidden min-h-[320px] lg:block" aria-hidden />
+
+        <div className="hidden justify-self-end lg:absolute lg:right-8 lg:top-1/2 lg:z-20 lg:-translate-y-1/2 lg:flex">
           <div className="flex flex-col items-center gap-4 text-xs font-bold text-white/60">
             <span className="text-primary">01</span>
             <span className="h-20 w-px bg-white/25" />

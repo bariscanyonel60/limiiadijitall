@@ -1,13 +1,12 @@
 import { ArrowRight, Sparkles } from "lucide-react";
+import { defaultSiteData } from "@/lib/content";
+import type { AboutItem } from "@/lib/types";
 
-const aboutParagraphs = [
-  "Limia Dijital, Çanakkale'de yeni nesil tanıtım, reklam ve dijital pazarlama anlayışıyla markaların dijital dünyada daha güçlü görünmesini sağlayan yaratıcı bir dijital ajanstır.",
-  "Dönemsel akımları, popüler içerik formatlarını, sosyal medya trendlerini ve dijital pazarlama dinamiklerini yakından takip ederek; her marka için özgün, modern ve sonuç odaklı çözümler üretiriz. Sosyal medya yönetimi, profesyonel çekim, video prodüksiyon, web tasarımı, marka kimliği ve dijital reklam çalışmalarında markanızın ihtiyacına en uygun hizmet anlayışıyla hareket ederiz.",
-  "Limia Dijital olarak önce müşterimizi dinler, ihtiyacını doğru analiz eder ve hedef kitlesine en uygun dijital iletişim dilini oluştururuz. Her işletmenin farklı bir hikayesi ve farklı bir hedefi olduğuna inanır; bu nedenle her projeye özel, esnek ve etkili çözümler geliştiririz.",
-  "Çanakkale merkezli çalışma anlayışımızla, yerel işletmelerden büyümeyi hedefleyen markalara kadar her ihtiyaca uygun dijital çözümler sunarız. Hızlı, yaratıcı ve çözüm odaklı yaklaşımımızla markanızın dijitalde görünür, güvenilir ve akılda kalıcı olmasına destek oluruz.",
-];
+type AboutProps = {
+  items?: AboutItem[];
+};
 
-export function About() {
+export function About({ items = defaultSiteData.aboutItems }: AboutProps) {
   return (
     <section id="hakkimizda" className="section-padding bg-white py-24">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
@@ -32,16 +31,16 @@ export function About() {
         </div>
 
         <div className="grid gap-5">
-          {aboutParagraphs.map((paragraph, index) => (
+          {items.map((item, index) => (
             <article
-              key={paragraph}
+              key={item.id ?? item.body}
               className="rounded-[1.75rem] border border-limia-dark/10 bg-limia-light/70 px-7 py-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-soft-orange md:px-9 md:py-8"
             >
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
                 0{index + 1}
               </span>
               <p className="mt-5 text-base leading-8 text-limia-dark/75">
-                {paragraph}
+                {item.body}
               </p>
             </article>
           ))}

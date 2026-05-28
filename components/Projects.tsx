@@ -1,40 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { defaultSiteData } from "@/lib/content";
+import type { ProjectItem } from "@/lib/types";
 
-const projects = [
-  {
-    title: "Villa Tanıtım Filmi",
-    category: "Gayrimenkul Tanıtım Filmi",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    title: "Sosyal Medya Yönetimi",
-    category: "Çanakkale Emlak Sosyal Medya",
-    image:
-      "https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    title: "Drone Çekimi",
-    category: "Çanakkale Drone Çekimi",
-    image:
-      "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    title: "İşletme Tanıtım Filmi",
-    category: "Çanakkale Video Çekimi",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    title: "Arsa Tanıtım Çekimi",
-    category: "Çanakkale Gayrimenkul Pazarlama",
-    image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
-  },
-];
+type ProjectsProps = {
+  items?: ProjectItem[];
+};
 
-export function Projects() {
+export function Projects({ items = defaultSiteData.projects }: ProjectsProps) {
   return (
     <section id="projeler" className="section-padding bg-white py-24">
       <div className="mx-auto max-w-7xl">
@@ -56,31 +29,31 @@ export function Projects() {
           </a>
         </div>
 
-        <div className="mt-14 flex gap-6 overflow-x-auto pb-5 [scrollbar-width:thin] lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
-          {projects.map((project) => (
+        <div className="mt-14 flex gap-6 overflow-x-auto pb-5 scrollbar-thin lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
+          {items.map((project) => (
             <article
-              key={project.title}
-              className="group min-w-[280px] transition-all duration-300 hover:-translate-y-2"
+              key={project.id ?? project.title}
+              className="group min-w-[280px] transition-all duration-500 hover:-translate-y-2"
             >
-              <div className="relative h-80 overflow-hidden rounded-[1.75rem] bg-limia-light">
+              <div className="relative h-80 overflow-hidden rounded-[1.75rem] border border-white/30 bg-limia-light shadow-[0_14px_35px_rgba(14,17,28,0.12)]">
                 <Image
-                  src={project.image}
+                  src={project.imageUrl}
                   alt={project.title}
                   fill
                   sizes="(min-width: 1024px) 20vw, 280px"
-                  className="object-cover transition-all duration-300 group-hover:scale-105"
+                  className="object-cover transition-all duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent opacity-70 transition-all duration-300 group-hover:opacity-90" />
-                <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
+                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent opacity-80 transition-all duration-500 group-hover:opacity-95" />
+                <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-md transition-all duration-500 group-hover:bg-white/16">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary/90">
+                    {project.category}
+                  </p>
+                  <h3 className="mt-1 text-lg font-bold text-white">{project.title}</h3>
+                </div>
+                <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-primary transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-primary group-hover:text-white">
                   <ArrowRight size={18} />
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-bold text-limia-dark">
-                {project.title}
-              </h3>
-              <p className="mt-2 text-sm font-bold text-limia-dark/45">
-                {project.category}
-              </p>
             </article>
           ))}
         </div>

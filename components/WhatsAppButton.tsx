@@ -1,3 +1,6 @@
+import { defaultSiteData } from "@/lib/content";
+import type { SiteSettings } from "@/lib/types";
+
 function WhatsAppIcon() {
   return (
     <svg
@@ -25,10 +28,16 @@ function WhatsAppIcon() {
   );
 }
 
-export function WhatsAppButton() {
+type WhatsAppButtonProps = {
+  settings?: SiteSettings;
+};
+
+export function WhatsAppButton({
+  settings = defaultSiteData.settings,
+}: WhatsAppButtonProps) {
   return (
     <a
-      href="https://wa.me/905426400603"
+      href={settings.whatsappUrl}
       target="_blank"
       rel="noreferrer"
       aria-label="WhatsApp ile iletişime geçin"

@@ -1,41 +1,12 @@
 import { ArrowRight } from "lucide-react";
+import { defaultSiteData } from "@/lib/content";
+import type { BlogPost } from "@/lib/types";
 
-const posts = [
-  {
-    tag: "Sosyal Medya",
-    title: "Çanakkale Sosyal Medya Yönetimi ile Yerel Markalar Nasıl Büyür?",
-    excerpt:
-      "Çanakkale Emlak Sosyal Medya stratejileriyle emlak ofisleri, inşaat firmaları ve yerel işletmeler için güven veren içerik planları oluşturuyoruz.",
-    readTime: "4 dk okuma",
-    date: "2026",
-  },
-  {
-    tag: "Dijital Strateji",
-    title: "Çanakkale Dijital Pazarlama Ajansı Seçerken Nelere Bakılmalı?",
-    excerpt:
-      "Google reklamları, kreatif içerik ve dönüşüm odaklı kampanya yapısını tek merkezden yöneten bir ajansla dijital yatırımınız daha ölçülebilir hale gelir.",
-    readTime: "5 dk okuma",
-    date: "2026",
-  },
-  {
-    tag: "Prodüksiyon",
-    title: "Çanakkale Profesyonel Fotoğrafçı ve Çanakkale Video Çekimi Rehberi",
-    excerpt:
-      "Kurumsal tanıtım, villa çekimi, ürün fotoğrafı ve Gayrimenkul Tanıtım Filmi projelerinde doğru çekim planı marka algısını doğrudan güçlendirir.",
-    readTime: "6 dk okuma",
-    date: "2026",
-  },
-  {
-    tag: "Gayrimenkul",
-    title: "Çanakkale Gayrimenkul Pazarlama ve Çanakkale Drone Çekimi",
-    excerpt:
-      "Arsa, tarla, villa ve konut projelerinde havadan görüntüleme; lokasyon, çevre ve yatırım değerini alıcıya daha hızlı anlatır.",
-    readTime: "4 dk okuma",
-    date: "2026",
-  },
-];
+type BlogProps = {
+  posts?: BlogPost[];
+};
 
-export function Blog() {
+export function Blog({ posts = defaultSiteData.blogPosts }: BlogProps) {
   return (
     <section id="blog" className="section-padding bg-limia-light py-24">
       <div className="mx-auto max-w-7xl">
@@ -56,9 +27,10 @@ export function Blog() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {posts.map((post) => (
             <article
-              key={post.title}
-              className="group rounded-4xl border border-limia-dark/10 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-primary/30 hover:shadow-soft-orange"
+              key={post.id ?? post.title}
+              className="group relative overflow-hidden rounded-4xl border border-limia-dark/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-soft-orange"
             >
+              <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-primary/10 blur-2xl transition-all duration-500 group-hover:bg-primary/20" />
               <div className="grid gap-3 text-xs font-bold uppercase tracking-[0.16em] sm:flex sm:flex-wrap sm:items-center">
                 <span className="rounded-full bg-primary/10 px-4 py-2 text-primary">
                   {post.tag}
@@ -74,7 +46,7 @@ export function Blog() {
                   {post.readTime}
                 </span>
               </div>
-              <h3 className="mt-6 text-2xl font-bold leading-tight text-limia-dark">
+              <h3 className="mt-6 text-2xl font-bold leading-tight text-limia-dark transition-colors duration-300 group-hover:text-primary">
                 {post.title}
               </h3>
               <p className="mt-4 text-sm leading-7 text-limia-dark/65">

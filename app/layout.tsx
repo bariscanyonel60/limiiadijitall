@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GlobalLogoLoader } from "@/components/GlobalLogoLoader";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -58,7 +59,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr">
-      <body>{children}</body>
+      <body>
+        <GlobalLogoLoader />
+        {children}
+      </body>
     </html>
   );
 }

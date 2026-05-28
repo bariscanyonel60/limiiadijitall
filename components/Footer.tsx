@@ -1,3 +1,5 @@
+import { defaultSiteData } from "@/lib/content";
+import type { ServiceItem, SiteSettings } from "@/lib/types";
 import { Logo } from "./Logo";
 
 type SocialIconProps = {
@@ -13,16 +15,10 @@ const quickLinks = [
   "İletişim",
 ];
 
-const services = [
-  "Sosyal Medya Yönetimi",
-  "Tanıtım Film Çekimleri ve Kurgusu",
-  "Kurumsal Marka Kimliği Oluşturma",
-  "Bireysel Marka Oluşturma",
-  "Web Sitesi Tasarımı",
-  "Tanıtım Katalogları",
-];
-
-const mediaCreditUrl = "https://bariscanyonel.com";
+type FooterProps = {
+  settings?: SiteSettings;
+  services?: ServiceItem[];
+};
 
 function InstagramIcon({ size = 18 }: SocialIconProps) {
   return (
@@ -79,12 +75,12 @@ const socialLinks = [
   {
     label: "Instagram",
     Icon: InstagramIcon,
-    href: "https://www.instagram.com/limiadijital?igsh=eXhqcWJ5cnJhaTFy",
+    key: "instagram",
   },
   {
     label: "WhatsApp",
     Icon: WhatsAppIcon,
-    href: "https://wa.me/905426400603",
+    key: "whatsapp",
   },
 ];
 
@@ -100,7 +96,10 @@ function toAnchor(label: string) {
     .replaceAll(" ", "-")}`;
 }
 
-export function Footer() {
+export function Footer({
+  settings = defaultSiteData.settings,
+  services = defaultSiteData.services,
+}: FooterProps) {
   return (
     <footer id="iletisim" className="section-padding bg-limia-dark text-white">
       <div className="mx-auto max-w-7xl py-16">
@@ -136,12 +135,12 @@ export function Footer() {
             <h3 className="text-lg font-bold">Hizmetler</h3>
             <ul className="mt-6 grid gap-3">
               {services.map((service) => (
-                <li key={service}>
+                <li key={service.id ?? service.title}>
                   <a
                     href="#hizmetlerimiz"
                     className="text-sm text-white/60 transition-all duration-300 hover:text-primary"
                   >
-                    {service}
+                    {service.title}
                   </a>
                 </li>
               ))}
@@ -152,23 +151,26 @@ export function Footer() {
             <h3 className="text-lg font-bold">İletişim Bilgileri</h3>
             <div className="mt-6 grid gap-3 text-sm text-white/60">
               <a
-                href="https://wa.me/905426400603"
+                href={settings.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="transition-all duration-300 hover:text-primary"
               >
-                WhatsApp: +90 542 640 06 03
+                WhatsApp: {settings.phone}
               </a>
               <a
-                href="mailto:info@limiadijital.com"
+                href={`mailto:${settings.email}`}
                 className="transition-all duration-300 hover:text-primary"
               >
-                info@limiadijital.com
+                {settings.email}
               </a>
-              <p>Türkiye / Çanakkale</p>
+              <p>{settings.location}</p>
             </div>
             <div className="mt-8 flex gap-3">
-              {socialLinks.map(({ label, Icon, href }) => (
+              {socialLinks.map(({ label, Icon, key }) => {
+                const href = key === "instagram" ? settings.instagramUrl : settings.whatsappUrl;
+
+                return (
                 <a
                   key={label}
                   href={href}
@@ -179,7 +181,8 @@ export function Footer() {
                 >
                   <Icon size={18} />
                 </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -208,12 +211,12 @@ export function Footer() {
         <div className="mt-8 rounded-2xl border border-primary/40 bg-primary px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-white shadow-soft-orange">
           Media:{" "}
           <a
-            href={mediaCreditUrl}
+            href={settings.mediaUrl}
             target="_blank"
             rel="noreferrer"
             className="underline decoration-white/60 underline-offset-4 transition-all duration-300 hover:text-limia-dark hover:decoration-limia-dark"
           >
-            BARIŞ CAN YÖNEL
+            {settings.mediaLabel}
           </a>
         </div>
       </div>
