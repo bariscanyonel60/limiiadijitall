@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, TouchEvent } from "react";
+import type { CSSProperties, TouchEvent as ReactTouchEvent } from "react";
 
 type HeroSlide = {
   image: string;
@@ -22,7 +22,7 @@ function useTilt(animationDuration = "150ms") {
   useEffect(() => {
     if (!ref.current) return;
 
-    const unify = (event: MouseEvent | TouchEvent) =>
+    const unify = (event: MouseEvent | globalThis.TouchEvent) =>
       "changedTouches" in event ? event.changedTouches[0] : event;
 
     const state: {
@@ -37,7 +37,7 @@ function useTilt(animationDuration = "150ms") {
       element.style.transition = `transform ${animationDuration} ease-out`;
     };
 
-    const handleMoveEvent = (event: MouseEvent | TouchEvent) => {
+    const handleMoveEvent = (event: MouseEvent | globalThis.TouchEvent) => {
       event.preventDefault();
       if (!state.rect) {
         state.rect = element.getBoundingClientRect();
@@ -158,12 +158,12 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     setSlideIndex((prev) => (prev + 1) % slides.length);
   };
 
-  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
+  const handleTouchStart = (event: ReactTouchEvent<HTMLElement>) => {
     touchStartXRef.current = event.changedTouches[0]?.clientX ?? null;
     touchEndXRef.current = null;
   };
 
-  const handleTouchMove = (event: TouchEvent<HTMLElement>) => {
+  const handleTouchMove = (event: ReactTouchEvent<HTMLElement>) => {
     touchEndXRef.current = event.changedTouches[0]?.clientX ?? null;
   };
 
