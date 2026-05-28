@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GlobalLogoLoader } from "@/components/GlobalLogoLoader";
 import "./globals.css";
 
@@ -62,6 +63,7 @@ export default function RootLayout({
       <body>
         <GlobalLogoLoader />
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
