@@ -74,7 +74,7 @@ export const siteMetadata: Metadata = {
     follow: true,
   },
   verification: {
-    google: "NM76XwWPKdG2eUxZnfF39CoaQkUNQLd-33BdzaFZVI8",
+    google: "dvstxSF7eURa06Fwoq6I4kojNhf6hUKNJQExqbPU-7E",
   },
 };
 
