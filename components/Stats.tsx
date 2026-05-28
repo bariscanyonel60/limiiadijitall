@@ -16,8 +16,18 @@ type StatsProps = {
 
 export function Stats({ items = defaultSiteData.stats }: StatsProps) {
   return (
-    <section className="section-padding bg-white py-10">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 rounded-[2rem] border border-limia-dark/10 bg-white p-4 shadow-[0_24px_80px_rgba(63,64,63,0.08)] sm:grid-cols-2 lg:grid-cols-4">
+    <section
+      aria-labelledby="stats-heading"
+      className="section-padding bg-white py-10"
+    >
+      <div className="mx-auto max-w-7xl">
+        <h2 id="stats-heading" className="sr-only">
+          Limia Dijital başarı istatistikleri
+        </h2>
+        <p className="sr-only">
+          Mutlu marka, video projesi, çekim projesi ve yıllık tecrübe verilerimiz.
+        </p>
+        <div className="grid grid-cols-1 gap-4 rounded-[2rem] border border-limia-dark/10 bg-white p-4 shadow-[0_24px_80px_rgba(63,64,63,0.08)] sm:grid-cols-2 lg:grid-cols-4">
         {items.map(({ id, value, label, iconKey }) => {
           const Icon = statIcons[iconKey] ?? Users;
 
@@ -38,6 +48,7 @@ export function Stats({ items = defaultSiteData.stats }: StatsProps) {
           </div>
           );
         })}
+        </div>
       </div>
     </section>
   );

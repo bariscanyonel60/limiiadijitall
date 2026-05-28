@@ -1,19 +1,11 @@
 import { defaultSiteData } from "@/lib/content";
+import { footerQuickLinkLabels } from "@/lib/navigation";
 import type { ServiceItem, SiteSettings } from "@/lib/types";
 import { Logo } from "./Logo";
 
 type SocialIconProps = {
   size?: number;
 };
-
-const quickLinks = [
-  "Ana Sayfa",
-  "Hakkımızda",
-  "Hizmetlerimiz",
-  "Projeler",
-  "Blog",
-  "İletişim",
-];
 
 type FooterProps = {
   settings?: SiteSettings;
@@ -101,11 +93,18 @@ export function Footer({
   services = defaultSiteData.services,
 }: FooterProps) {
   return (
-    <footer id="iletisim" className="section-padding bg-limia-dark text-white">
+    <footer
+      id="iletisim"
+      aria-labelledby="footer-heading"
+      className="section-padding bg-limia-dark text-white"
+    >
       <div className="mx-auto max-w-7xl py-16">
+        <h2 id="footer-heading" className="sr-only">
+          Site alt bilgisi ve iletişim
+        </h2>
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Logo inverted />
+            <Logo inverted size="lg" />
             <p className="mt-6 max-w-xs text-sm leading-7 text-white/60">
               Çanakkale&apos;de dijital medya, yaratıcı prodüksiyon ve stratejik
               içerik üretimiyle markanızın değerini görünür kılıyoruz.
@@ -118,7 +117,7 @@ export function Footer({
           <div>
             <h3 className="text-lg font-bold">Hızlı Linkler</h3>
             <ul className="mt-6 grid gap-3">
-              {quickLinks.map((link) => (
+              {footerQuickLinkLabels.map((link) => (
                 <li key={link}>
                   <a
                     href={toAnchor(link)}
@@ -194,13 +193,13 @@ export function Footer({
           </p>
           <div className="flex gap-6">
             <a
-              href="#"
+              href="mailto:destek@limiadijital.com?subject=Gizlilik%20Politikası"
               className="transition-all duration-300 hover:text-primary"
             >
               Gizlilik Politikası
             </a>
             <a
-              href="#"
+              href="mailto:destek@limiadijital.com?subject=Kullanım%20Şartları"
               className="transition-all duration-300 hover:text-primary"
             >
               Kullanım Şartları

@@ -77,7 +77,7 @@ public/fonts/Gilroy-Bold.woff2
 ## İletişim
 
 - WhatsApp: +90 542 640 06 03
-- E-posta: info@limiadijital.com
+- E-posta: destek@limiadijital.com
 - Instagram: https://www.instagram.com/limiadijital?igsh=eXhqcWJ5cnJhaTFy
 - Konum: Türkiye / Çanakkale
 

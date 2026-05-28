@@ -24,7 +24,6 @@ const serviceIcons: Record<ServiceItem["iconKey"], LucideIcon> = {
 const highlightedServices = [
   "Web Tasarım",
   "Sosyal Medya Yönetimi",
-  "E-Ticaret Çözümleri",
   "Dijital Pazarlama",
   "Kurumsal Kimlik Tasarımı",
   "SEO",
@@ -56,14 +55,21 @@ export function Services({ items = defaultSiteData.services }: ServicesProps) {
   const featuredRows = [items.slice(0, 3), items.slice(3, 6)].filter((group) => group.length === 3);
 
   return (
-    <section id="hizmetlerimiz" className="section-padding bg-limia-light py-24">
+    <section
+      id="hizmetlerimiz"
+      aria-labelledby="services-heading"
+      className="section-padding bg-limia-light py-24"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-primary">
               Hizmetlerimiz
             </p>
-            <h2 className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl">
+            <h2
+              id="services-heading"
+              className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
+            >
               Markanızı Dijitalde Güçlü, Etkili ve Profesyonel Anlatıyoruz.
             </h2>
           </div>
@@ -104,6 +110,8 @@ export function Services({ items = defaultSiteData.services }: ServicesProps) {
                       key={id ?? title}
                       className={cardClass}
                       style={{ backgroundImage: `url(${imageUrl})` }}
+                      role="img"
+                      aria-label={`${title} hizmet görseli`}
                     >
                       <a href={serviceAnchor} className="services-stack-overlay block">
                         <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white">

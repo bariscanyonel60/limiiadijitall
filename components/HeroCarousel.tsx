@@ -103,13 +103,13 @@ function Slide({
         } as CSSProperties
       }
     >
-      {isPageBackground && (
+      {isPageBackground && isActive && (
         <div className="hero-slide-bg">
           <Image
             src={slide.image}
             alt={slide.title}
             fill
-            priority={isActive}
+            priority
             sizes="100vw"
             className="object-cover"
           />
@@ -121,16 +121,18 @@ function Slide({
           src={slide.image}
           alt={slide.title}
           fill
-          priority={isActive}
+          loading={isActive ? undefined : "lazy"}
           sizes="(min-width: 1024px) 40vw, 88vw"
           className="object-cover"
         />
         <div className="hero-slide-overlay" />
-        <div className="hero-slide-inner">
-          <h2 className="hero-slide-title">{slide.title}</h2>
-          <h3 className="hero-slide-subtitle">{slide.subtitle}</h3>
-          <p className="hero-slide-description">{slide.description}</p>
-        </div>
+        {isActive && (
+          <div className="hero-slide-inner" aria-hidden>
+            <p className="hero-slide-title">{slide.title}</p>
+            <p className="hero-slide-subtitle">{slide.subtitle}</p>
+            <p className="hero-slide-description">{slide.description}</p>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -193,6 +195,8 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
         {[...slides, ...slides, ...slides].map((slide, index) => {
           const offset = slides.length + (slideIndex - index);
+          if (Math.abs(offset) > 2) return null;
+
           return (
             <Slide
               key={`${slide.title}-${index}`}

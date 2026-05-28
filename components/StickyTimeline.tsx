@@ -23,28 +23,41 @@ const timeline = [
 
 export function StickyTimeline() {
   return (
-    <section className="section-padding bg-limia-light py-24">
+    <section
+      id="calisma-akisimiz"
+      aria-labelledby="workflow-heading"
+      className="section-padding bg-limia-light py-24"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.28em] text-primary">
             Çalışma Akışımız
           </p>
-          <h2 className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl">
+          <h2
+            id="workflow-heading"
+            className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
+          >
             Projeleri fikirden performansa kadar uçtan uca yönetiyoruz.
           </h2>
+          <p className="mt-5 text-base leading-8 text-limia-dark/70">
+            Keşiften yayına, optimizasyondan raporlamaya kadar her adımı markanızın
+            hedefleriyle uyumlu şekilde planlıyoruz.
+          </p>
         </div>
 
         <div className="sticky-timeline-grid">
           <div className="sticky-timeline-pin">
             <p className="sticky-timeline-kicker">Workflow</p>
-            <h3>Markanız için hızlı, yaratıcı ve ölçülebilir dijital sistem.</h3>
+            <p className="sticky-timeline-pin-title">
+              Markanız için hızlı, yaratıcı ve ölçülebilir dijital sistem.
+            </p>
           </div>
 
           <div className="space-y-5">
             {timeline.map((item) => (
               <article key={item.step} className="sticky-timeline-card">
                 <span className="sticky-timeline-step">{item.step}</span>
-                <h4 className="sticky-timeline-title">{item.title}</h4>
+                <h3 className="sticky-timeline-title">{item.title}</h3>
                 <p className="sticky-timeline-text">{item.text}</p>
               </article>
             ))}

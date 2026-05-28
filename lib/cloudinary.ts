@@ -1,4 +1,5 @@
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
+import { validateImageUpload } from "@/lib/upload-validation";
 
 function configureCloudinary() {
   if (
@@ -24,6 +25,7 @@ function getFolder(section: string) {
 
 export async function uploadImage(file: File, section: string) {
   configureCloudinary();
+  validateImageUpload(file);
 
   const buffer = Buffer.from(await file.arrayBuffer());
 
@@ -64,5 +66,6 @@ export function getUploadFile(formData: FormData, key = "imageFile") {
     return null;
   }
 
+  validateImageUpload(value);
   return value;
 }

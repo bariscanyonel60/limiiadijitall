@@ -5,20 +5,26 @@ const brands = [
   "İnşaat Projeleri",
   "Yerel İşletmeler",
   "Turizm ve Konaklama",
-  "E-ticaret Girişimleri",
+  "Kurumsal Markalar",
   "Kişisel Markalar",
 ];
 
 export function TrustAndBrands() {
   return (
-    <section className="section-padding bg-limia-light py-20">
+    <section
+      aria-labelledby="ai-heading"
+      className="section-padding bg-limia-light py-20"
+    >
       <div className="mx-auto max-w-7xl rounded-4xl border border-limia-dark/10 bg-white p-8 md:p-12">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-primary">
               Yapay Zeka Destekli Üretim
             </p>
-            <h2 className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl">
+            <h2
+              id="ai-heading"
+              className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
+            >
               Yapay zekayı profesyonel kullanarak daha hızlı, daha tutarlı ve
               daha ölçülebilir içerikler üretiyoruz.
             </h2>

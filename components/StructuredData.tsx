@@ -1,4 +1,6 @@
 import { defaultSiteData } from "@/lib/content";
+import { faqItems } from "@/lib/faq";
+import { siteUrl } from "@/lib/site-url";
 import type { SiteSettings } from "@/lib/types";
 
 type StructuredDataProps = {
@@ -8,13 +10,40 @@ type StructuredDataProps = {
 export function StructuredData({
   settings = defaultSiteData.settings,
 }: StructuredDataProps) {
-  const localBusinessSchema = {
+  const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     name: "Limia Dijital",
-    url: "https://limiadijital.com",
+    url: siteUrl,
+    logo: `${siteUrl}/icons/icon-512.png`,
     email: settings.email,
     telephone: settings.phone,
+    sameAs: [settings.instagramUrl],
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Limia Dijital",
+    url: siteUrl,
+    inLanguage: "tr-TR",
+    publisher: {
+      "@type": "Organization",
+      name: "Limia Dijital",
+    },
+  };
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${siteUrl}/#localbusiness`,
+    name: "Limia Dijital",
+    url: siteUrl,
+    image: `${siteUrl}/og-image.jpg`,
+    logo: `${siteUrl}/icons/icon-512.png`,
+    email: settings.email,
+    telephone: settings.phone,
+    priceRange: "$$",
     areaServed: {
       "@type": "City",
       name: "Çanakkale",
@@ -25,7 +54,7 @@ export function StructuredData({
       addressCountry: "TR",
     },
     description:
-      "Limia Dijital; Çanakkale Sosyal Medya Yönetimi, Çanakkale Dijital Pazarlama Ajansı, Çanakkale Drone Çekimi ve gayrimenkul prodüksiyon hizmetleri sunar.",
+      "Limia Dijital; Çanakkale sosyal medya yönetimi, dijital pazarlama, drone çekimi, video prodüksiyon ve gayrimenkul tanıtım hizmetleri sunar.",
     knowsAbout: [
       "Çanakkale Sosyal Medya Yönetimi",
       "Çanakkale Dijital Pazarlama Ajansı",
@@ -33,24 +62,42 @@ export function StructuredData({
       "Çanakkale Video Çekimi",
       "Çanakkale Gayrimenkul Pazarlama",
       "Çanakkale Drone Çekimi",
-      "Çanakkale Emlak Sosyal Medya",
-      "Gayrimenkul Tanıtım Filmi",
       "Sosyal Medya Yönetimi",
-      "Tanıtım Film Çekimleri ve Kurgusu",
-      "Kurumsal Marka Kimliği Oluşturma",
-      "Bireysel Marka Oluşturma",
+      "Video Prodüksiyon",
       "Web Sitesi Tasarımı",
-      "Tanıtım Katalogları",
     ],
     sameAs: [settings.instagramUrl],
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
+  const schemas = [
+    organizationSchema,
+    websiteSchema,
+    localBusinessSchema,
+    faqSchema,
+  ];
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(localBusinessSchema),
-      }}
-    />
+    <>
+      {schemas.map((schema, index) => (
+        <script
+          key={`${String(schema["@type"])}-${index}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+    </>
   );
 }

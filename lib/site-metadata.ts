@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
+
+const siteName = "Limia Dijital";
+const defaultTitle = "Limia Dijital | Çanakkale Dijital Pazarlama Ajansı ve Prodüksiyon";
+const defaultDescription =
+  "Limia Dijital; Çanakkale sosyal medya yönetimi, gayrimenkul pazarlama, drone çekimi, video prodüksiyon ve web tasarımı ile markanızı dijitalde görünür kılar. Teklif alın.";
+
+export const siteMetadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: {
+    default: defaultTitle,
+    template: `%s | ${siteName}`,
+  },
+  description: defaultDescription,
+  keywords: [
+    "Limia Dijital",
+    "Çanakkale Sosyal Medya Yönetimi",
+    "Çanakkale Dijital Pazarlama Ajansı",
+    "Çanakkale Profesyonel Fotoğrafçı",
+    "Çanakkale Video Çekimi",
+    "Çanakkale Gayrimenkul Pazarlama",
+    "Çanakkale Drone Çekimi",
+    "Çanakkale Emlak Sosyal Medya",
+    "Gayrimenkul Tanıtım Filmi",
+    "Tanıtım Film Çekimleri ve Kurgusu",
+    "Kurumsal Marka Kimliği Oluşturma",
+    "Bireysel Marka Oluşturma",
+    "Web Sitesi Tasarımı",
+    "Tanıtım Katalogları",
+  ],
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  publisher: siteName,
+  alternates: {
+    canonical: siteUrl,
+  },
+  icons: {
+    icon: [
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/icons/favicon-32x32.png",
+  },
+  manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: siteUrl,
+    siteName,
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Limia Dijital logosu",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: ["/og-image.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const siteViewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FF7900",
+} as const;

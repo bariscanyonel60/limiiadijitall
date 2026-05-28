@@ -2,9 +2,15 @@ import Image from "next/image";
 
 type LogoProps = {
   inverted?: boolean;
+  size?: "default" | "lg";
 };
 
-export function Logo({ inverted = false }: LogoProps) {
+const sizeClassName = {
+  default: "h-10 w-auto",
+  lg: "h-14 w-auto sm:h-16",
+} as const;
+
+export function Logo({ inverted = false, size = "default" }: LogoProps) {
   const logoSrc = inverted ? "/beyazseffaflogo.png" : "/renkliseffaf.png";
 
   return (
@@ -16,10 +22,10 @@ export function Logo({ inverted = false }: LogoProps) {
       <Image
         src={logoSrc}
         alt="Limia Dijital logosu"
-        width={180}
-        height={52}
-        priority
-        className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+        width={220}
+        height={64}
+        priority={size === "lg"}
+        className={`object-contain transition-transform duration-300 group-hover:scale-[1.02] ${sizeClassName[size]}`}
       />
     </a>
   );

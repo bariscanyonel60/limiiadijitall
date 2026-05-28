@@ -9,14 +9,21 @@ type ProjectsProps = {
 
 export function Projects({ items = defaultSiteData.projects }: ProjectsProps) {
   return (
-    <section id="projeler" className="section-padding bg-white py-24">
+    <section
+      id="projeler"
+      aria-labelledby="projects-heading"
+      className="section-padding bg-white py-24"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.28em] text-primary">
               Projelerimizden Öne Çıkanlar
             </p>
-            <h2 className="mt-4 max-w-3xl text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl">
+            <h2
+              id="projects-heading"
+              className="mt-4 max-w-3xl text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
+            >
               Çanakkale&apos;de Gerçekleştirdiğimiz Projelerle Fark Yaratıyoruz.
             </h2>
           </div>
@@ -40,6 +47,7 @@ export function Projects({ items = defaultSiteData.projects }: ProjectsProps) {
                   src={project.imageUrl}
                   alt={project.title}
                   fill
+                  loading="lazy"
                   sizes="(min-width: 1024px) 20vw, 280px"
                   className="object-cover transition-all duration-500 group-hover:scale-110"
                 />

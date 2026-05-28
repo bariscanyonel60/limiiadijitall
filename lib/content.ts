@@ -4,7 +4,7 @@ export const defaultSiteData: SiteData = {
   settings: {
     phone: "+90 542 640 06 03",
     whatsappUrl: "https://wa.me/905426400603",
-    email: "info@limiadijital.com",
+    email: "destek@limiadijital.com",
     instagramUrl: "https://www.instagram.com/limiadijital?igsh=eXhqcWJ5cnJhaTFy",
     location: "Türkiye / Çanakkale",
     mediaLabel: "BARIŞ CAN YÖNEL",

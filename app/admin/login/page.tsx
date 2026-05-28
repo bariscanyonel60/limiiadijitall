@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { loginAction } from "../actions";
 
 type LoginPageProps = {
@@ -13,9 +14,14 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="min-h-screen bg-limia-light px-4 py-16 text-limia-dark">
       <div className="mx-auto max-w-md rounded-4xl bg-white p-8 shadow-[0_24px_80px_rgba(63,64,63,0.12)]">
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-primary">
-          Limia Dijital
-        </p>
+        <Image
+          src="/renkliseffaf.png"
+          alt="Limia Dijital"
+          width={220}
+          height={64}
+          priority
+          className="h-auto w-[min(100%,220px)]"
+        />
         <h1 className="mt-4 text-3xl font-bold">Yönetici Girişi</h1>
         <p className="mt-3 text-sm leading-6 text-limia-dark/60">
           İçerikleri düzenlemek için admin bilgileriyle giriş yapın.

@@ -54,7 +54,7 @@ export function ServicesHeadlineCarousel({ items }: ServicesHeadlineCarouselProp
             >
               <article className="services-3d-card">
                 <div className="services-3d-dot" />
-                <h3>{title}</h3>
+                <p className="services-3d-card-title">{title}</p>
                 <p>
                   Markanıza uygun kreatif üretim, strateji ve performans odaklı
                   uygulamalarla bu hizmeti akıcı bir süreçte uçtan uca yönetiyoruz.

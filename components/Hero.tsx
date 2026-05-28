@@ -37,11 +37,12 @@ export function Hero({ content = defaultSiteData.hero }: HeroProps) {
   return (
     <section
       id="ana-sayfa"
+      aria-labelledby="hero-heading"
       className="relative isolate min-h-screen overflow-hidden bg-[#050010] pt-28 text-white"
     >
       <HeroCarousel slides={slides} />
 
-      <div className="pointer-events-none absolute inset-0 z-1 bg-linear-to-r from-[#0a0a0a]/92 via-[#141414]/40 to-transparent lg:max-w-[55%] lg:via-[#141414]/25" />
+      <div className="pointer-events-none absolute inset-0 z-1 bg-[#050010]/88 lg:bg-linear-to-r lg:from-[#0a0a0a]/92 lg:via-[#141414]/30 lg:to-transparent lg:max-w-[55%]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-1 h-40 bg-linear-to-t from-limia-dark to-transparent" />
 
       <div className="section-padding relative z-10 mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(280px,42%)]">
@@ -49,7 +50,10 @@ export function Hero({ content = defaultSiteData.hero }: HeroProps) {
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.35em] text-primary">
             {content.eyebrow}
           </p>
-          <h1 className="text-balance text-4xl font-bold uppercase leading-[1.05] text-white md:text-6xl lg:text-7xl">
+          <h1
+            id="hero-heading"
+            className="text-balance text-4xl font-bold uppercase leading-[1.05] text-white md:text-6xl lg:text-7xl"
+          >
             {content.title} <span className="text-primary">{content.highlight}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/78 md:text-lg">

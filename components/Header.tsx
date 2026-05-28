@@ -4,24 +4,25 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { defaultSiteData } from "@/lib/content";
 import type { SiteSettings } from "@/lib/types";
+import { navLinks } from "@/lib/navigation";
+import { ContactFormModal } from "./ContactFormModal";
+import { useNavLogoLoader } from "./LogoLoaderProvider";
 import { Logo } from "./Logo";
-
-const navLinks = [
-  { label: "Ana Sayfa", href: "#ana-sayfa" },
-  { label: "Hakkımızda", href: "#hakkimizda" },
-  { label: "Hizmetlerimiz", href: "#hizmetlerimiz" },
-  { label: "Projeler", href: "#projeler" },
-  { label: "Blog", href: "#blog" },
-  { label: "İletişim", href: "#iletisim" },
-];
 
 type HeaderProps = {
   settings?: SiteSettings;
 };
 
 export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
+  const { showNavTransition } = useNavLogoLoader();
   const [isOpen, setIsOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#ana-sayfa");
+
+  const openContactForm = () => {
+    setIsContactOpen(true);
+    setIsOpen(false);
+  };
 
   useEffect(() => {
     const sections = navLinks
@@ -66,7 +67,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
     <header className="fixed left-0 top-0 z-50 w-full">
       <div className="section-padding pt-3">
         <div className="mx-auto w-full max-w-[1440px]">
-          <div className="relative grid min-h-16 grid-cols-[auto_1fr_auto] items-center gap-3 rounded-full border border-white/40 bg-slate-900/70 px-4 py-2 text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/35 backdrop-blur-md">
+          <div className="relative grid min-h-[4.5rem] grid-cols-[auto_1fr_auto] items-center gap-3 rounded-full border border-white/40 bg-slate-900/70 px-4 py-2.5 text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/35 backdrop-blur-md">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -77,18 +78,21 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
               >
                 {isOpen ? <X size={19} /> : <Menu size={19} />}
               </button>
-              <div className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5">
-                <Logo />
+              <div className="rounded-full border border-white/25 bg-white/10 px-4 py-2">
+                <Logo size="lg" />
               </div>
             </div>
 
-            <nav className="hidden items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-2 py-1 lg:flex" aria-label="Ana menü">
+            <nav className="hidden max-w-[52vw] items-center justify-center gap-2 overflow-x-auto rounded-full border border-white/25 bg-white/5 px-2 py-1.5 [scrollbar-width:none] xl:max-w-none xl:gap-2.5 2xl:gap-3 lg:flex [&::-webkit-scrollbar]:hidden" aria-label="Ana menü">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setActiveHref(link.href)}
-                  className={`rounded-full px-4 py-2 text-sm font-bold transition-all duration-300 ${
+                  onClick={() => {
+                    showNavTransition();
+                    setActiveHref(link.href);
+                  }}
+                  className={`shrink-0 rounded-full px-3 py-2 text-xs font-bold transition-all duration-300 xl:px-3.5 xl:py-2 xl:text-sm 2xl:px-4 2xl:text-base ${
                     activeHref === link.href
                       ? "bg-white text-[#1e2f5f]! shadow-[0_4px_14px_rgba(15,23,42,0.22)]"
                       : "text-white/90 hover:bg-emerald-300 hover:text-slate-900"
@@ -112,12 +116,13 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
               >
                 {settings.mediaLabel}
               </a>
-              <a
-                href="#iletisim"
+              <button
+                type="button"
+                onClick={openContactForm}
                 className="rounded-full bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#1e2f5f]! shadow-[0_4px_14px_rgba(15,23,42,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-200 hover:text-[#1e2f5f]!"
               >
                 Teklif Al
-              </a>
+              </button>
             </div>
           </div>
 
@@ -132,10 +137,11 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                   key={link.href}
                   href={link.href}
                   onClick={() => {
+                    showNavTransition();
                     setActiveHref(link.href);
                     setIsOpen(false);
                   }}
-                  className={`rounded-2xl px-4 py-3 text-sm font-bold transition-all duration-300 ${
+                  className={`rounded-2xl px-4 py-3 text-base font-bold transition-all duration-300 ${
                     activeHref === link.href
                       ? "bg-white text-[#1e2f5f]!"
                       : "text-white/90 hover:bg-emerald-300 hover:text-slate-900"
@@ -144,12 +150,19 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                   {link.label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={openContactForm}
+                className="mt-2 rounded-2xl bg-white px-4 py-3 text-center text-sm font-extrabold uppercase tracking-[0.16em] text-[#1e2f5f]! transition-all duration-300 hover:bg-emerald-200"
+              >
+                Teklif Al
+              </button>
               <a
                 href={settings.mediaUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="mt-2 rounded-2xl border border-white/35 bg-white/10 px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-slate-900"
+                className="rounded-2xl border border-white/35 bg-white/10 px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-slate-900"
               >
                 Media: {settings.mediaLabel}
               </a>
@@ -157,6 +170,13 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
           </div>
         </div>
       </div>
+
+      <ContactFormModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        whatsappUrl={settings.whatsappUrl}
+        email={settings.email}
+      />
     </header>
   );
 }

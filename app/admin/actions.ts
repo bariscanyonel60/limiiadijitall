@@ -5,7 +5,12 @@ import path from "path";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { adminCookieName, createSessionToken, requireAdmin } from "@/lib/admin-auth";
+import {
+  adminCookieName,
+  createSessionToken,
+  requireAdmin,
+  safeCompareStrings,
+} from "@/lib/admin-auth";
 import { deleteImage, getUploadFile, uploadImage } from "@/lib/cloudinary";
 import { defaultSiteData } from "@/lib/content";
 import { executeQuery, runSqlScript } from "@/lib/db";
@@ -72,7 +77,13 @@ export async function loginAction(formData: FormData) {
   const expectedUsername = process.env.ADMIN_USERNAME ?? "admin";
   const expectedPassword = process.env.ADMIN_PASSWORD;
 
-  if (!expectedPassword || username !== expectedUsername || password !== expectedPassword) {
+  const isValidLogin =
+    typeof expectedPassword === "string" &&
+    expectedPassword.length > 0 &&
+    safeCompareStrings(username, expectedUsername) &&
+    safeCompareStrings(password, expectedPassword);
+
+  if (!isValidLogin) {
     redirect("/admin/login?error=1");
   }
 
