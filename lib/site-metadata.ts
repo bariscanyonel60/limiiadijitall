@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site-url";
 const siteName = "Limia Dijital";
 const defaultTitle = "Limia Dijital | Çanakkale Dijital Pazarlama Ajansı ve Prodüksiyon";
 const defaultDescription =
-  "Limia Dijital; Çanakkale sosyal medya yönetimi, gayrimenkul pazarlama, drone çekimi, video prodüksiyon ve web tasarımı ile markanızı dijitalde görünür kılar. Teklif alın.";
+  "Limia Dijital; Çanakkale sosyal medya yönetimi, gayrimenkul pazarlama, drone çekimi, video prodüksiyon ve web tasarımı ile markanızı dijitalde görünür kılar.";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -72,6 +72,9 @@ export const siteMetadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  verification: {
+    google: "NM76XwWPKdG2eUxZnfF39CoaQkUNQLd-33BdzaFZVI8",
   },
 };
 

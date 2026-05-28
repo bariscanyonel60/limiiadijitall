@@ -15,7 +15,7 @@ export const defaultSiteData: SiteData = {
     title: "Dijitalde Görünür Olun,",
     highlight: "Değerinizi Yansıtın.",
     description:
-      "Limia Dijital; Çanakkale Sosyal Medya Yönetimi, Çanakkale Gayrimenkul Pazarlama, video prodüksiyon ve yaratıcı içeriklerle markanızın her temas noktasında güçlü bir algı inşa eder.",
+      "Dijitalde görünür olun, değerinizi yansıtın. Limia Dijital; Çanakkale sosyal medya yönetimi, gayrimenkul pazarlama, video prodüksiyon ve yaratıcı içeriklerle markanızın her temas noktasında güçlü bir algı inşa eder.",
     primaryButtonLabel: "Hizmetlerimiz",
     primaryButtonHref: "#hizmetlerimiz",
     secondaryButtonLabel: "Projeleri İncele",
@@ -253,6 +253,228 @@ export const defaultSiteData: SiteData = {
         "Arsa, tarla, villa ve konut projelerinde havadan görüntüleme; lokasyon, çevre ve yatırım değerini alıcıya daha hızlı anlatır.",
       readTime: "4 dk okuma",
       date: "2026",
+      isActive: true,
+    },
+  ],
+  heroSlides: [
+    {
+      id: 1,
+      sortOrder: 1,
+      imageUrl:
+        "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1800&q=85",
+      imagePublicId: null,
+      imageAlt: "Profesyonel prodüksiyon kamerası ve set ışıkları",
+      title: "Sosyal Medya ve İçerik Üretimi",
+      subtitle: "Dijital görünürlüğünüzü artırın",
+      description:
+        "Kreatif içerikler, reels planları ve marka diliyle hedef kitlenizin dikkatini düzenli olarak yakalıyoruz.",
+      isActive: true,
+    },
+    {
+      id: 2,
+      sortOrder: 2,
+      imageUrl:
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80",
+      imagePublicId: null,
+      imageAlt: "Dijital pazarlama analiz ekranı",
+      title: "Performans Odaklı Dijital Pazarlama",
+      subtitle: "Veriyle büyüyen kampanyalar",
+      description:
+        "Reklam, optimizasyon ve dönüşüm odaklı stratejilerle marka yatırımlarınızı daha ölçülebilir hale getiriyoruz.",
+      isActive: true,
+    },
+    {
+      id: 3,
+      sortOrder: 3,
+      imageUrl:
+        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=80",
+      imagePublicId: null,
+      imageAlt: "Prodüksiyon ve ekip çalışması",
+      title: "Prodüksiyon ve Marka Hikayesi",
+      subtitle: "Etkileyici görsel anlatım",
+      description:
+        "Fotoğraf, video ve kurgu süreçlerini profesyonel ekip akışıyla yönetip güçlü bir marka algısı oluşturuyoruz.",
+      isActive: true,
+    },
+  ],
+  sections: {
+    faq: {
+      eyebrow: "SSS",
+      heading: "Sıkça Sorulan Sorular",
+      description:
+        "Çanakkale ve çevre ilçelerde sosyal medya danışmanlığı, web tasarımı, gayrimenkul tanıtımı, drone çekimi ve yerel SEO hizmetlerimizle ilgili en çok merak edilen soruların yanıtlarını aşağıda bulabilirsiniz.",
+    },
+    references: {
+      eyebrow: "Referanslar",
+      heading: "Birlikte Çalıştığımız Markaların Deneyimleri",
+      description:
+        "Çanakkale ve çevresinde farklı sektörlerde yürüttüğümüz dijital ve prodüksiyon projelerinden geri bildirimler.",
+    },
+    gallery: {
+      eyebrow: "Galeri",
+      heading: "Prodüksiyon ve Dijital Çalışmalarımızdan Seçilmiş Kareler",
+      description:
+        "Gayrimenkul, marka tanıtımı, sosyal medya ve kurumsal prodüksiyon projelerimizden öne çıkan görselleri inceleyin.",
+    },
+    about: {
+      eyebrow: "Hakkımızda",
+      heading: "Çanakkale'de markalara yaratıcı ve sonuç odaklı dijital güç katıyoruz.",
+      description:
+        "Sosyal medya, prodüksiyon ve dijital pazarlama süreçlerinde markanızın görünürlüğünü ve güven algısını birlikte güçlendiriyoruz.",
+    },
+  },
+  galleryItems: [
+    {
+      id: 1,
+      sortOrder: 1,
+      title: "Villa Çekimi",
+      category: "Gayrimenkul Prodüksiyon",
+      imageUrl:
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 2,
+      sortOrder: 2,
+      title: "Kurumsal Tanıtım",
+      category: "Video Prodüksiyon",
+      imageUrl:
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 3,
+      sortOrder: 3,
+      title: "Sosyal Medya Kreatif",
+      category: "İçerik Üretimi",
+      imageUrl:
+        "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 4,
+      sortOrder: 4,
+      title: "Ürün Fotoğrafçılığı",
+      category: "Stüdyo Çekimi",
+      imageUrl:
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+  ],
+  references: [
+    {
+      id: 1,
+      sortOrder: 1,
+      client: "Gayrimenkul Danışmanlığı",
+      sector: "Emlak & Gayrimenkul",
+      quote:
+        "Villa ve arsa tanıtım çekimlerimizde Limia Dijital ekibi hem hızlı hem de çok profesyonel bir süreç yönetti. Sosyal medya dönüşümlerimiz belirgin şekilde arttı.",
+      rating: 5,
+      isActive: true,
+    },
+    {
+      id: 2,
+      sortOrder: 2,
+      client: "Yerel İşletme",
+      sector: "Hizmet Sektörü",
+      quote:
+        "Marka kimliğimizden sosyal medya yönetimine kadar tüm dijital süreci tek elden çözdüler. İletişim dili ve görsel kalite tam istediğimiz seviyede.",
+      rating: 5,
+      isActive: true,
+    },
+    {
+      id: 3,
+      sortOrder: 3,
+      client: "İnşaat & Proje Geliştirme",
+      sector: "İnşaat",
+      quote:
+        "Proje tanıtım filmleri ve drone çekimleri sayesinde satış süreçlerimizde müşterilere çok daha güçlü bir ilk izlenim sunabiliyoruz.",
+      rating: 5,
+      isActive: true,
+    },
+    {
+      id: 4,
+      sortOrder: 4,
+      client: "Kişisel Marka",
+      sector: "Bireysel Danışmanlık",
+      quote:
+        "Portföy çekimleri, web sitesi ve sosyal medya içerikleriyle dijitalde çok daha güvenilir bir algı oluşturduk. Süreç boyunca her adımda yanımızdalar.",
+      rating: 5,
+      isActive: true,
+    },
+  ],
+  partnerSectors: [
+    { id: 1, sortOrder: 1, label: "Gayrimenkul Markaları", isActive: true },
+    { id: 2, sortOrder: 2, label: "İnşaat Projeleri", isActive: true },
+    { id: 3, sortOrder: 3, label: "Yerel İşletmeler", isActive: true },
+    { id: 4, sortOrder: 4, label: "Turizm ve Konaklama", isActive: true },
+    { id: 5, sortOrder: 5, label: "Kurumsal Markalar", isActive: true },
+    { id: 6, sortOrder: 6, label: "Kişisel Markalar", isActive: true },
+  ],
+  faqItems: [
+    {
+      id: 1,
+      sortOrder: 1,
+      question:
+        "Çanakkale ve çevre ilçelerinde sosyal medya danışmanlığı hizmetiniz neleri kapsıyor?",
+      answer:
+        "Limia Dijital olarak Çanakkale merkez başta olmak üzere Biga, Çan, Gelibolu, Ezine gibi tüm çevre ilçelerdeki işletmeler için kapsamlı sosyal medya yönetimi sunuyoruz. Markanızın hedef kitlesine uygun stratejiler oluşturuyor, profesyonel içerik üretimi, düzenli paylaşım, topluluk yönetimi ve hedef kitle odaklı sponsorlu reklam (Meta Ads) kampanyaları ile dijital görünürlüğünüzü artırıyoruz.",
+      isActive: true,
+    },
+    {
+      id: 2,
+      sortOrder: 2,
+      question: "İşletmem için nasıl bir web sitesi yaptırabilirim?",
+      answer:
+        "İşletmenizin ihtiyaçlarına özel, mobil cihazlarla tam uyumlu (responsive), hızlı açılan ve SEO altyapısı güçlü modern web siteleri geliştiriyoruz. Kurumsal tanıtım sitelerinden, gelişmiş listeleme altyapılarına kadar markanızı dijital dünyada en iyi şekilde temsil edecek, güncel yazılım teknolojileriyle desteklenen web tasarım çözümleri sunuyoruz.",
+      isActive: true,
+    },
+    {
+      id: 3,
+      sortOrder: 3,
+      question:
+        "Gayrimenkul tanıtımı ve drone çekimi hizmetleriniz emlak satışlarını nasıl etkiler?",
+      answer:
+        "Profesyonel gayrimenkul çekimleri ve yüksek çözünürlüklü (4K) drone çekimleri, ilanlarınızın potansiyel alıcılar üzerinde çok daha etkileyici ve güven verici bir ilk izlenim bırakmasını sağlar. Çanakkale ve çevresindeki emlak projelerinizin, arazilerinizin ve villalarınızın havadan ve karadan profesyonel tanıtım videolarını hazırlayarak, satış sürecinizi hızlandırıyor ve portföyünüzün değerini ön plana çıkarıyoruz.",
+      isActive: true,
+    },
+    {
+      id: 4,
+      sortOrder: 4,
+      question:
+        "Sadece Çanakkale merkeze mi hizmet veriyorsunuz, çevre ilçelerdeki projelere de geliyor musunuz?",
+      answer:
+        "Hizmet ağımız Çanakkale merkez ile sınırlı değildir. İl sınırı içerisindeki tüm çevre ilçelere (Biga, Çan, Gelibolu, Ayvacık, Bayramiç vb.) web tasarım, sosyal medya danışmanlığı ve özellikle sahada fiziki çalışma gerektiren drone ile gayrimenkul ve mekan çekimi hizmetlerimizi kesintisiz olarak ulaştırıyoruz.",
+      isActive: true,
+    },
+    {
+      id: 5,
+      sortOrder: 5,
+      question:
+        "Emlak ofisleri ve gayrimenkul danışmanları için özel dijital pazarlama çalışmalarınız var mı?",
+      answer:
+        "Evet, özellikle gayrimenkul sektörünün dinamiklerine uygun özelleştirilmiş çözümlerimiz bulunmaktadır. Gayrimenkul portföylerinin drone ile detaylı görüntülenmesi, emlak ilanlarının sosyal medyada doğru alıcı kitlesine sponsorlu reklamlarla ulaştırılması ve emlak ofisine özel, hızlı çalışan web sitelerinin kurulumunu entegre bir şekilde sunuyoruz.",
+      isActive: true,
+    },
+    {
+      id: 6,
+      sortOrder: 6,
+      question: "Dijital pazarlama ve çekim hizmetlerinizin fiyatları nasıl belirleniyor?",
+      answer:
+        "Fiyatlandırmamız; markanızın hedeflerine, projenin kapsamına ve tercih ettiğiniz hizmet paketlerine (örneğin sadece sosyal medya yönetimi veya web sitesi + drone çekimi entegre paketi) göre değişiklik göstermektedir. İşletmenize en uygun dijital çözümü belirlemek ve bütçe dostu bir teklif sunmak için bizimle iletişime geçerek ücretsiz bir ön görüşme planlayabilirsiniz.",
+      isActive: true,
+    },
+    {
+      id: 7,
+      sortOrder: 7,
+      question:
+        "Web sitemin Çanakkale bölgesel aramalarında (Google) üst sıralarda çıkması için çalışmalar yapıyor musunuz?",
+      answer:
+        "Kesinlikle. Geliştirdiğimiz tüm web sitelerinde temel SEO (Arama Motoru Optimizasyonu) kurallarını titizlikle uyguluyoruz. Çanakkale'deki potansiyel müşterileriniz yerel aramalar yaptığında (örneğin; \"Çanakkale inşaat firması\", \"Çanakkale emlak\" veya \"Çanakkale butik otel\") web sitenizin Google'da organik olarak üst sıralarda yer alması için gerekli teknik altyapıyı, hız optimizasyonunu ve içerik düzenlemelerini sağlıyoruz.",
       isActive: true,
     },
   ],

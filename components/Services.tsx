@@ -10,6 +10,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { defaultSiteData } from "@/lib/content";
 import type { ServiceItem } from "@/lib/types";
+import { toServiceAnchor } from "@/lib/anchors";
 import { ServicesHeadlineCarousel } from "./ServicesHeadlineCarousel";
 
 const serviceIcons: Record<ServiceItem["iconKey"], LucideIcon> = {
@@ -37,19 +38,6 @@ const highlightedServices = [
 type ServicesProps = {
   items?: ServiceItem[];
 };
-
-function toServiceAnchor(value: string) {
-  return `service-${value
-    .toLocaleLowerCase("tr-TR")
-    .replaceAll("ı", "i")
-    .replaceAll("ğ", "g")
-    .replaceAll("ü", "u")
-    .replaceAll("ş", "s")
-    .replaceAll("ö", "o")
-    .replaceAll("ç", "c")
-    .replaceAll(/[^\w\s-]/g, "")
-    .replaceAll(" ", "-")}`;
-}
 
 export function Services({ items = defaultSiteData.services }: ServicesProps) {
   const featuredRows = [items.slice(0, 3), items.slice(3, 6)].filter((group) => group.length === 3);
@@ -85,7 +73,7 @@ export function Services({ items = defaultSiteData.services }: ServicesProps) {
               href="#iletisim"
               className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-primary transition-all duration-300 hover:gap-4 hover:text-limia-dark"
             >
-              Tüm Hizmetler
+              İletişim
               <ArrowRight size={18} />
             </a>
           </div>
@@ -113,13 +101,21 @@ export function Services({ items = defaultSiteData.services }: ServicesProps) {
                       role="img"
                       aria-label={`${title} hizmet görseli`}
                     >
-                      <a href={serviceAnchor} className="services-stack-overlay block">
+                      <div className="services-stack-overlay">
                         <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white">
                           <Icon size={20} />
                         </span>
-                        <h3 className="services-stack-title">{title}</h3>
+                        <p className="services-stack-title">{title}</p>
                         <p className="services-stack-description">{shortDescription}</p>
-                      </a>
+                        <a
+                          href={serviceAnchor}
+                          className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.16em] text-primary"
+                          aria-label={`${title} hizmet detayına git`}
+                        >
+                          Detay
+                          <ArrowRight size={14} />
+                        </a>
+                      </div>
                     </article>
                   );
                 })}

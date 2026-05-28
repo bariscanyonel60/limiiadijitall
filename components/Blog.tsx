@@ -53,17 +53,18 @@ export function Blog({ posts = defaultSiteData.blogPosts }: BlogProps) {
                   {post.readTime}
                 </span>
               </div>
-              <h3 className="mt-6 text-2xl font-bold leading-tight text-limia-dark transition-colors duration-300 group-hover:text-primary">
+              <p className="mt-6 text-2xl font-bold leading-tight text-limia-dark transition-colors duration-300 group-hover:text-primary">
                 {post.title}
-              </h3>
+              </p>
               <p className="mt-4 text-sm leading-7 text-limia-dark/65">
                 {post.excerpt}
               </p>
               <a
                 href="#iletisim"
                 className="mt-7 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-primary transition-all duration-300 hover:gap-4 hover:text-limia-dark"
+                aria-label={`${post.title} için iletişime geç`}
               >
-                Detaylı Bilgi Al
+                {post.tag} — İletişim
                 <ArrowRight size={18} />
               </a>
             </article>

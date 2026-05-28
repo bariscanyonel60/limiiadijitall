@@ -56,7 +56,7 @@ export function Projects({ items = defaultSiteData.projects }: ProjectsProps) {
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary/90">
                     {project.category}
                   </p>
-                  <h3 className="mt-1 text-lg font-bold text-white">{project.title}</h3>
+                  <p className="mt-1 text-lg font-bold text-white">{project.title}</p>
                 </div>
                 <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-primary transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-primary group-hover:text-white">
                   <ArrowRight size={18} />

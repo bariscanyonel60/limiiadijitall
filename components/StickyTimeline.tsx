@@ -57,7 +57,7 @@ export function StickyTimeline() {
             {timeline.map((item) => (
               <article key={item.step} className="sticky-timeline-card">
                 <span className="sticky-timeline-step">{item.step}</span>
-                <h3 className="sticky-timeline-title">{item.title}</h3>
+                <p className="sticky-timeline-title">{item.title}</p>
                 <p className="sticky-timeline-text">{item.text}</p>
               </article>
             ))}

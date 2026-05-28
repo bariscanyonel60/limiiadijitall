@@ -1,38 +1,24 @@
 import { ArrowRight } from "lucide-react";
 import { defaultSiteData } from "@/lib/content";
-import type { HeroContent } from "@/lib/types";
+import type { HeroContent, HeroSlide } from "@/lib/types";
 import { HeroCarousel } from "./HeroCarousel";
 
 type HeroProps = {
   content?: HeroContent;
+  slides?: HeroSlide[];
 };
 
-export function Hero({ content = defaultSiteData.hero }: HeroProps) {
-  const slides = [
-    {
-      image: content.imageUrl,
-      title: "Sosyal Medya ve İçerik Üretimi",
-      subtitle: "Dijital görünürlüğünüzü artırın",
-      description:
-        "Kreatif içerikler, reels planları ve marka diliyle hedef kitlenizin dikkatini düzenli olarak yakalıyoruz.",
-    },
-    {
-      image:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80",
-      title: "Performans Odaklı Dijital Pazarlama",
-      subtitle: "Veriyle büyüyen kampanyalar",
-      description:
-        "Reklam, optimizasyon ve dönüşüm odaklı stratejilerle marka yatırımlarınızı daha ölçülebilir hale getiriyoruz.",
-    },
-    {
-      image:
-        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=80",
-      title: "Prodüksiyon ve Marka Hikayesi",
-      subtitle: "Etkileyici görsel anlatım",
-      description:
-        "Fotoğraf, video ve kurgu süreçlerini profesyonel ekip akışıyla yönetip güçlü bir marka algısı oluşturuyoruz.",
-    },
-  ];
+export function Hero({
+  content = defaultSiteData.hero,
+  slides: heroSlides = defaultSiteData.heroSlides,
+}: HeroProps) {
+  const slides = heroSlides.map((slide) => ({
+    image: slide.imageUrl,
+    title: slide.title,
+    subtitle: slide.subtitle,
+    description: slide.description,
+    alt: slide.imageAlt,
+  }));
 
   return (
     <section

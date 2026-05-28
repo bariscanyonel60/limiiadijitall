@@ -155,7 +155,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                 onClick={openContactForm}
                 className="mt-2 rounded-2xl bg-white px-4 py-3 text-center text-sm font-extrabold uppercase tracking-[0.16em] text-[#1e2f5f]! transition-all duration-300 hover:bg-emerald-200"
               >
-                Teklif Al
+                Ücretsiz Teklif
               </button>
               <a
                 href={settings.mediaUrl}
@@ -164,7 +164,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                 onClick={() => setIsOpen(false)}
                 className="rounded-2xl border border-white/35 bg-white/10 px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-slate-900"
               >
-                Media: {settings.mediaLabel}
+                {settings.mediaLabel}
               </a>
             </nav>
           </div>

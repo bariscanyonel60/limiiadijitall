@@ -10,6 +10,7 @@ type HeroSlide = {
   title: string;
   subtitle: string;
   description: string;
+  alt?: string;
 };
 
 type HeroCarouselProps = {
@@ -107,7 +108,7 @@ function Slide({
         <div className="hero-slide-bg">
           <Image
             src={slide.image}
-            alt={slide.title}
+            alt={slide.alt || slide.title}
             fill
             priority
             sizes="100vw"
@@ -119,7 +120,7 @@ function Slide({
       <div className="hero-slide-content">
         <Image
           src={slide.image}
-          alt={slide.title}
+          alt={slide.alt || slide.title}
           fill
           loading={isActive ? undefined : "lazy"}
           sizes="(min-width: 1024px) 40vw, 88vw"

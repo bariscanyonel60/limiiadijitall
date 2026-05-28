@@ -1,14 +1,15 @@
 import { defaultSiteData } from "@/lib/content";
-import { faqItems } from "@/lib/faq";
 import { siteUrl } from "@/lib/site-url";
-import type { SiteSettings } from "@/lib/types";
+import type { FaqItem, SiteSettings } from "@/lib/types";
 
 type StructuredDataProps = {
   settings?: SiteSettings;
+  faqItems?: FaqItem[];
 };
 
 export function StructuredData({
   settings = defaultSiteData.settings,
+  faqItems = defaultSiteData.faqItems,
 }: StructuredDataProps) {
   const organizationSchema = {
     "@context": "https://schema.org",

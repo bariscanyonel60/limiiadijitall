@@ -16,6 +16,8 @@ export function ServicesHeadlineCarousel({ items }: ServicesHeadlineCarouselProp
 
   if (!hasItems) return null;
 
+  const activeTitle = items[active] ?? items[0];
+
   return (
     <div className="services-3d-wrap">
       <div className="services-3d-carousel">
@@ -52,13 +54,9 @@ export function ServicesHeadlineCarousel({ items }: ServicesHeadlineCarouselProp
                 } as CSSProperties
               }
             >
-              <article className="services-3d-card">
+              <article className="services-3d-card" aria-hidden={index !== active}>
                 <div className="services-3d-dot" />
                 <p className="services-3d-card-title">{title}</p>
-                <p>
-                  Markanıza uygun kreatif üretim, strateji ve performans odaklı
-                  uygulamalarla bu hizmeti akıcı bir süreçte uçtan uca yönetiyoruz.
-                </p>
               </article>
             </div>
           );
@@ -75,6 +73,11 @@ export function ServicesHeadlineCarousel({ items }: ServicesHeadlineCarouselProp
           </button>
         )}
       </div>
+
+      <p className="mt-6 text-center text-sm leading-7 text-limia-dark/70">
+        <strong className="text-limia-dark">{activeTitle}</strong> için strateji, kreatif üretim ve
+        performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.
+      </p>
     </div>
   );
 }

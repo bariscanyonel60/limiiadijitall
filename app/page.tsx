@@ -25,10 +25,10 @@ export default async function Home() {
 
   return (
     <>
-      <StructuredData settings={data.settings} />
+      <StructuredData settings={data.settings} faqItems={data.faqItems} />
       <Header settings={data.settings} />
       <main id="main-content">
-        <Hero content={data.hero} />
+        <Hero content={data.hero} slides={data.heroSlides} />
         <Stats items={data.stats} />
         <RevealOnScroll>
           <TrustAndBrands />
@@ -40,7 +40,7 @@ export default async function Home() {
           <StickyTimeline />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>
-          <About items={data.aboutItems} />
+          <About items={data.aboutItems} section={data.sections.about} />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>
           <Services items={data.services} />
@@ -49,12 +49,16 @@ export default async function Home() {
           <Projects items={data.projects} />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>
-          <Gallery projects={data.projects} />
+          <Gallery galleryItems={data.galleryItems} section={data.sections.gallery} />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>
-          <References />
+          <References
+            items={data.references}
+            sectors={data.partnerSectors}
+            section={data.sections.references}
+          />
         </RevealOnScroll>
-        <FAQ />
+        <FAQ items={data.faqItems} section={data.sections.faq} />
         <RevealOnScroll delayMs={60}>
           <Blog posts={data.blogPosts} />
         </RevealOnScroll>

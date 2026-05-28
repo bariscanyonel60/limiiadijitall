@@ -1,5 +1,6 @@
 import { defaultSiteData } from "@/lib/content";
-import { footerQuickLinkLabels } from "@/lib/navigation";
+import { toServiceAnchor } from "@/lib/anchors";
+import { navLinks } from "@/lib/navigation";
 import type { ServiceItem, SiteSettings } from "@/lib/types";
 import { Logo } from "./Logo";
 
@@ -76,18 +77,6 @@ const socialLinks = [
   },
 ];
 
-function toAnchor(label: string) {
-  return `#${label
-    .toLocaleLowerCase("tr-TR")
-    .replaceAll("ı", "i")
-    .replaceAll("ğ", "g")
-    .replaceAll("ü", "u")
-    .replaceAll("ş", "s")
-    .replaceAll("ö", "o")
-    .replaceAll("ç", "c")
-    .replaceAll(" ", "-")}`;
-}
-
 export function Footer({
   settings = defaultSiteData.settings,
   services = defaultSiteData.services,
@@ -115,15 +104,15 @@ export function Footer({
           </div>
 
           <div>
-            <h3 className="text-lg font-bold">Hızlı Linkler</h3>
+            <p className="text-lg font-bold">Hızlı Linkler</p>
             <ul className="mt-6 grid gap-3">
-              {footerQuickLinkLabels.map((link) => (
-                <li key={link}>
+              {navLinks.map((link) => (
+                <li key={link.href}>
                   <a
-                    href={toAnchor(link)}
+                    href={link.href}
                     className="text-sm text-white/60 transition-all duration-300 hover:text-primary"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -131,15 +120,18 @@ export function Footer({
           </div>
 
           <div>
-            <h3 className="text-lg font-bold">Hizmetler</h3>
+            <p className="text-lg font-bold">Hizmetler</p>
             <ul className="mt-6 grid gap-3">
               {services.map((service) => (
                 <li key={service.id ?? service.title}>
                   <a
-                    href="#hizmetlerimiz"
+                    href={`#${toServiceAnchor(service.title)}`}
                     className="text-sm text-white/60 transition-all duration-300 hover:text-primary"
+                    aria-label={`${service.title} hizmeti`}
                   >
-                    {service.title}
+                    {service.title.length > 28
+                      ? `${service.title.slice(0, 26)}…`
+                      : service.title}
                   </a>
                 </li>
               ))}
@@ -147,7 +139,7 @@ export function Footer({
           </div>
 
           <div>
-            <h3 className="text-lg font-bold">İletişim Bilgileri</h3>
+            <p className="text-lg font-bold">İletişim Bilgileri</p>
             <div className="mt-6 grid gap-3 text-sm text-white/60">
               <a
                 href={settings.whatsappUrl}
@@ -155,7 +147,7 @@ export function Footer({
                 rel="noreferrer"
                 className="transition-all duration-300 hover:text-primary"
               >
-                WhatsApp: {settings.phone}
+                WhatsApp
               </a>
               <a
                 href={`mailto:${settings.email}`}
@@ -170,16 +162,16 @@ export function Footer({
                 const href = key === "instagram" ? settings.instagramUrl : settings.whatsappUrl;
 
                 return (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 hover:border-primary hover:bg-primary"
-                >
-                  <Icon size={18} />
-                </a>
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 hover:border-primary hover:bg-primary"
+                  >
+                    <Icon size={18} />
+                  </a>
                 );
               })}
             </div>
@@ -193,13 +185,13 @@ export function Footer({
           </p>
           <div className="flex gap-6">
             <a
-              href="mailto:destek@limiadijital.com?subject=Gizlilik%20Politikası"
+              href={`mailto:${settings.email}?subject=Gizlilik%20Politikası`}
               className="transition-all duration-300 hover:text-primary"
             >
-              Gizlilik Politikası
+              Gizlilik
             </a>
             <a
-              href="mailto:destek@limiadijital.com?subject=Kullanım%20Şartları"
+              href={`mailto:${settings.email}?subject=Kullanım%20Şartları`}
               className="transition-all duration-300 hover:text-primary"
             >
               Kullanım Şartları

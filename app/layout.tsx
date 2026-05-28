@@ -14,9 +14,6 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body>
-        <a href="#main-content" className="skip-link">
-          İçeriğe geç
-        </a>
         <LogoLoaderProvider>{children}</LogoLoaderProvider>
         <SpeedInsights />
       </body>

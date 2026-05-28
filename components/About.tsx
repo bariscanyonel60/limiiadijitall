@@ -1,12 +1,16 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { defaultSiteData } from "@/lib/content";
-import type { AboutItem } from "@/lib/types";
+import type { AboutItem, SectionContent } from "@/lib/types";
 
 type AboutProps = {
   items?: AboutItem[];
+  section?: SectionContent;
 };
 
-export function About({ items = defaultSiteData.aboutItems }: AboutProps) {
+export function About({
+  items = defaultSiteData.aboutItems,
+  section = defaultSiteData.sections.about,
+}: AboutProps) {
   return (
     <section
       id="hakkimizda"
@@ -19,19 +23,15 @@ export function About({ items = defaultSiteData.aboutItems }: AboutProps) {
             <Sparkles size={28} />
           </span>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-primary">
-            Hakkımızda
+            {section.eyebrow}
           </p>
           <h2
             id="about-heading"
             className="mt-4 text-balance text-3xl font-bold leading-tight md:text-5xl"
           >
-            Çanakkale&apos;de markalara yaratıcı ve sonuç odaklı dijital güç
-            katıyoruz.
+            {section.heading}
           </h2>
-          <p className="mt-5 text-base leading-8 text-white/75">
-            Sosyal medya, prodüksiyon ve dijital pazarlama süreçlerinde markanızın
-            görünürlüğünü ve güven algısını birlikte güçlendiriyoruz.
-          </p>
+          <p className="mt-5 text-base leading-8 text-white/75">{section.description}</p>
           <a
             href="#iletisim"
             className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-soft-orange transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary"

@@ -56,7 +56,7 @@ export function CreativeShowcase() {
           {showcaseItems.map((item) => (
             <article key={item.title} className="creative-showcase-card">
               <p className="creative-showcase-tag">{item.tag}</p>
-              <h3 className="creative-showcase-title">{item.title}</h3>
+              <p className="creative-showcase-title">{item.title}</p>
               <p className="creative-showcase-text">{item.text}</p>
               <span className="creative-showcase-link">
                 Detaylı Akış

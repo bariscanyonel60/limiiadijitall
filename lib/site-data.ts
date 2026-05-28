@@ -4,10 +4,17 @@ import { selectRows } from "./db";
 import type {
   AboutItem,
   BlogPost,
+  FaqItem,
+  GalleryItem,
   HeroContent,
+  HeroSlide,
+  PartnerSector,
   ProjectItem,
+  ReferenceItem,
+  SectionContent,
   ServiceItem,
   SiteData,
+  SiteSections,
   SiteSettings,
   StatItem,
 } from "./types";
@@ -34,6 +41,25 @@ type HeroRow = RowDataPacket & {
   image_url: string;
   image_public_id: string | null;
   image_alt: string;
+};
+
+type HeroSlideRow = RowDataPacket & {
+  id: number;
+  sort_order: number;
+  image_url: string;
+  image_public_id: string | null;
+  image_alt: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  is_active: number;
+};
+
+type SectionRow = RowDataPacket & {
+  section_key: string;
+  eyebrow: string | null;
+  heading: string;
+  description: string | null;
 };
 
 type AboutRow = RowDataPacket & {
@@ -74,6 +100,16 @@ type ProjectRow = RowDataPacket & {
   is_active: number;
 };
 
+type GalleryRow = RowDataPacket & {
+  id: number;
+  sort_order: number;
+  title: string;
+  category: string;
+  image_url: string;
+  image_public_id: string | null;
+  is_active: number;
+};
+
 type BlogRow = RowDataPacket & {
   id: number;
   sort_order: number;
@@ -82,6 +118,31 @@ type BlogRow = RowDataPacket & {
   excerpt: string;
   read_time: string;
   published_year: string;
+  is_active: number;
+};
+
+type FaqRow = RowDataPacket & {
+  id: number;
+  sort_order: number;
+  question: string;
+  answer: string;
+  is_active: number;
+};
+
+type ReferenceRow = RowDataPacket & {
+  id: number;
+  sort_order: number;
+  client: string;
+  sector: string;
+  quote: string;
+  rating: number;
+  is_active: number;
+};
+
+type PartnerRow = RowDataPacket & {
+  id: number;
+  sort_order: number;
+  label: string;
   is_active: number;
 };
 
@@ -159,32 +220,97 @@ function mapHero(rows: HeroRow[]): HeroContent {
   };
 }
 
+function mapSections(rows: SectionRow[]): SiteSections {
+  const sections = { ...defaultSiteData.sections };
+
+  for (const row of rows) {
+    const content: SectionContent = {
+      eyebrow: row.eyebrow ?? "",
+      heading: row.heading,
+      description: row.description ?? "",
+    };
+
+    if (row.section_key === "faq") sections.faq = content;
+    if (row.section_key === "references") sections.references = content;
+    if (row.section_key === "gallery") sections.gallery = content;
+    if (row.section_key === "about") sections.about = content;
+  }
+
+  return sections;
+}
+
 export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteData> {
   try {
-    const [settingsRows, heroRows, aboutRows, statsRows, serviceRows, projectRows, blogRows] =
-      await Promise.all([
-        selectRows<SettingRow[]>("SELECT setting_key, setting_value FROM site_settings"),
-        selectRows<HeroRow[]>("SELECT * FROM hero_content WHERE id = 1 LIMIT 1"),
-        selectRows<AboutRow[]>(
-          `SELECT * FROM about_items ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
-        ),
-        selectRows<StatRow[]>(
-          `SELECT * FROM stats ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
-        ),
-        selectRows<ServiceRow[]>(
-          `SELECT * FROM services ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
-        ),
-        selectRows<ProjectRow[]>(
-          `SELECT * FROM projects ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
-        ),
-        selectRows<BlogRow[]>(
-          `SELECT * FROM blog_posts ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
-        ),
-      ]);
+    const [
+      settingsRows,
+      heroRows,
+      heroSlideRows,
+      sectionRows,
+      aboutRows,
+      statsRows,
+      serviceRows,
+      projectRows,
+      galleryRows,
+      referenceRows,
+      partnerRows,
+      faqRows,
+      blogRows,
+    ] = await Promise.all([
+      selectRows<SettingRow[]>("SELECT setting_key, setting_value FROM site_settings"),
+      selectRows<HeroRow[]>("SELECT * FROM hero_content WHERE id = 1 LIMIT 1"),
+      selectRows<HeroSlideRow[]>(
+        `SELECT * FROM hero_slides ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<SectionRow[]>("SELECT * FROM section_content"),
+      selectRows<AboutRow[]>(
+        `SELECT * FROM about_items ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<StatRow[]>(
+        `SELECT * FROM stats ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<ServiceRow[]>(
+        `SELECT * FROM services ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<ProjectRow[]>(
+        `SELECT * FROM projects ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<GalleryRow[]>(
+        `SELECT * FROM gallery_items ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<ReferenceRow[]>(
+        `SELECT * FROM reference_items ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<PartnerRow[]>(
+        `SELECT * FROM partner_sectors ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<FaqRow[]>(
+        `SELECT * FROM faq_items ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<BlogRow[]>(
+        `SELECT * FROM blog_posts ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+    ]);
+
+    const heroSlides =
+      heroSlideRows.length > 0
+        ? heroSlideRows.map<HeroSlide>((row) => ({
+            id: row.id,
+            sortOrder: row.sort_order,
+            imageUrl: row.image_url,
+            imagePublicId: row.image_public_id,
+            imageAlt: row.image_alt,
+            title: row.title,
+            subtitle: row.subtitle,
+            description: row.description,
+            isActive: toBoolean(row.is_active),
+          }))
+        : defaultSiteData.heroSlides;
 
     return {
       settings: mapSettings(settingsRows),
       hero: mapHero(heroRows),
+      heroSlides,
+      sections: sectionRows.length > 0 ? mapSections(sectionRows) : defaultSiteData.sections,
       aboutItems: aboutRows.map<AboutItem>((row) => ({
         id: row.id,
         sortOrder: row.sort_order,
@@ -219,6 +345,49 @@ export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteDa
         imagePublicId: row.image_public_id,
         isActive: toBoolean(row.is_active),
       })),
+      galleryItems:
+        galleryRows.length > 0
+          ? galleryRows.map<GalleryItem>((row) => ({
+              id: row.id,
+              sortOrder: row.sort_order,
+              title: row.title,
+              category: row.category,
+              imageUrl: row.image_url,
+              imagePublicId: row.image_public_id,
+              isActive: toBoolean(row.is_active),
+            }))
+          : defaultSiteData.galleryItems,
+      references:
+        referenceRows.length > 0
+          ? referenceRows.map<ReferenceItem>((row) => ({
+              id: row.id,
+              sortOrder: row.sort_order,
+              client: row.client,
+              sector: row.sector,
+              quote: row.quote,
+              rating: row.rating,
+              isActive: toBoolean(row.is_active),
+            }))
+          : defaultSiteData.references,
+      partnerSectors:
+        partnerRows.length > 0
+          ? partnerRows.map<PartnerSector>((row) => ({
+              id: row.id,
+              sortOrder: row.sort_order,
+              label: row.label,
+              isActive: toBoolean(row.is_active),
+            }))
+          : defaultSiteData.partnerSectors,
+      faqItems:
+        faqRows.length > 0
+          ? faqRows.map<FaqItem>((row) => ({
+              id: row.id,
+              sortOrder: row.sort_order,
+              question: row.question,
+              answer: row.answer,
+              isActive: toBoolean(row.is_active),
+            }))
+          : defaultSiteData.faqItems,
       blogPosts: blogRows.map<BlogPost>((row) => ({
         id: row.id,
         sortOrder: row.sort_order,

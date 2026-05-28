@@ -2,6 +2,7 @@
 
 import { readFile } from "fs/promises";
 import path from "path";
+import type { RowDataPacket } from "mysql2";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -13,7 +14,7 @@ import {
 } from "@/lib/admin-auth";
 import { deleteImage, getUploadFile, uploadImage } from "@/lib/cloudinary";
 import { defaultSiteData } from "@/lib/content";
-import { executeQuery, runSqlScript } from "@/lib/db";
+import { executeQuery, runSqlScript, selectRows } from "@/lib/db";
 
 function getString(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -66,6 +67,12 @@ async function resolveImageUpload(formData: FormData, section: string) {
   };
 }
 
+function finishAdmin(section: string) {
+  revalidatePath("/");
+  revalidatePath("/admin");
+  redirect(`/admin?saved=${encodeURIComponent(section)}#${section}`);
+}
+
 function refreshAdminAndSite() {
   revalidatePath("/");
   revalidatePath("/admin");
@@ -114,7 +121,7 @@ export async function initializeDatabaseAction() {
 
   await runSqlScript(schema);
   await runSqlScript(seed);
-  refreshAdminAndSite();
+  finishAdmin("veritabani");
 }
 
 export async function updateSettingsAction(formData: FormData) {
@@ -136,7 +143,7 @@ export async function updateSettingsAction(formData: FormData) {
     );
   }
 
-  refreshAdminAndSite();
+  finishAdmin("ayarlar");
 }
 
 export async function updateHeroAction(formData: FormData) {
@@ -174,7 +181,7 @@ export async function updateHeroAction(formData: FormData) {
       getString(formData, "imageAlt"),
     ],
   );
-  refreshAdminAndSite();
+  finishAdmin("hero");
 }
 
 export async function deleteHeroImageAction(formData: FormData) {
@@ -183,7 +190,7 @@ export async function deleteHeroImageAction(formData: FormData) {
   await executeQuery("UPDATE hero_content SET image_url = ?, image_public_id = NULL WHERE id = 1", [
     defaultSiteData.hero.imageUrl,
   ]);
-  refreshAdminAndSite();
+  finishAdmin("hero");
 }
 
 export async function updateAboutAction(formData: FormData) {
@@ -192,7 +199,42 @@ export async function updateAboutAction(formData: FormData) {
     "UPDATE about_items SET sort_order = ?, body = ?, is_active = ? WHERE id = ?",
     [getNumber(formData, "sortOrder"), getString(formData, "body"), getActive(formData), getNumber(formData, "id")],
   );
-  refreshAdminAndSite();
+  finishAdmin("hakkimizda");
+}
+
+export async function createAboutAction() {
+  await requireAdmin();
+  const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+    "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM about_items",
+  );
+  const nextOrder = rows[0]?.next_order ?? 1;
+  await executeQuery("INSERT INTO about_items (sort_order, body, is_active) VALUES (?, '', 1)", [
+    nextOrder,
+  ]);
+  finishAdmin("hakkimizda");
+}
+
+export async function deleteAboutAction(formData: FormData) {
+  await requireAdmin();
+  await executeQuery("DELETE FROM about_items WHERE id = ?", [getNumber(formData, "id")]);
+  finishAdmin("hakkimizda");
+}
+
+export async function updateSectionAction(formData: FormData) {
+  await requireAdmin();
+  const sectionKey = getString(formData, "sectionKey");
+  await executeQuery(
+    `INSERT INTO section_content (section_key, eyebrow, heading, description)
+     VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE eyebrow = VALUES(eyebrow), heading = VALUES(heading), description = VALUES(description)`,
+    [
+      sectionKey,
+      getString(formData, "eyebrow"),
+      getString(formData, "heading"),
+      getString(formData, "description"),
+    ],
+  );
+  finishAdmin(sectionKey === "about" ? "hakkimizda" : sectionKey);
 }
 
 export async function updateStatAction(formData: FormData) {
@@ -208,7 +250,7 @@ export async function updateStatAction(formData: FormData) {
       getNumber(formData, "id"),
     ],
   );
-  refreshAdminAndSite();
+  finishAdmin("istatistikler");
 }
 
 export async function updateServiceAction(formData: FormData) {
@@ -231,14 +273,14 @@ export async function updateServiceAction(formData: FormData) {
       getNumber(formData, "id"),
     ],
   );
-  refreshAdminAndSite();
+  finishAdmin("hizmetler");
 }
 
 export async function deleteServiceAction(formData: FormData) {
   await requireAdmin();
   await deleteImage(getString(formData, "currentImagePublicId"));
   await executeQuery("DELETE FROM services WHERE id = ?", [getNumber(formData, "id")]);
-  refreshAdminAndSite();
+  finishAdmin("hizmetler");
 }
 
 export async function updateProjectAction(formData: FormData) {
@@ -257,14 +299,14 @@ export async function updateProjectAction(formData: FormData) {
       getNumber(formData, "id"),
     ],
   );
-  refreshAdminAndSite();
+  finishAdmin("projeler");
 }
 
 export async function deleteProjectAction(formData: FormData) {
   await requireAdmin();
   await deleteImage(getString(formData, "currentImagePublicId"));
   await executeQuery("DELETE FROM projects WHERE id = ?", [getNumber(formData, "id")]);
-  refreshAdminAndSite();
+  finishAdmin("projeler");
 }
 
 export async function updateBlogPostAction(formData: FormData) {
@@ -284,5 +326,185 @@ export async function updateBlogPostAction(formData: FormData) {
       getNumber(formData, "id"),
     ],
   );
-  refreshAdminAndSite();
+  finishAdmin("blog");
+}
+
+export async function updateHeroSlideAction(formData: FormData) {
+  await requireAdmin();
+  const image = await resolveImageUpload(formData, "hero-slides");
+
+  await executeQuery(
+    `UPDATE hero_slides
+     SET sort_order = ?, image_url = ?, image_public_id = ?, image_alt = ?, title = ?, subtitle = ?, description = ?, is_active = ?
+     WHERE id = ?`,
+    [
+      getNumber(formData, "sortOrder"),
+      image.imageUrl,
+      image.imagePublicId,
+      getString(formData, "imageAlt"),
+      getString(formData, "title"),
+      getString(formData, "subtitle"),
+      getString(formData, "description"),
+      getActive(formData),
+      getNumber(formData, "id"),
+    ],
+  );
+  finishAdmin("hero-slides");
+}
+
+export async function createHeroSlideAction() {
+  await requireAdmin();
+  const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+    "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM hero_slides",
+  );
+  const nextOrder = rows[0]?.next_order ?? 1;
+  await executeQuery(
+    `INSERT INTO hero_slides (sort_order, image_url, image_alt, title, subtitle, description, is_active)
+     VALUES (?, ?, '', 'Yeni Slayt', '', '', 1)`,
+    [nextOrder, defaultSiteData.hero.imageUrl],
+  );
+  finishAdmin("hero-slides");
+}
+
+export async function deleteHeroSlideAction(formData: FormData) {
+  await requireAdmin();
+  await deleteImage(getString(formData, "currentImagePublicId"));
+  await executeQuery("DELETE FROM hero_slides WHERE id = ?", [getNumber(formData, "id")]);
+  finishAdmin("hero-slides");
+}
+
+export async function updateFaqAction(formData: FormData) {
+  await requireAdmin();
+  await executeQuery(
+    "UPDATE faq_items SET sort_order = ?, question = ?, answer = ?, is_active = ? WHERE id = ?",
+    [
+      getNumber(formData, "sortOrder"),
+      getString(formData, "question"),
+      getString(formData, "answer"),
+      getActive(formData),
+      getNumber(formData, "id"),
+    ],
+  );
+  finishAdmin("sss");
+}
+
+export async function createFaqAction() {
+  await requireAdmin();
+  const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+    "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM faq_items",
+  );
+  const nextOrder = rows[0]?.next_order ?? 1;
+  await executeQuery(
+    "INSERT INTO faq_items (sort_order, question, answer, is_active) VALUES (?, 'Yeni soru', '', 1)",
+    [nextOrder],
+  );
+  finishAdmin("sss");
+}
+
+export async function deleteFaqAction(formData: FormData) {
+  await requireAdmin();
+  await executeQuery("DELETE FROM faq_items WHERE id = ?", [getNumber(formData, "id")]);
+  finishAdmin("sss");
+}
+
+export async function updateReferenceAction(formData: FormData) {
+  await requireAdmin();
+  await executeQuery(
+    "UPDATE reference_items SET sort_order = ?, client = ?, sector = ?, quote = ?, rating = ?, is_active = ? WHERE id = ?",
+    [
+      getNumber(formData, "sortOrder"),
+      getString(formData, "client"),
+      getString(formData, "sector"),
+      getString(formData, "quote"),
+      getNumber(formData, "rating"),
+      getActive(formData),
+      getNumber(formData, "id"),
+    ],
+  );
+  finishAdmin("referanslar");
+}
+
+export async function createReferenceAction() {
+  await requireAdmin();
+  const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+    "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM reference_items",
+  );
+  const nextOrder = rows[0]?.next_order ?? 1;
+  await executeQuery(
+    "INSERT INTO reference_items (sort_order, client, sector, quote, rating, is_active) VALUES (?, 'Yeni Referans', '', '', 5, 1)",
+    [nextOrder],
+  );
+  finishAdmin("referanslar");
+}
+
+export async function deleteReferenceAction(formData: FormData) {
+  await requireAdmin();
+  await executeQuery("DELETE FROM reference_items WHERE id = ?", [getNumber(formData, "id")]);
+  finishAdmin("referanslar");
+}
+
+export async function updatePartnerSectorAction(formData: FormData) {
+  await requireAdmin();
+  await executeQuery(
+    "UPDATE partner_sectors SET sort_order = ?, label = ?, is_active = ? WHERE id = ?",
+    [getNumber(formData, "sortOrder"), getString(formData, "label"), getActive(formData), getNumber(formData, "id")],
+  );
+  finishAdmin("referanslar");
+}
+
+export async function createPartnerSectorAction() {
+  await requireAdmin();
+  const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+    "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM partner_sectors",
+  );
+  const nextOrder = rows[0]?.next_order ?? 1;
+  await executeQuery("INSERT INTO partner_sectors (sort_order, label, is_active) VALUES (?, 'Yeni Sektör', 1)", [
+    nextOrder,
+  ]);
+  finishAdmin("referanslar");
+}
+
+export async function deletePartnerSectorAction(formData: FormData) {
+  await requireAdmin();
+  await executeQuery("DELETE FROM partner_sectors WHERE id = ?", [getNumber(formData, "id")]);
+  finishAdmin("referanslar");
+}
+
+export async function updateGalleryItemAction(formData: FormData) {
+  await requireAdmin();
+  const image = await resolveImageUpload(formData, "gallery");
+
+  await executeQuery(
+    "UPDATE gallery_items SET sort_order = ?, title = ?, category = ?, image_url = ?, image_public_id = ?, is_active = ? WHERE id = ?",
+    [
+      getNumber(formData, "sortOrder"),
+      getString(formData, "title"),
+      getString(formData, "category"),
+      image.imageUrl,
+      image.imagePublicId,
+      getActive(formData),
+      getNumber(formData, "id"),
+    ],
+  );
+  finishAdmin("galeri");
+}
+
+export async function createGalleryItemAction() {
+  await requireAdmin();
+  const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+    "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM gallery_items",
+  );
+  const nextOrder = rows[0]?.next_order ?? 1;
+  await executeQuery(
+    "INSERT INTO gallery_items (sort_order, title, category, image_url, is_active) VALUES (?, 'Yeni Görsel', '', ?, 1)",
+    [nextOrder, defaultSiteData.galleryItems[0]?.imageUrl ?? ""],
+  );
+  finishAdmin("galeri");
+}
+
+export async function deleteGalleryItemAction(formData: FormData) {
+  await requireAdmin();
+  await deleteImage(getString(formData, "currentImagePublicId"));
+  await executeQuery("DELETE FROM gallery_items WHERE id = ?", [getNumber(formData, "id")]);
+  finishAdmin("galeri");
 }
