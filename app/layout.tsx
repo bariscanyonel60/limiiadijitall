@@ -1,5 +1,5 @@
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { LogoLoaderProvider } from "@/components/LogoLoaderProvider";
+import { SpeedInsightsClient } from "@/components/SpeedInsightsClient";
 import { siteMetadata, siteViewport } from "@/lib/site-metadata";
 import "./globals.css";
 
@@ -12,10 +12,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
-      <body>
+    <html lang="tr" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <LogoLoaderProvider>{children}</LogoLoaderProvider>
-        <SpeedInsights />
+        <SpeedInsightsClient />
       </body>
     </html>
   );

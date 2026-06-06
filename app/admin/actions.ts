@@ -6,6 +6,7 @@ import type { RowDataPacket } from "mysql2";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 import {
   adminCookieName,
   createSessionToken,
@@ -14,7 +15,7 @@ import {
 } from "@/lib/admin-auth";
 import { deleteImage, getUploadFile, uploadImage } from "@/lib/cloudinary";
 import { defaultSiteData } from "@/lib/content";
-import { executeQuery, runSqlScript, selectRows } from "@/lib/db";
+import { ensureHeroSlides, ensureServiceHeadlineTable, executeQuery, runSqlScript, selectRows } from "@/lib/db";
 
 function getString(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -41,9 +42,13 @@ async function resolveImageUpload(formData: FormData, section: string) {
   const file = getUploadFile(formData);
   const currentPublicId = getString(formData, "currentImagePublicId");
   const currentImageUrl = getString(formData, "currentImageUrl");
-  const imageUrl = getString(formData, "imageUrl");
+  const imageUrl = getString(formData, "imageUrl") || currentImageUrl;
 
   if (!file) {
+    if (!imageUrl) {
+      throw new Error("Lütfen bir görsel URL girin veya dosya yükleyin.");
+    }
+
     if (currentPublicId && imageUrl !== currentImageUrl) {
       await deleteImage(currentPublicId);
       return {
@@ -67,15 +72,28 @@ async function resolveImageUpload(formData: FormData, section: string) {
   };
 }
 
+function failAdmin(section: string, message: string): never {
+  redirect(`/admin?error=${encodeURIComponent(message)}#${section}`);
+}
+
+async function runAdminMutation(section: string, mutation: () => Promise<void>) {
+  try {
+    await mutation();
+  } catch (error) {
+    if (isRedirectError(error)) {
+      throw error;
+    }
+
+    const message =
+      error instanceof Error ? error.message : "Kayıt sırasında beklenmeyen bir hata oluştu.";
+    failAdmin(section, message);
+  }
+}
+
 function finishAdmin(section: string) {
   revalidatePath("/");
   revalidatePath("/admin");
   redirect(`/admin?saved=${encodeURIComponent(section)}#${section}`);
-}
-
-function refreshAdminAndSite() {
-  revalidatePath("/");
-  revalidatePath("/admin");
 }
 
 export async function loginAction(formData: FormData) {
@@ -283,6 +301,64 @@ export async function deleteServiceAction(formData: FormData) {
   finishAdmin("hizmetler");
 }
 
+export async function updateServiceHeadlineAction(formData: FormData) {
+  await requireAdmin();
+
+  await runAdminMutation("hizmet-basliklari", async () => {
+    await ensureServiceHeadlineTable();
+    const image = await resolveImageUpload(formData, "service-headlines");
+
+    await executeQuery(
+      `UPDATE service_headline_items
+       SET sort_order = ?, title = ?, description = ?, image_url = ?, image_public_id = ?, is_active = ?
+       WHERE id = ?`,
+      [
+        getNumber(formData, "sortOrder"),
+        getString(formData, "title"),
+        getString(formData, "description"),
+        image.imageUrl,
+        image.imagePublicId,
+        getActive(formData),
+        getNumber(formData, "id"),
+      ],
+    );
+  });
+
+  finishAdmin("hizmet-basliklari");
+}
+
+export async function createServiceHeadlineAction() {
+  await requireAdmin();
+
+  await runAdminMutation("hizmet-basliklari", async () => {
+    await ensureServiceHeadlineTable();
+    const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+      "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM service_headline_items",
+    );
+    const nextOrder = rows[0]?.next_order ?? 1;
+    const fallbackImage = defaultSiteData.serviceHeadlineItems[0]?.imageUrl ?? "";
+    await executeQuery(
+      `INSERT INTO service_headline_items (sort_order, title, description, image_url, is_active)
+       VALUES (?, 'Yeni Hizmet Başlığı', '', ?, 1)`,
+      [nextOrder, fallbackImage],
+    );
+  });
+
+  finishAdmin("hizmet-basliklari");
+}
+
+export async function deleteServiceHeadlineAction(formData: FormData) {
+  await requireAdmin();
+
+  await runAdminMutation("hizmet-basliklari", async () => {
+    await ensureServiceHeadlineTable();
+    await deleteImage(getString(formData, "currentImagePublicId"));
+    await executeQuery("DELETE FROM service_headline_items WHERE id = ?", [getNumber(formData, "id")]);
+  });
+
+  finishAdmin("hizmet-basliklari");
+}
+
 export async function updateProjectAction(formData: FormData) {
   await requireAdmin();
   const image = await resolveImageUpload(formData, "projects");
@@ -331,45 +407,62 @@ export async function updateBlogPostAction(formData: FormData) {
 
 export async function updateHeroSlideAction(formData: FormData) {
   await requireAdmin();
-  const image = await resolveImageUpload(formData, "hero-slides");
 
-  await executeQuery(
-    `UPDATE hero_slides
-     SET sort_order = ?, image_url = ?, image_public_id = ?, image_alt = ?, title = ?, subtitle = ?, description = ?, is_active = ?
-     WHERE id = ?`,
-    [
-      getNumber(formData, "sortOrder"),
-      image.imageUrl,
-      image.imagePublicId,
-      getString(formData, "imageAlt"),
-      getString(formData, "title"),
-      getString(formData, "subtitle"),
-      getString(formData, "description"),
-      getActive(formData),
-      getNumber(formData, "id"),
-    ],
-  );
+  await runAdminMutation("hero-slides", async () => {
+    await ensureHeroSlides();
+    const image = await resolveImageUpload(formData, "hero-slides");
+
+    const result = await executeQuery(
+      `UPDATE hero_slides
+       SET sort_order = ?, image_url = ?, image_public_id = ?, image_alt = ?, title = ?, subtitle = ?, description = ?, is_active = ?
+       WHERE id = ?`,
+      [
+        getNumber(formData, "sortOrder"),
+        image.imageUrl,
+        image.imagePublicId,
+        getString(formData, "imageAlt"),
+        getString(formData, "title"),
+        getString(formData, "subtitle"),
+        getString(formData, "description"),
+        getActive(formData),
+        getNumber(formData, "id"),
+      ],
+    );
+
+    if (result.affectedRows === 0) {
+      throw new Error("Slayt kaydı bulunamadı. Sayfayı yenileyip tekrar deneyin.");
+    }
+  });
+
   finishAdmin("hero-slides");
 }
 
 export async function createHeroSlideAction() {
   await requireAdmin();
-  const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
-    "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM hero_slides",
-  );
-  const nextOrder = rows[0]?.next_order ?? 1;
-  await executeQuery(
-    `INSERT INTO hero_slides (sort_order, image_url, image_alt, title, subtitle, description, is_active)
-     VALUES (?, ?, '', 'Yeni Slayt', '', '', 1)`,
-    [nextOrder, defaultSiteData.hero.imageUrl],
-  );
+
+  await runAdminMutation("hero-slides", async () => {
+    const rows = await selectRows<(RowDataPacket & { next_order: number })[]>(
+      "SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM hero_slides",
+    );
+    const nextOrder = rows[0]?.next_order ?? 1;
+    await executeQuery(
+      `INSERT INTO hero_slides (sort_order, image_url, image_alt, title, subtitle, description, is_active)
+       VALUES (?, ?, '', 'Yeni Slayt', '', '', 1)`,
+      [nextOrder, defaultSiteData.hero.imageUrl],
+    );
+  });
+
   finishAdmin("hero-slides");
 }
 
 export async function deleteHeroSlideAction(formData: FormData) {
   await requireAdmin();
-  await deleteImage(getString(formData, "currentImagePublicId"));
-  await executeQuery("DELETE FROM hero_slides WHERE id = ?", [getNumber(formData, "id")]);
+
+  await runAdminMutation("hero-slides", async () => {
+    await deleteImage(getString(formData, "currentImagePublicId"));
+    await executeQuery("DELETE FROM hero_slides WHERE id = ?", [getNumber(formData, "id")]);
+  });
+
   finishAdmin("hero-slides");
 }
 

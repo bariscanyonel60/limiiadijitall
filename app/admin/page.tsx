@@ -16,13 +16,12 @@ import { defaultSiteData } from "@/lib/content";
 import { getSiteData } from "@/lib/site-data";
 import {
   createAboutAction,
-  createFaqAction,
   createGalleryItemAction,
   createHeroSlideAction,
   createPartnerSectorAction,
   createReferenceAction,
+  createServiceHeadlineAction,
   deleteAboutAction,
-  deleteFaqAction,
   deleteGalleryItemAction,
   deleteHeroImageAction,
   deleteHeroSlideAction,
@@ -30,11 +29,10 @@ import {
   deleteProjectAction,
   deleteReferenceAction,
   deleteServiceAction,
-  initializeDatabaseAction,
+  deleteServiceHeadlineAction,
   logoutAction,
   updateAboutAction,
   updateBlogPostAction,
-  updateFaqAction,
   updateGalleryItemAction,
   updateHeroAction,
   updateHeroSlideAction,
@@ -43,53 +41,52 @@ import {
   updateReferenceAction,
   updateSectionAction,
   updateServiceAction,
+  updateServiceHeadlineAction,
   updateSettingsAction,
   updateStatAction,
 } from "./actions";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const navItems = [
-  { id: "veritabani", label: "Veritabanı" },
   { id: "ayarlar", label: "Ayarlar" },
   { id: "hero", label: "Hero Metin" },
   { id: "hero-slides", label: "Hero Slaytlar" },
   { id: "hakkimizda", label: "Hakkımızda" },
   { id: "istatistikler", label: "İstatistikler" },
   { id: "hizmetler", label: "Hizmetler" },
+  { id: "hizmet-basliklari", label: "Hizmet Başlıkları" },
   { id: "projeler", label: "Projeler" },
   { id: "galeri", label: "Galeri" },
   { id: "referanslar", label: "Referanslar" },
-  { id: "sss", label: "SSS" },
   { id: "blog", label: "Blog" },
 ] as const;
 
 const savedLabels: Record<string, string> = {
-  veritabani: "Veritabanı güncellendi.",
   ayarlar: "Genel ayarlar kaydedildi.",
   hero: "Hero metni kaydedildi.",
   "hero-slides": "Hero slaytları kaydedildi.",
   hakkimizda: "Hakkımızda içeriği kaydedildi.",
   istatistikler: "İstatistikler kaydedildi.",
   hizmetler: "Hizmetler kaydedildi.",
+  "hizmet-basliklari": "Hizmet başlıkları kaydedildi.",
   projeler: "Projeler kaydedildi.",
   galeri: "Galeri kaydedildi.",
   referanslar: "Referanslar kaydedildi.",
-  sss: "SSS kaydedildi.",
   blog: "Blog kaydedildi.",
-  faq: "SSS kaydedildi.",
   references: "Referanslar kaydedildi.",
   gallery: "Galeri kaydedildi.",
   about: "Hakkımızda kaydedildi.",
 };
 
 type AdminPageProps = {
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; error?: string }>;
 };
 
 export default async function AdminPage({ searchParams }: AdminPageProps) {
   const session = await requireAdmin();
-  const { saved } = await searchParams;
+  const { saved, error } = await searchParams;
   let data = defaultSiteData;
   let dbError = "";
 
@@ -136,6 +133,18 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         </div>
       ) : null}
 
+      {error ? (
+        <div className="border-b border-red-200 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-800">
+          {error}
+        </div>
+      ) : null}
+
+      {dbError ? (
+        <div className="border-b border-red-200 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-800">
+          {dbError}
+        </div>
+      ) : null}
+
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-6 lg:self-start">
           <nav className="rounded-3xl border border-limia-dark/10 bg-white p-4 shadow-[0_12px_40px_rgba(14,17,28,0.06)]">
@@ -158,28 +167,6 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         </aside>
 
         <div className="min-w-0 pb-16">
-          {dbError ? (
-            <SectionBlock
-              id="veritabani"
-              title="Veritabanı Kurulumu"
-              description={dbError}
-            >
-              <form action={initializeDatabaseAction}>
-                <SaveButton label="Tabloları Oluştur ve Seed Yükle" />
-              </form>
-            </SectionBlock>
-          ) : (
-            <SectionBlock
-              id="veritabani"
-              title="Veritabanı"
-              description="Yeni tabloları ve güncel seed verilerini yüklemek için kullanın. Mevcut kayıtların metin alanları güncellenir."
-            >
-              <form action={initializeDatabaseAction}>
-                <SaveButton label="Şemayı ve Seed Verilerini Güncelle" />
-              </form>
-            </SectionBlock>
-          )}
-
           <SectionBlock id="ayarlar" title="Genel Ayarlar">
             <form action={updateSettingsAction} className="grid gap-4 md:grid-cols-2">
               <Field label="Telefon" name="phone" defaultValue={data.settings.phone} />
@@ -200,7 +187,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
             title="Hero Metin ve Butonlar"
             description="Ana sayfa sol taraftaki başlık, açıklama ve CTA butonları."
           >
-            <form action={updateHeroAction} encType="multipart/form-data" className="grid gap-4 md:grid-cols-2">
+            <form action={updateHeroAction}className="grid gap-4 md:grid-cols-2">
               <Field label="Üst Başlık" name="eyebrow" defaultValue={data.hero.eyebrow} />
               <Field label="Başlık" name="title" defaultValue={data.hero.title} />
               <Field label="Turuncu Vurgu" name="highlight" defaultValue={data.hero.highlight} />
@@ -245,7 +232,6 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
                 <form
                   key={slide.id}
                   action={updateHeroSlideAction}
-                  encType="multipart/form-data"
                   className="rounded-3xl border border-limia-dark/10 bg-limia-light/40 p-5"
                 >
                   <input type="hidden" name="id" value={slide.id} />
@@ -330,7 +316,6 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
                 <form
                   key={item.id}
                   action={updateServiceAction}
-                  encType="multipart/form-data"
                   className="rounded-3xl border border-limia-dark/10 p-5"
                 >
                   <input type="hidden" name="id" value={item.id} />
@@ -353,13 +338,52 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
             </div>
           </SectionBlock>
 
+          <SectionBlock
+            id="hizmet-basliklari"
+            title="Hizmet Başlıkları"
+            description="Ana sayfadaki 3D kart carousel bölümü. Her kartın görseli, başlığı ve açıklamasını buradan düzenleyebilirsiniz."
+            action={
+              <form action={createServiceHeadlineAction}>
+                <SaveButton label="+ Yeni Kart" />
+              </form>
+            }
+          >
+            <div className="grid gap-6 lg:grid-cols-2">
+              {data.serviceHeadlineItems.map((item) => (
+                <form
+                  key={item.id}
+                  action={updateServiceHeadlineAction}
+                  className="rounded-3xl border border-limia-dark/10 p-5"
+                >
+                  <input type="hidden" name="id" value={item.id} />
+                  <h3 className="font-bold">{item.title}</h3>
+                  <div className="mt-4 grid gap-4">
+                    <Field label="Sıra" name="sortOrder" type="number" defaultValue={item.sortOrder} />
+                    <Field label="Başlık" name="title" defaultValue={item.title} />
+                    <TextArea label="Açıklama" name="description" defaultValue={item.description} />
+                    <ImageUploadFields
+                      imageUrl={item.imageUrl}
+                      imagePublicId={item.imagePublicId}
+                      previewClassName="aspect-[819/1024] w-full max-w-[12rem] object-contain bg-limia-light"
+                      hint="Önerilen boyut: 819×1024 px (dikey 4:5). Görsel kartta tam ve kırpılmadan görünür."
+                    />
+                    <ActiveField defaultChecked={item.isActive} />
+                    <div className="flex flex-wrap gap-3">
+                      <SaveButton />
+                      <DeleteButton label="Kartı Sil" formAction={deleteServiceHeadlineAction} />
+                    </div>
+                  </div>
+                </form>
+              ))}
+            </div>
+          </SectionBlock>
+
           <SectionBlock id="projeler" title="Projeler">
             <div className="grid gap-6 lg:grid-cols-2">
               {data.projects.map((item) => (
                 <form
                   key={item.id}
                   action={updateProjectAction}
-                  encType="multipart/form-data"
                   className="rounded-3xl border border-limia-dark/10 p-5"
                 >
                   <input type="hidden" name="id" value={item.id} />
@@ -401,7 +425,6 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
                 <form
                   key={item.id}
                   action={updateGalleryItemAction}
-                  encType="multipart/form-data"
                   className="rounded-3xl border border-limia-dark/10 p-5"
                 >
                   <input type="hidden" name="id" value={item.id} />
@@ -481,41 +504,6 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
                     <ActiveField defaultChecked={item.isActive} />
                     <SaveButton />
                     <DeleteButton label="Sil" formAction={deletePartnerSectorAction} />
-                  </div>
-                </form>
-              ))}
-            </div>
-          </SectionBlock>
-
-          <SectionBlock
-            id="sss"
-            title="Sıkça Sorulan Sorular (SSS)"
-            action={
-              <form action={createFaqAction}>
-                <SaveButton label="+ Yeni Soru" />
-              </form>
-            }
-          >
-            <form action={updateSectionAction} className="mb-6 grid gap-4 rounded-3xl border border-primary/20 bg-primary/5 p-5">
-              <input type="hidden" name="sectionKey" value="faq" />
-              <Field label="Üst Etiket" name="eyebrow" defaultValue={data.sections.faq.eyebrow} />
-              <Field label="Bölüm Başlığı" name="heading" defaultValue={data.sections.faq.heading} />
-              <TextArea label="Giriş Metni" name="description" defaultValue={data.sections.faq.description} />
-              <SaveButton label="Bölüm Başlıklarını Kaydet" />
-            </form>
-            <div className="grid gap-6">
-              {data.faqItems.map((item) => (
-                <form key={item.id} action={updateFaqAction} className="rounded-3xl border border-limia-dark/10 p-5">
-                  <input type="hidden" name="id" value={item.id} />
-                  <Field label="Sıra" name="sortOrder" type="number" defaultValue={item.sortOrder} />
-                  <div className="mt-3 grid gap-3">
-                    <TextArea label="Soru" name="question" defaultValue={item.question} />
-                    <TextArea label="Cevap" name="answer" defaultValue={item.answer} />
-                    <ActiveField defaultChecked={item.isActive} />
-                    <div className="flex flex-wrap gap-3">
-                      <SaveButton />
-                      <DeleteButton label="Sil" formAction={deleteFaqAction} />
-                    </div>
                   </div>
                 </form>
               ))}

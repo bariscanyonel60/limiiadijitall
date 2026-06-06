@@ -9,6 +9,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -28,6 +29,11 @@ export function useNavLogoLoader() {
 
 export function LogoLoaderProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [isVisible, setIsVisible] = useState(true);
   const firstPaintDoneRef = useRef(false);
   const timeoutRef = useRef<number | null>(null);
@@ -46,6 +52,8 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!mounted) return;
+
     const hideWhenReady = () => {
       window.setTimeout(() => {
         hideLoader();
@@ -62,12 +70,12 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener("load", hideWhenReady);
     };
-  }, [hideLoader]);
+  }, [hideLoader, mounted]);
 
   useEffect(() => {
-    if (!firstPaintDoneRef.current) return;
+    if (!mounted || !firstPaintDoneRef.current) return;
     window.setTimeout(hideLoader, 450);
-  }, [pathname, hideLoader]);
+  }, [pathname, hideLoader, mounted]);
 
   useEffect(() => {
     return () => {
@@ -78,23 +86,25 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
   return (
     <LogoLoaderContext.Provider value={{ showNavTransition }}>
       {children}
-      <div
-        className={`pointer-events-none fixed inset-0 z-120 flex items-center justify-center bg-slate-900/25 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
-        aria-hidden={!isVisible}
-      >
-        <Image
-          src="/renkliseffaf.png"
-          alt="Limia Dijital"
-          width={720}
-          height={208}
-          priority
-          className={`h-auto w-[88vw] max-h-[42vh] max-w-none object-contain drop-shadow-[0_18px_48px_rgba(15,23,42,0.28)] transition-all duration-500 sm:w-[76vw] sm:max-h-[46vh] md:w-[64vw] md:max-h-[50vh] lg:w-[52vw] xl:w-[46vw] ${
-            isVisible ? "scale-100 opacity-100" : "scale-[0.94] opacity-0"
+      {mounted ? (
+        <div
+          className={`pointer-events-none fixed inset-0 z-120 flex items-center justify-center bg-slate-900/25 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300 ${
+            isVisible ? "opacity-100" : "opacity-0"
           }`}
-        />
-      </div>
+          aria-hidden={!isVisible}
+        >
+          <Image
+            src="/renkliseffaf.png"
+            alt="Limia Dijital"
+            width={720}
+            height={208}
+            priority
+            className={`h-auto w-[88vw] max-h-[42vh] max-w-none object-contain drop-shadow-[0_18px_48px_rgba(15,23,42,0.28)] transition-all duration-500 sm:w-[76vw] sm:max-h-[46vh] md:w-[64vw] md:max-h-[50vh] lg:w-[52vw] xl:w-[46vw] ${
+              isVisible ? "scale-100 opacity-100" : "scale-[0.94] opacity-0"
+            }`}
+          />
+        </div>
+      ) : null}
     </LogoLoaderContext.Provider>
   );
 }

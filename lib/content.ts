@@ -158,6 +158,118 @@ export const defaultSiteData: SiteData = {
       isActive: true,
     },
   ],
+  serviceHeadlineItems: [
+    {
+      id: 1,
+      sortOrder: 1,
+      title: "Web Tasarım",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 2,
+      sortOrder: 2,
+      title: "Sosyal Medya Yönetimi",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 3,
+      sortOrder: 3,
+      title: "Dijital Pazarlama",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 4,
+      sortOrder: 4,
+      title: "Kurumsal Kimlik Tasarımı",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 5,
+      sortOrder: 5,
+      title: "SEO",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1432888622747-4eb9a8f2c293?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 6,
+      sortOrder: 6,
+      title: "Mobil Uygulama Geliştirme",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 7,
+      sortOrder: 7,
+      title: "Medya Satın Alma",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 8,
+      sortOrder: 8,
+      title: "Influencer Marketing",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 9,
+      sortOrder: 9,
+      title: "Video Prodüksiyon",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+    {
+      id: 10,
+      sortOrder: 10,
+      title: "3D Modelleme ve Animasyon",
+      description:
+        "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
+      imageUrl:
+        "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+      imagePublicId: null,
+      isActive: true,
+    },
+  ],
   projects: [
     {
       id: 1,

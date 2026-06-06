@@ -18,7 +18,7 @@ import { TrustAndBrands } from "@/components/TrustAndBrands";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getSiteData } from "@/lib/site-data";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const data = await getSiteData();
@@ -39,11 +39,9 @@ export default async function Home() {
         <RevealOnScroll delayMs={60}>
           <StickyTimeline />
         </RevealOnScroll>
+        <About items={data.aboutItems} section={data.sections.about} />
         <RevealOnScroll delayMs={60}>
-          <About items={data.aboutItems} section={data.sections.about} />
-        </RevealOnScroll>
-        <RevealOnScroll delayMs={60}>
-          <Services items={data.services} />
+          <Services items={data.services} headlineItems={data.serviceHeadlineItems} />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>
           <Projects items={data.projects} />

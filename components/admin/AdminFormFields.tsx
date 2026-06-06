@@ -111,18 +111,29 @@ export function DeleteButton({
 export function ImageUploadFields({
   imageUrl,
   imagePublicId,
+  previewClassName = "h-48 w-full object-cover",
+  hint,
 }: {
   imageUrl: string;
   imagePublicId?: string | null;
+  previewClassName?: string;
+  hint?: string;
 }) {
   return (
     <div className="grid gap-4">
       <input type="hidden" name="currentImageUrl" value={imageUrl} />
       <input type="hidden" name="currentImagePublicId" value={imagePublicId ?? ""} />
       <div className="overflow-hidden rounded-2xl border border-limia-dark/10 bg-limia-light">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={imageUrl} alt="" className="h-48 w-full object-cover" />
+        {imageUrl.trim() ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={imageUrl} alt="" className={previewClassName} />
+        ) : (
+          <div className={`flex items-center justify-center bg-limia-light text-sm text-limia-dark/45 ${previewClassName}`}>
+            Görsel yok
+          </div>
+        )}
       </div>
+      {hint ? <p className="text-xs leading-5 text-limia-dark/50">{hint}</p> : null}
       <Field label="Görsel URL" name="imageUrl" defaultValue={imageUrl} />
       <label className="grid gap-2 text-sm font-bold text-limia-dark">
         Yeni Görsel Yükle

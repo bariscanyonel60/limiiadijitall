@@ -68,6 +68,16 @@ export type ServiceItem = {
   isActive?: boolean;
 };
 
+export type ServiceHeadlineItem = {
+  id?: number;
+  sortOrder: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  imagePublicId?: string | null;
+  isActive?: boolean;
+};
+
 export type ProjectItem = {
   id?: number;
   sortOrder: number;
@@ -139,6 +149,7 @@ export type SiteData = {
   aboutItems: AboutItem[];
   stats: StatItem[];
   services: ServiceItem[];
+  serviceHeadlineItems: ServiceHeadlineItem[];
   projects: ProjectItem[];
   galleryItems: GalleryItem[];
   references: ReferenceItem[];

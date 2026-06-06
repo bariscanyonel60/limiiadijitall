@@ -12,13 +12,16 @@ export function Hero({
   content = defaultSiteData.hero,
   slides: heroSlides = defaultSiteData.heroSlides,
 }: HeroProps) {
-  const slides = heroSlides.map((slide) => ({
-    image: slide.imageUrl,
-    title: slide.title,
-    subtitle: slide.subtitle,
-    description: slide.description,
-    alt: slide.imageAlt,
-  }));
+  const slides = heroSlides
+    .filter((slide) => slide.isActive !== false)
+    .map((slide) => ({
+      id: slide.id,
+      image: slide.imageUrl,
+      title: slide.title,
+      subtitle: slide.subtitle,
+      description: slide.description,
+      alt: slide.imageAlt,
+    }));
 
   return (
     <section

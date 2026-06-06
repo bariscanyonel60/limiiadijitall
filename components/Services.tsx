@@ -9,9 +9,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { defaultSiteData } from "@/lib/content";
-import type { ServiceItem } from "@/lib/types";
+import type { ServiceHeadlineItem, ServiceItem } from "@/lib/types";
 import { toServiceAnchor } from "@/lib/anchors";
-import { ServicesHeadlineCarousel } from "./ServicesHeadlineCarousel";
+import { ServicesHeadlineSection } from "./ServicesHeadlineSection";
 
 const serviceIcons: Record<ServiceItem["iconKey"], LucideIcon> = {
   megaphone: Megaphone,
@@ -22,24 +22,15 @@ const serviceIcons: Record<ServiceItem["iconKey"], LucideIcon> = {
   book: BookOpen,
 };
 
-const highlightedServices = [
-  "Web Tasarım",
-  "Sosyal Medya Yönetimi",
-  "Dijital Pazarlama",
-  "Kurumsal Kimlik Tasarımı",
-  "SEO",
-  "Mobil Uygulama Geliştirme",
-  "Medya Satın Alma",
-  "Influencer Marketing",
-  "Video Prodüksiyon",
-  "3D Modelleme ve Animasyon",
-];
-
 type ServicesProps = {
   items?: ServiceItem[];
+  headlineItems?: ServiceHeadlineItem[];
 };
 
-export function Services({ items = defaultSiteData.services }: ServicesProps) {
+export function Services({
+  items = defaultSiteData.services,
+  headlineItems = defaultSiteData.serviceHeadlineItems,
+}: ServicesProps) {
   const featuredRows = [items.slice(0, 3), items.slice(3, 6)].filter((group) => group.length === 3);
 
   return (
@@ -124,7 +115,7 @@ export function Services({ items = defaultSiteData.services }: ServicesProps) {
           ))}
         </div>
 
-        <div className="relative mt-14 overflow-hidden rounded-4xl border border-limia-dark/10 bg-white p-6 md:p-8">
+        <div className="relative mt-14 overflow-x-clip rounded-4xl border border-limia-dark/10 bg-white p-6 md:p-8">
           <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-limia-dark/10 blur-3xl" />
 
@@ -137,7 +128,7 @@ export function Services({ items = defaultSiteData.services }: ServicesProps) {
             </span>
           </div>
 
-          <ServicesHeadlineCarousel items={highlightedServices} />
+          <ServicesHeadlineSection items={headlineItems.filter((item) => item.isActive !== false)} />
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-2">

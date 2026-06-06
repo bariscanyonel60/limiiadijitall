@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, TouchEvent as ReactTouchEvent } from "react";
 
 type HeroSlide = {
+  id?: number;
   image: string;
   title: string;
   subtitle: string;
@@ -107,6 +108,7 @@ function Slide({
       {isPageBackground && isActive && (
         <div className="hero-slide-bg">
           <Image
+            key={slide.image}
             src={slide.image}
             alt={slide.alt || slide.title}
             fill
@@ -119,6 +121,7 @@ function Slide({
 
       <div className="hero-slide-content">
         <Image
+          key={slide.image}
           src={slide.image}
           alt={slide.alt || slide.title}
           fill
@@ -200,7 +203,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
           return (
             <Slide
-              key={`${slide.title}-${index}`}
+              key={`${slide.id ?? slide.title}-${slide.image}-${index}`}
               slide={slide}
               offset={offset}
               isPageBackground

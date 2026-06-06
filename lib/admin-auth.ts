@@ -1,10 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  adminCookieName,
-  createSessionToken,
-  verifySessionToken,
-} from "@/lib/admin-session";
+import { adminCookieName, verifySessionToken } from "@/lib/admin-session";
 
 export { adminCookieName, createSessionToken, safeCompareStrings, verifySessionToken } from "@/lib/admin-session";
 

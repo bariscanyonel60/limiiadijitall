@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowRight, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { defaultSiteData } from "@/lib/content";
 import type { AboutItem, SectionContent } from "@/lib/types";
 
@@ -7,50 +10,88 @@ type AboutProps = {
   section?: SectionContent;
 };
 
+function useInView(threshold = 0.12, rootMargin = "0px 0px -6% 0px") {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold, rootMargin },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [threshold, rootMargin]);
+
+  return [ref, isVisible] as const;
+}
+
 export function About({
   items = defaultSiteData.aboutItems,
   section = defaultSiteData.sections.about,
 }: AboutProps) {
+  const visibleItems = items.filter((item) => item.isActive !== false);
+  const [introRef, introVisible] = useInView(0.18);
+  const [listRef, listVisible] = useInView(0.08, "0px 0px -4% 0px");
+
   return (
     <section
       id="hakkimizda"
       aria-labelledby="about-heading"
-      className="section-padding bg-white py-24"
+      className="section-padding bg-white py-16 md:py-24"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <div className="sticky top-28 rounded-4xl bg-limia-dark p-8 text-white shadow-[0_24px_80px_rgba(0,0,0,0.16)] lg:p-10">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white shadow-soft-orange">
-            <Sparkles size={28} />
+      <div className="mx-auto grid max-w-7xl gap-8 md:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
+        <div
+          ref={introRef}
+          className={`about-intro rounded-4xl bg-limia-dark p-6 text-white shadow-[0_24px_80px_rgba(0,0,0,0.16)] md:p-8 lg:sticky lg:top-28 lg:p-10 ${introVisible ? "is-visible" : ""}`}
+        >
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-soft-orange md:h-16 md:w-16">
+            <Sparkles size={26} />
           </span>
-          <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-primary">
+          <p className="mt-6 text-sm font-bold uppercase tracking-[0.28em] text-primary md:mt-8 md:tracking-[0.3em]">
             {section.eyebrow}
           </p>
           <h2
             id="about-heading"
-            className="mt-4 text-balance text-3xl font-bold leading-tight md:text-5xl"
+            className="mt-3 text-balance text-2xl font-bold leading-tight md:mt-4 md:text-4xl lg:text-5xl"
           >
             {section.heading}
           </h2>
-          <p className="mt-5 text-base leading-8 text-white/75">{section.description}</p>
+          <p className="mt-4 text-sm leading-7 text-white/75 md:mt-5 md:text-base md:leading-8">
+            {section.description}
+          </p>
           <a
             href="#iletisim"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-soft-orange transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary"
+            className="mt-6 inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-soft-orange transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary md:mt-8 md:px-7 md:py-4 md:text-sm"
           >
             Bizi Tanıyın
             <ArrowRight size={18} />
           </a>
         </div>
 
-        <div className="grid gap-5">
-          {items.map((item, index) => (
+        <div
+          ref={listRef}
+          className={`about-items grid gap-4 md:gap-5 ${listVisible ? "is-visible" : ""}`}
+        >
+          {visibleItems.map((item, index) => (
             <article
               key={item.id ?? item.body}
-              className="rounded-[1.75rem] border border-limia-dark/10 bg-limia-light/70 px-7 py-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-soft-orange md:px-9 md:py-8"
+              style={{ "--about-delay": `${index * 90}ms` } as CSSProperties}
+              className="about-card rounded-[1.5rem] border border-limia-dark/10 bg-limia-light/70 px-5 py-5 md:rounded-[1.75rem] md:px-7 md:py-6 lg:px-9 lg:py-8"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary md:h-9 md:w-9 md:text-sm">
                 0{index + 1}
               </span>
-              <p className="mt-5 text-base leading-8 text-limia-dark/75">
+              <p className="mt-4 text-sm leading-7 text-limia-dark/75 md:mt-5 md:text-base md:leading-8">
                 {item.body}
               </p>
             </article>

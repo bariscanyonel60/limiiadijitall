@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
 
 type ContactFormModalProps = {
   isOpen: boolean;
@@ -37,6 +37,17 @@ export function ContactFormModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
 
+  const resetForm = useCallback(() => {
+    setIsSent(false);
+    setIsSubmitting(false);
+    setForm(initialFormState);
+  }, []);
+
+  const handleClose = useCallback(() => {
+    resetForm();
+    onClose();
+  }, [onClose, resetForm]);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -44,7 +55,7 @@ export function ContactFormModal({
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") handleClose();
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -53,15 +64,7 @@ export function ContactFormModal({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen, onClose]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      setIsSent(false);
-      setIsSubmitting(false);
-      setForm(initialFormState);
-    }
-  }, [isOpen]);
+  }, [isOpen, handleClose]);
 
   if (!isOpen) return null;
 
@@ -102,7 +105,7 @@ export function ContactFormModal({
     setIsSent(true);
 
     window.setTimeout(() => {
-      onClose();
+      handleClose();
     }, 900);
   };
 
@@ -115,13 +118,13 @@ export function ContactFormModal({
         type="button"
         className="absolute inset-0 bg-black/55 backdrop-blur-[2px]"
         aria-label="Formu kapat"
-        onClick={onClose}
+        onClick={handleClose}
       />
 
       <div className="relative w-full max-w-[42rem]">
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           className="absolute -right-1 -top-1 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#1e2f5f] text-white shadow-lg transition-transform duration-200 hover:scale-105 sm:-right-3 sm:-top-3"
           aria-label="Kapat"
         >

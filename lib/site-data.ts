@@ -1,6 +1,6 @@
 import type { RowDataPacket } from "mysql2";
 import { defaultSiteData } from "./content";
-import { selectRows } from "./db";
+import { ensureHeroSlides, ensureServiceHeadlineTable, selectRows } from "./db";
 import type {
   AboutItem,
   BlogPost,
@@ -12,6 +12,7 @@ import type {
   ProjectItem,
   ReferenceItem,
   SectionContent,
+  ServiceHeadlineItem,
   ServiceItem,
   SiteData,
   SiteSections,
@@ -87,6 +88,16 @@ type ServiceRow = RowDataPacket & {
   image_url: string;
   image_public_id: string | null;
   icon_key: string;
+  is_active: number;
+};
+
+type ServiceHeadlineRow = RowDataPacket & {
+  id: number;
+  sort_order: number;
+  title: string;
+  description: string;
+  image_url: string;
+  image_public_id: string | null;
   is_active: number;
 };
 
@@ -241,6 +252,9 @@ function mapSections(rows: SectionRow[]): SiteSections {
 
 export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteData> {
   try {
+    await ensureServiceHeadlineTable();
+    await ensureHeroSlides();
+
     const [
       settingsRows,
       heroRows,
@@ -249,6 +263,7 @@ export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteDa
       aboutRows,
       statsRows,
       serviceRows,
+      serviceHeadlineRows,
       projectRows,
       galleryRows,
       referenceRows,
@@ -270,6 +285,9 @@ export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteDa
       ),
       selectRows<ServiceRow[]>(
         `SELECT * FROM services ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
+      ),
+      selectRows<ServiceHeadlineRow[]>(
+        `SELECT * FROM service_headline_items ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
       ),
       selectRows<ProjectRow[]>(
         `SELECT * FROM projects ${activeClause(options.includeInactive)} ORDER BY sort_order, id`,
@@ -336,6 +354,18 @@ export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteDa
         iconKey: normalizeServiceIcon(row.icon_key),
         isActive: toBoolean(row.is_active),
       })),
+      serviceHeadlineItems:
+        serviceHeadlineRows.length > 0
+          ? serviceHeadlineRows.map<ServiceHeadlineItem>((row) => ({
+              id: row.id,
+              sortOrder: row.sort_order,
+              title: row.title,
+              description: row.description,
+              imageUrl: row.image_url,
+              imagePublicId: row.image_public_id,
+              isActive: toBoolean(row.is_active),
+            }))
+          : defaultSiteData.serviceHeadlineItems,
       projects: projectRows.map<ProjectItem>((row) => ({
         id: row.id,
         sortOrder: row.sort_order,

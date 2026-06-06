@@ -7,7 +7,7 @@ function configureCloudinary() {
     !process.env.CLOUDINARY_API_KEY ||
     !process.env.CLOUDINARY_API_SECRET
   ) {
-    throw new Error("Cloudinary environment variables are missing.");
+    throw new Error("Cloudinary ayarları eksik. .env.local dosyasını kontrol edin.");
   }
 
   cloudinary.config({
@@ -35,10 +35,15 @@ export async function uploadImage(file: File, section: string) {
         folder: getFolder(section),
         resource_type: "image",
         overwrite: false,
+        timeout: 60_000,
       },
       (error, result) => {
         if (error || !result) {
-          reject(error ?? new Error("Cloudinary upload failed."));
+          reject(
+            error instanceof Error
+              ? error
+              : new Error("Görsel Cloudinary'e yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin."),
+          );
           return;
         }
 
@@ -55,8 +60,12 @@ export async function deleteImage(publicId?: string | null) {
     return;
   }
 
-  configureCloudinary();
-  await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+  try {
+    configureCloudinary();
+    await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+  } catch {
+    // Eski görsel silinemese de kayıt devam etsin.
+  }
 }
 
 export function getUploadFile(formData: FormData, key = "imageFile") {
