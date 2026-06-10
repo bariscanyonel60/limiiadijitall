@@ -6,7 +6,7 @@ import { defaultSiteData } from "@/lib/content";
 import type { SiteSettings } from "@/lib/types";
 import { navLinks } from "@/lib/navigation";
 import { ContactFormModal } from "./ContactFormModal";
-import { useNavLogoLoader } from "./LogoLoaderProvider";
+import { useNavLogoLoader } from "./logo-loader-context";
 import { Logo } from "./Logo";
 
 type HeaderProps = {
@@ -67,23 +67,23 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
     <header className="fixed left-0 top-0 z-50 w-full">
       <div className="section-padding pt-3">
         <div className="mx-auto w-full max-w-[1440px]">
-          <div className="relative grid min-h-[4.5rem] grid-cols-[auto_1fr_auto] items-center gap-3 rounded-full border border-white/40 bg-slate-900/70 px-4 py-2.5 text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/35 backdrop-blur-md">
+          <div className="relative grid min-h-[3.25rem] grid-cols-[auto_1fr_auto] items-center gap-2 rounded-full border border-white/40 bg-slate-900/70 px-3 py-1.5 text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/35 backdrop-blur-md sm:gap-3 sm:px-4 sm:py-2">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setIsOpen((value) => !value)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10 text-white transition-all duration-300 hover:bg-white/20 lg:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-white/10 text-white transition-all duration-300 hover:bg-white/20 lg:hidden"
                 aria-label={isOpen ? "Menüyü kapat" : "Menüyü aç"}
                 aria-expanded={isOpen}
               >
-                {isOpen ? <X size={19} /> : <Menu size={19} />}
+                {isOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
-              <div className="rounded-full border border-white/25 bg-white/10 px-4 py-2">
-                <Logo size="lg" />
+              <div className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5">
+                <Logo priority />
               </div>
             </div>
 
-            <nav className="hidden max-w-[52vw] items-center justify-center gap-2 overflow-x-auto rounded-full border border-white/25 bg-white/5 px-2 py-1.5 [scrollbar-width:none] xl:max-w-none xl:gap-2.5 2xl:gap-3 lg:flex [&::-webkit-scrollbar]:hidden" aria-label="Ana menü">
+            <nav className="hidden max-w-[52vw] items-center justify-center gap-1 overflow-x-auto rounded-full border border-white/25 bg-white/5 px-1.5 py-1 [scrollbar-width:none] xl:max-w-none xl:gap-2 lg:flex [&::-webkit-scrollbar]:hidden" aria-label="Ana menü">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -92,7 +92,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                     showNavTransition();
                     setActiveHref(link.href);
                   }}
-                  className={`shrink-0 rounded-full px-3 py-2 text-xs font-bold transition-all duration-300 xl:px-3.5 xl:py-2 xl:text-sm 2xl:px-4 2xl:text-base ${
+                  className={`shrink-0 rounded-full px-2.5 py-1.5 text-xs font-bold transition-all duration-300 xl:px-3 xl:py-1.5 xl:text-sm ${
                     activeHref === link.href
                       ? "bg-white text-[#1e2f5f]! shadow-[0_4px_14px_rgba(15,23,42,0.22)]"
                       : "text-white/90 hover:bg-emerald-300 hover:text-slate-900"
@@ -119,7 +119,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
               <button
                 type="button"
                 onClick={openContactForm}
-                className="rounded-full bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#1e2f5f]! shadow-[0_4px_14px_rgba(15,23,42,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-200 hover:text-[#1e2f5f]!"
+                className="rounded-full bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1e2f5f]! shadow-[0_4px_14px_rgba(15,23,42,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-200 hover:text-[#1e2f5f]! sm:px-4 sm:py-2"
               >
                 Teklif Al
               </button>

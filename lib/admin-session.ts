@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
-export const adminCookieName = "limia_admin_session";
+export { adminCookieName } from "./admin-session-edge";
 
 type SessionPayload = {
   username: string;

@@ -34,7 +34,7 @@ export function Hero({
       <div className="pointer-events-none absolute inset-0 z-1 bg-[#050010]/88 lg:bg-linear-to-r lg:from-[#0a0a0a]/92 lg:via-[#141414]/30 lg:to-transparent lg:max-w-[55%]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-1 h-40 bg-linear-to-t from-limia-dark to-transparent" />
 
-      <div className="section-padding relative z-10 mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(280px,42%)]">
+      <div className="section-padding relative z-10 mx-auto grid min-h-[calc(100vh-5.5rem)] max-w-7xl items-center gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(280px,42%)]">
         <div className="max-w-4xl animate-fade-in-up">
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.35em] text-primary">
             {content.eyebrow}

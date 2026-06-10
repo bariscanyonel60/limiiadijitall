@@ -93,7 +93,7 @@ export function Footer({
         </h2>
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Logo inverted size="lg" />
+            <Logo inverted priority />
             <p className="mt-6 max-w-xs text-sm leading-7 text-white/60">
               Çanakkale&apos;de dijital medya, yaratıcı prodüksiyon ve stratejik
               içerik üretimiyle markanızın değerini görünür kılıyoruz.

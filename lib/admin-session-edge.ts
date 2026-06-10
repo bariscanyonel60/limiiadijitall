@@ -1,3 +1,5 @@
+export const adminCookieName = "limia_admin_session";
+
 const textEncoder = new TextEncoder();
 
 type SessionPayload = {

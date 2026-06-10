@@ -20,6 +20,7 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
           width={220}
           height={64}
           priority
+          style={{ height: "auto" }}
           className="h-auto w-[min(100%,220px)]"
         />
         <h1 className="mt-4 text-3xl font-bold">Yönetici Girişi</h1>

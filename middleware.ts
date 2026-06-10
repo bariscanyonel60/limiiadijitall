@@ -1,7 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { adminCookieName } from "@/lib/admin-session";
-import { verifySessionTokenEdge } from "@/lib/admin-session-edge";
+import { adminCookieName, verifySessionTokenEdge } from "@/lib/admin-session-edge";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

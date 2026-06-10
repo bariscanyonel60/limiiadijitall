@@ -113,6 +113,7 @@ function Slide({
             alt={slide.alt || slide.title}
             fill
             priority
+            loading="eager"
             sizes="100vw"
             className="object-cover"
           />
@@ -125,7 +126,8 @@ function Slide({
           src={slide.image}
           alt={slide.alt || slide.title}
           fill
-          loading={isActive ? undefined : "lazy"}
+          priority={isActive}
+          loading={isActive ? "eager" : "lazy"}
           sizes="(min-width: 1024px) 40vw, 88vw"
           className="object-cover"
         />

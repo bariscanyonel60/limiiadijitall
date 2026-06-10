@@ -3,29 +3,17 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { LogoLoaderContext } from "./logo-loader-context";
 
-type LogoLoaderContextValue = {
-  showNavTransition: () => void;
-};
-
-const LogoLoaderContext = createContext<LogoLoaderContextValue | null>(null);
-
-export function useNavLogoLoader() {
-  const context = useContext(LogoLoaderContext);
-  if (!context) {
-    throw new Error("useNavLogoLoader must be used within LogoLoaderProvider");
-  }
-  return context;
-}
+export { useNavLogoLoader } from "./logo-loader-context";
 
 export function LogoLoaderProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -51,6 +39,11 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
     }, 1400);
   }, []);
 
+  const contextValue = useMemo(
+    () => ({ showNavTransition }),
+    [showNavTransition],
+  );
+
   useEffect(() => {
     if (!mounted) return;
 
@@ -74,7 +67,8 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!mounted || !firstPaintDoneRef.current) return;
-    window.setTimeout(hideLoader, 450);
+    const timer = window.setTimeout(hideLoader, 450);
+    return () => window.clearTimeout(timer);
   }, [pathname, hideLoader, mounted]);
 
   useEffect(() => {
@@ -83,28 +77,30 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const showOverlay = mounted && isVisible;
+
   return (
-    <LogoLoaderContext.Provider value={{ showNavTransition }}>
+    <LogoLoaderContext.Provider value={contextValue}>
       {children}
-      {mounted ? (
-        <div
-          className={`pointer-events-none fixed inset-0 z-120 flex items-center justify-center bg-slate-900/25 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300 ${
-            isVisible ? "opacity-100" : "opacity-0"
+      <div
+        className={`pointer-events-none fixed inset-0 z-120 flex items-center justify-center bg-slate-900/25 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300 ${
+          showOverlay ? "opacity-100" : "opacity-0"
+        }`}
+        aria-hidden={!showOverlay}
+      >
+        <Image
+          src="/renkliseffaf.png"
+          alt="Limia Dijital"
+          width={720}
+          height={208}
+          priority
+          loading="eager"
+          style={{ height: "auto" }}
+          className={`h-auto w-[88vw] max-h-[42vh] max-w-none object-contain drop-shadow-[0_18px_48px_rgba(15,23,42,0.28)] transition-all duration-500 sm:w-[76vw] sm:max-h-[46vh] md:w-[64vw] md:max-h-[50vh] lg:w-[52vw] xl:w-[46vw] ${
+            showOverlay ? "scale-100 opacity-100" : "scale-[0.94] opacity-0"
           }`}
-          aria-hidden={!isVisible}
-        >
-          <Image
-            src="/renkliseffaf.png"
-            alt="Limia Dijital"
-            width={720}
-            height={208}
-            priority
-            className={`h-auto w-[88vw] max-h-[42vh] max-w-none object-contain drop-shadow-[0_18px_48px_rgba(15,23,42,0.28)] transition-all duration-500 sm:w-[76vw] sm:max-h-[46vh] md:w-[64vw] md:max-h-[50vh] lg:w-[52vw] xl:w-[46vw] ${
-              isVisible ? "scale-100 opacity-100" : "scale-[0.94] opacity-0"
-            }`}
-          />
-        </div>
-      ) : null}
+        />
+      </div>
     </LogoLoaderContext.Provider>
   );
 }

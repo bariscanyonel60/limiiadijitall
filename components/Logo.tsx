@@ -4,6 +4,7 @@ type LogoProps = {
   inverted?: boolean;
   size?: "default" | "lg";
   href?: string;
+  priority?: boolean;
 };
 
 const sizeClassName = {
@@ -11,7 +12,12 @@ const sizeClassName = {
   lg: "h-14 w-auto sm:h-16",
 } as const;
 
-export function Logo({ inverted = false, size = "default", href = "#ana-sayfa" }: LogoProps) {
+export function Logo({
+  inverted = false,
+  size = "default",
+  href = "#ana-sayfa",
+  priority = false,
+}: LogoProps) {
   const logoSrc = inverted ? "/beyazseffaflogo.png" : "/renkliseffaf.png";
 
   return (
@@ -25,7 +31,9 @@ export function Logo({ inverted = false, size = "default", href = "#ana-sayfa" }
         alt="Limia Dijital logosu"
         width={220}
         height={64}
-        priority={size === "lg"}
+        priority={priority || size === "lg"}
+        loading={priority || size === "lg" ? "eager" : undefined}
+        style={{ width: "auto" }}
         className={`object-contain transition-transform duration-300 group-hover:scale-[1.02] ${sizeClassName[size]}`}
       />
     </a>
