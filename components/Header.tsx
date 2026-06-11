@@ -78,8 +78,8 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
               >
                 {isOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
-              <div className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5">
-                <Logo priority />
+              <div className="rounded-full border border-white/40 bg-white px-2 py-0.5 shadow-sm sm:px-2.5 sm:py-1">
+                <Logo navbar priority />
               </div>
             </div>
 

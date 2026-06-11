@@ -5,7 +5,7 @@ import { useCallback, useState } from "react";
 import type { CSSProperties } from "react";
 import type { ServiceHeadlineItem } from "@/lib/types";
 
-const MAX_VISIBILITY = 2;
+const MAX_VISIBILITY = 3;
 
 type ServicesHeadlineCarouselProps = {
   items: ServiceHeadlineItem[];
@@ -72,6 +72,17 @@ export function ServicesHeadlineCarousel({ items }: ServicesHeadlineCarouselProp
                         className="services-3d-card-image"
                         draggable={false}
                       />
+                      <div
+                        className={`services-3d-card-overlay ${isActive ? "is-active" : ""}`}
+                        aria-hidden={!isActive}
+                      >
+                        {isActive ? (
+                          <>
+                            <div className="services-3d-dot" />
+                            <h3 className="services-3d-card-title">{item.title}</h3>
+                          </>
+                        ) : null}
+                      </div>
                       {!isActive ? <div className="services-3d-card-dim" aria-hidden="true" /> : null}
                     </>
                   ) : (

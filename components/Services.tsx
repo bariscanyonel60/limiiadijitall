@@ -115,9 +115,10 @@ export function Services({
           ))}
         </div>
 
-        <div className="relative mt-14 overflow-x-clip rounded-4xl border border-limia-dark/10 bg-white p-6 md:p-8">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-limia-dark/10 blur-3xl" />
+        <div className="relative mt-14 overflow-hidden rounded-4xl border border-limia-dark/10 bg-linear-to-br from-white via-[#fff8f2] to-[#f7f7f7] p-5 md:p-8 lg:p-10">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(255,121,0,0.09),transparent_42%),radial-gradient(circle_at_85%_75%,rgba(63,64,63,0.06),transparent_38%)]" />
+          <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/12 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-limia-dark/8 blur-3xl" />
 
           <div className="relative z-10 flex items-center justify-between gap-4">
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-primary">

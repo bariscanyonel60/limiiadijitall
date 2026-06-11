@@ -2,6 +2,8 @@ import Image from "next/image";
 
 type LogoProps = {
   inverted?: boolean;
+  /** Navbar için beyaz arka planlı logo */
+  navbar?: boolean;
   size?: "default" | "lg";
   href?: string;
   priority?: boolean;
@@ -14,11 +16,16 @@ const sizeClassName = {
 
 export function Logo({
   inverted = false,
+  navbar = false,
   size = "default",
   href = "#ana-sayfa",
   priority = false,
 }: LogoProps) {
-  const logoSrc = inverted ? "/beyazseffaflogo.png" : "/renkliseffaf.png";
+  const logoSrc = navbar
+    ? "/beyazarkaplanlogo.jpg"
+    : inverted
+      ? "/beyazseffaflogo.png"
+      : "/renkliseffaf.png";
 
   return (
     <a
