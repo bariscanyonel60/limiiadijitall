@@ -24,16 +24,16 @@ INSERT INTO hero_content (
 ) VALUES (
   1,
   'Limia Dijital · Çanakkale',
-  'Çanakkale Sosyal Medya Yönetimi',
+  'Çanakkale Sosyal Medya Ajansı ile Markanızı Dijitalde Büyütün',
   '',
-  'Çanakkale sosyal medya ve Instagram yönetiminde markanıza özel içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi. Yerel işletmeler, emlak ofisleri ve inşaat firmaları için ölçülebilir dijital büyüme.',
+  'Çanakkale sosyal medya ajansı olarak markanıza özel içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi sunuyoruz. Çanakkale sosyal medya ve Instagram yönetiminde yerel işletmeler, emlak ofisleri ve inşaat firmaları için ölçülebilir dijital büyüme sağlıyoruz.',
   'Ücretsiz Teklif Al',
   '/canakkale-sosyal-medya-yonetimi#iletisim',
   'Hizmet Detayları',
   '/canakkale-sosyal-medya-yonetimi',
   'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2400&q=85',
   NULL,
-  'Profesyonel prodüksiyon kamerası ve set ışıkları'
+  'Çanakkale sosyal medya ajansı prodüksiyon ve içerik çekimi'
 ) ON DUPLICATE KEY UPDATE
   eyebrow = VALUES(eyebrow),
   title = VALUES(title),
@@ -46,7 +46,7 @@ INSERT INTO hero_content (
   image_alt = VALUES(image_alt);
 
 INSERT INTO about_items (id, sort_order, body, is_active) VALUES
-  (1, 1, 'Limia Dijital, Çanakkale''de yeni nesil tanıtım, reklam ve dijital pazarlama anlayışıyla markaların dijital dünyada daha güçlü görünmesini sağlayan yaratıcı bir dijital ajanstır.', 1),
+  (1, 1, 'Limia Dijital, Çanakkale''de faaliyet gösteren bir Çanakkale sosyal medya ajansı olarak tanıtım, reklam ve dijital pazarlama alanında markaların dijital dünyada daha güçlü görünmesini sağlar.', 1),
   (2, 2, 'Dönemsel akımları, popüler içerik formatlarını, sosyal medya trendlerini ve dijital pazarlama dinamiklerini yakından takip ederek; her marka için özgün, modern ve sonuç odaklı çözümler üretiriz. Sosyal medya yönetimi, profesyonel çekim, video prodüksiyon, web tasarımı, marka kimliği ve dijital reklam çalışmalarında markanızın ihtiyacına en uygun hizmet anlayışıyla hareket ederiz.', 1),
   (3, 3, 'Limia Dijital olarak önce müşterimizi dinler, ihtiyacını doğru analiz eder ve hedef kitlesine en uygun dijital iletişim dilini oluştururuz. Her işletmenin farklı bir hikayesi ve farklı bir hedefi olduğuna inanır; bu nedenle her projeye özel, esnek ve etkili çözümler geliştiririz.', 1),
   (4, 4, 'Çanakkale merkezli çalışma anlayışımızla, yerel işletmelerden büyümeyi hedefleyen markalara kadar her ihtiyaca uygun dijital çözümler sunarız. Hızlı, yaratıcı ve çözüm odaklı yaklaşımımızla markanızın dijitalde görünür, güvenilir ve akılda kalıcı olmasına destek oluruz.', 1)
@@ -70,7 +70,7 @@ ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), title = VALUES(title), 
 
 INSERT INTO service_headline_items (id, sort_order, title, description, image_url, image_public_id, is_active) VALUES
   (1, 1, 'Web Tasarım', 'Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.', 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80', NULL, 1),
-  (2, 2, 'Sosyal Medya Yönetimi', 'Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.', 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80', NULL, 1),
+  (2, 2, 'Çanakkale Sosyal Medya Ajansı', 'Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.', 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80', NULL, 1),
   (3, 3, 'Dijital Pazarlama', 'Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.', 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80', NULL, 1),
   (4, 4, 'Kurumsal Kimlik Tasarımı', 'Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.', 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80', NULL, 1),
   (5, 5, 'SEO', 'Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.', 'https://images.unsplash.com/photo-1432888622747-4eb9a8f2c293?auto=format&fit=crop&w=1200&q=80', NULL, 1),
@@ -83,7 +83,7 @@ ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), title = VALUES(title), 
 
 INSERT INTO projects (id, sort_order, title, category, image_url, image_public_id, is_active) VALUES
   (1, 1, 'Villa Tanıtım Filmi', 'Gayrimenkul Tanıtım Filmi', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', NULL, 1),
-  (2, 2, 'Sosyal Medya Yönetimi', 'Çanakkale Emlak Sosyal Medya', 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1200&q=80', NULL, 1),
+  (2, 2, 'Çanakkale Sosyal Medya Ajansı Projesi', 'Çanakkale Emlak Sosyal Medya', 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1200&q=80', NULL, 1),
   (3, 3, 'Drone Çekimi', 'Çanakkale Drone Çekimi', 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80', NULL, 1),
   (4, 4, 'İşletme Tanıtım Filmi', 'Çanakkale Video Çekimi', 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80', NULL, 1),
   (5, 5, 'Arsa Tanıtım Çekimi', 'Çanakkale Gayrimenkul Pazarlama', 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80', NULL, 1)
@@ -91,14 +91,14 @@ ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), title = VALUES(title), 
 
 INSERT INTO blog_posts (id, sort_order, slug, tag, title, excerpt, read_time, published_year, published_at, keywords, is_active) VALUES
   (5, 1, 'canakkale-drone-cekimi-emlak-satis-hizi', 'Drone Çekimi', 'Çanakkale Drone Çekimi: Emlak ve Gayrimenkul Satışını Hızlandıran Havadan Tanıtım Rehberi', 'Çanakkale''de villa, arsa ve konut projelerinde profesyonel drone çekimi; ilanlarınızın daha hızlı ilgi görmesini sağlar.', '9 dk okuma', '12 Haziran 2026', '2026-06-12', 'Çanakkale drone çekimi, emlak drone çekimi, gayrimenkul drone çekimi', 1),
-  (1, 2, 'canakkale-sosyal-medya-yonetimi-yerel-markalar', 'Sosyal Medya', 'Çanakkale Sosyal Medya Yönetimi: Yerel Markalar ve Emlak Ofisleri İçin Büyüme Rehberi', 'Çanakkale sosyal medya yönetimi ile emlak ofisleri ve yerel işletmeler için güven veren içerik planı.', '10 dk okuma', '15 Ocak 2026', '2026-01-15', 'Çanakkale sosyal medya yönetimi, Çanakkale emlak sosyal medya', 1),
+  (1, 2, 'canakkale-sosyal-medya-yonetimi-yerel-markalar', 'Sosyal Medya', 'Çanakkale Sosyal Medya Ajansı: Yerel Markalar ve Emlak Ofisleri İçin Büyüme Rehberi', 'Çanakkale sosyal medya ajansı arayan emlak ofisleri ve yerel işletmeler için Instagram Reels ve içerik planı rehberi.', '10 dk okuma', '15 Ocak 2026', '2026-01-15', 'Çanakkale sosyal medya ajansı, Çanakkale sosyal medya, Çanakkale emlak sosyal medya', 1),
   (2, 3, 'canakkale-dijital-pazarlama-ajansi-secimi', 'Dijital Strateji', 'Çanakkale Dijital Pazarlama Ajansı Seçimi: 2026 Rehberi ve Kontrol Listesi', 'Çanakkale dijital pazarlama ajansı ararken portföy, raporlama ve yerel pazar deneyimini nasıl değerlendirirsiniz?', '9 dk okuma', '10 Şubat 2026', '2026-02-10', 'Çanakkale dijital pazarlama ajansı, Google Ads Çanakkale', 1),
   (3, 4, 'canakkale-profesyonel-fotograf-video-cekimi', 'Prodüksiyon', 'Çanakkale Profesyonel Fotoğrafçı ve Video Çekimi: Prodüksiyon Rehberi', 'Villa, kurumsal tanıtım ve gayrimenkul prodüksiyonu için çekim planı ve teslim formatları.', '9 dk okuma', '5 Mart 2026', '2026-03-05', 'Çanakkale profesyonel fotoğrafçı, Çanakkale video çekimi', 1),
   (4, 5, 'canakkale-gayrimenkul-pazarlama-drone', 'Gayrimenkul', 'Çanakkale Gayrimenkul Pazarlama: Drone, İlan ve Dijital Satış Stratejisi', 'Arsa, villa ve konut projelerinde drone çekimi ve ilan optimizasyonu ile hızlı satış stratejileri.', '10 dk okuma', '20 Nisan 2026', '2026-04-20', 'Çanakkale gayrimenkul pazarlama, Çanakkale drone çekimi', 1)
 ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), slug = VALUES(slug), tag = VALUES(tag), title = VALUES(title), excerpt = VALUES(excerpt), read_time = VALUES(read_time), published_year = VALUES(published_year), published_at = VALUES(published_at), keywords = VALUES(keywords), is_active = VALUES(is_active);
 
 INSERT INTO faq_items (id, sort_order, question, answer, is_active) VALUES
-  (1, 1, 'Çanakkale sosyal medya yönetimi hizmetiniz neleri kapsıyor?', 'Limia Dijital olarak Çanakkale sosyal medya ve sosyal medya yönetimi kapsamında Instagram, Facebook hesap yönetimi, içerik planı, Reels üretimi, topluluk yönetimi ve Meta reklam kampanyaları sunuyoruz. Çanakkale merkez başta olmak üzere Biga, Gelibolu, Ezine ve tüm çevre ilçelerde hizmet veriyoruz.', 1),
+  (1, 1, 'Çanakkale sosyal medya ajansı hizmetiniz neleri kapsıyor?', 'Limia Dijital olarak Çanakkale sosyal medya ajansı kapsamında Instagram, Facebook hesap yönetimi, içerik planı, Reels üretimi, topluluk yönetimi ve Meta reklam kampanyaları sunuyoruz. Çanakkale sosyal medya ve sosyal medya yönetimi ihtiyaçlarınız için Biga, Gelibolu, Ezine ve tüm çevre ilçelerde hizmet veriyoruz.', 1),
   (2, 2, 'İşletmem için nasıl bir web sitesi yaptırabilirim?', 'İşletmenizin ihtiyaçlarına özel, mobil cihazlarla tam uyumlu (responsive), hızlı açılan ve SEO altyapısı güçlü modern web siteleri geliştiriyoruz. Kurumsal tanıtım sitelerinden, gelişmiş listeleme altyapılarına kadar markanızı dijital dünyada en iyi şekilde temsil edecek, güncel yazılım teknolojileriyle desteklenen web tasarım çözümleri sunuyoruz.', 1),
   (3, 3, 'Gayrimenkul tanıtımı ve drone çekimi hizmetleriniz emlak satışlarını nasıl etkiler?', 'Profesyonel gayrimenkul çekimleri ve yüksek çözünürlüklü (4K) drone çekimleri, ilanlarınızın potansiyel alıcılar üzerinde çok daha etkileyici ve güven verici bir ilk izlenim bırakmasını sağlar. Çanakkale ve çevresindeki emlak projelerinizin, arazilerinizin ve villalarınızın havadan ve karadan profesyonel tanıtım videolarını hazırlayarak, satış sürecinizi hızlandırıyor ve portföyünüzün değerini ön plana çıkarıyoruz.', 1),
   (4, 4, 'Sadece Çanakkale merkeze mi hizmet veriyorsunuz, çevre ilçelerdeki projelere de geliyor musunuz?', 'Hizmet ağımız Çanakkale merkez ile sınırlı değildir. İl sınırı içerisindeki tüm çevre ilçelere (Biga, Çan, Gelibolu, Ayvacık, Bayramiç vb.) web tasarım, sosyal medya danışmanlığı ve özellikle sahada fiziki çalışma gerektiren drone ile gayrimenkul ve mekan çekimi hizmetlerimizi kesintisiz olarak ulaştırıyoruz.', 1),
@@ -131,14 +131,14 @@ INSERT INTO gallery_items (id, sort_order, title, category, image_url, image_pub
 ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), title = VALUES(title), category = VALUES(category), image_url = VALUES(image_url), is_active = VALUES(is_active);
 
 INSERT INTO hero_slides (id, sort_order, image_url, image_public_id, image_alt, title, subtitle, description, is_active) VALUES
-  (1, 1, 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1800&q=85', NULL, 'Profesyonel prodüksiyon kamerası ve set ışıkları', 'Sosyal Medya ve İçerik Üretimi', 'Dijital görünürlüğünüzü artırın', 'Kreatif içerikler, reels planları ve marka diliyle hedef kitlenizin dikkatini düzenli olarak yakalıyoruz.', 1),
-  (2, 2, 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80', NULL, 'Dijital pazarlama analiz ekranı', 'Performans Odaklı Dijital Pazarlama', 'Veriyle büyüyen kampanyalar', 'Reklam, optimizasyon ve dönüşüm odaklı stratejilerle marka yatırımlarınızı daha ölçülebilir hale getiriyoruz.', 1),
+  (1, 1, 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1800&q=85', NULL, 'Çanakkale sosyal medya ajansı Reels ve içerik çekimi', 'Sosyal Medya ve İçerik Üretimi', 'Dijital görünürlüğünüzü artırın', 'Kreatif içerikler, reels planları ve marka diliyle hedef kitlenizin dikkatini düzenli olarak yakalıyoruz.', 1),
+  (2, 2, 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80', NULL, 'Çanakkale sosyal medya ajansı reklam performans analiz ekranı', 'Performans Odaklı Dijital Pazarlama', 'Veriyle büyüyen kampanyalar', 'Reklam, optimizasyon ve dönüşüm odaklı stratejilerle marka yatırımlarınızı daha ölçülebilir hale getiriyoruz.', 1),
   (3, 3, 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=80', NULL, 'Prodüksiyon ve ekip çalışması', 'Prodüksiyon ve Marka Hikayesi', 'Etkileyici görsel anlatım', 'Fotoğraf, video ve kurgu süreçlerini profesyonel ekip akışıyla yönetip güçlü bir marka algısı oluşturuyoruz.', 1)
 ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), image_alt = VALUES(image_alt), title = VALUES(title), subtitle = VALUES(subtitle), description = VALUES(description), is_active = VALUES(is_active);
 
 INSERT INTO section_content (section_key, eyebrow, heading, description) VALUES
-  ('faq', 'SSS', 'Sıkça Sorulan Sorular', 'Çanakkale ve çevre ilçelerde sosyal medya danışmanlığı, web tasarımı, gayrimenkul tanıtımı, drone çekimi ve yerel SEO hizmetlerimizle ilgili en çok merak edilen soruların yanıtlarını aşağıda bulabilirsiniz.'),
+  ('faq', 'SSS', 'Çanakkale Sosyal Medya Ajansı SSS', 'Çanakkale sosyal medya ajansı, Instagram, web tasarımı, gayrimenkul tanıtımı ve drone çekimi hizmetlerimizle ilgili en çok merak edilen soruların yanıtlarını aşağıda bulabilirsiniz.'),
   ('references', 'Referanslar', 'Birlikte Çalıştığımız Markaların Deneyimleri', 'Çanakkale ve çevresinde farklı sektörlerde yürüttüğümüz dijital ve prodüksiyon projelerinden geri bildirimler.'),
   ('gallery', 'Galeri', 'Prodüksiyon ve Dijital Çalışmalarımızdan Seçilmiş Kareler', 'Gayrimenkul, marka tanıtımı, sosyal medya ve kurumsal prodüksiyon projelerimizden öne çıkan görselleri inceleyin.'),
-  ('about', 'Hakkımızda', 'Çanakkale''de markalara yaratıcı ve sonuç odaklı dijital güç katıyoruz.', 'Sosyal medya, prodüksiyon ve dijital pazarlama süreçlerinde markanızın görünürlüğünü ve güven algısını birlikte güçlendiriyoruz.')
+  ('about', 'Hakkımızda', 'Çanakkale Sosyal Medya Ajansı ile Markalara Yaratıcı Dijital Güç Katıyoruz', 'Çanakkale sosyal medya ajansı olarak sosyal medya, prodüksiyon ve dijital pazarlama süreçlerinde markanızın görünürlüğünü ve güven algısını birlikte güçlendiriyoruz.')
 ON DUPLICATE KEY UPDATE eyebrow = VALUES(eyebrow), heading = VALUES(heading), description = VALUES(description);

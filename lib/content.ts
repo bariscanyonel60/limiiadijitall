@@ -12,10 +12,10 @@ export const defaultSiteData: SiteData = {
   },
   hero: {
     eyebrow: "Limia Dijital · Çanakkale",
-    title: "Çanakkale Sosyal Medya Yönetimi",
+    title: "Çanakkale Sosyal Medya Ajansı ile Markanızı Dijitalde Büyütün",
     highlight: "",
     description:
-      "Çanakkale sosyal medya ve Instagram yönetiminde markanıza özel içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi. Yerel işletmeler, emlak ofisleri ve inşaat firmaları için ölçülebilir dijital büyüme.",
+      "Çanakkale sosyal medya ajansı olarak markanıza özel içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi sunuyoruz. Çanakkale sosyal medya ve Instagram yönetiminde yerel işletmeler, emlak ofisleri ve inşaat firmaları için ölçülebilir dijital büyüme sağlıyoruz.",
     primaryButtonLabel: "Ücretsiz Teklif Al",
     primaryButtonHref: "/canakkale-sosyal-medya-yonetimi#iletisim",
     secondaryButtonLabel: "Hizmet Detayları",
@@ -23,13 +23,13 @@ export const defaultSiteData: SiteData = {
     imageUrl:
       "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2400&q=85",
     imagePublicId: null,
-    imageAlt: "Profesyonel prodüksiyon kamerası ve set ışıkları",
+    imageAlt: "Çanakkale sosyal medya ajansı prodüksiyon ve içerik çekimi",
   },
   aboutItems: [
     {
       id: 1,
       sortOrder: 1,
-      body: "Limia Dijital, Çanakkale'de yeni nesil tanıtım, reklam ve dijital pazarlama anlayışıyla markaların dijital dünyada daha güçlü görünmesini sağlayan yaratıcı bir dijital ajanstır.",
+      body: "Limia Dijital, Çanakkale'de faaliyet gösteren bir Çanakkale sosyal medya ajansı olarak tanıtım, reklam ve dijital pazarlama alanında markaların dijital dünyada daha güçlü görünmesini sağlar.",
       isActive: true,
     },
     {
@@ -173,7 +173,7 @@ export const defaultSiteData: SiteData = {
     {
       id: 2,
       sortOrder: 2,
-      title: "Sosyal Medya Yönetimi",
+      title: "Çanakkale Sosyal Medya Ajansı",
       description:
         "Strateji, kreatif üretim ve performans odaklı dijital uygulamaları uçtan uca yönetiyoruz.",
       imageUrl:
@@ -284,7 +284,7 @@ export const defaultSiteData: SiteData = {
     {
       id: 2,
       sortOrder: 2,
-      title: "Sosyal Medya Yönetimi",
+      title: "Çanakkale Sosyal Medya Ajansı Projesi",
       category: "Çanakkale Emlak Sosyal Medya",
       imageUrl:
         "https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1200&q=80",
@@ -327,9 +327,9 @@ export const defaultSiteData: SiteData = {
       id: 1,
       sortOrder: 1,
       tag: "Sosyal Medya",
-      title: "Çanakkale Sosyal Medya Yönetimi ile Yerel Markalar Nasıl Büyür?",
+      title: "Çanakkale Sosyal Medya Ajansı: Yerel Markalar Nasıl Büyür?",
       excerpt:
-        "Çanakkale Emlak Sosyal Medya stratejileriyle emlak ofisleri, inşaat firmaları ve yerel işletmeler için güven veren içerik planları oluşturuyoruz.",
+        "Çanakkale sosyal medya ajansı arayan emlak ofisleri, inşaat firmaları ve yerel işletmeler için Instagram Reels ve içerik planı rehberi.",
       readTime: "4 dk okuma",
       date: "2026",
       isActive: true,
@@ -375,7 +375,7 @@ export const defaultSiteData: SiteData = {
       imageUrl:
         "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1800&q=85",
       imagePublicId: null,
-      imageAlt: "Profesyonel prodüksiyon kamerası ve set ışıkları",
+      imageAlt: "Çanakkale sosyal medya ajansı Reels ve içerik çekimi",
       title: "Sosyal Medya ve İçerik Üretimi",
       subtitle: "Dijital görünürlüğünüzü artırın",
       description:
@@ -388,7 +388,7 @@ export const defaultSiteData: SiteData = {
       imageUrl:
         "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80",
       imagePublicId: null,
-      imageAlt: "Dijital pazarlama analiz ekranı",
+      imageAlt: "Çanakkale sosyal medya ajansı reklam performans analiz ekranı",
       title: "Performans Odaklı Dijital Pazarlama",
       subtitle: "Veriyle büyüyen kampanyalar",
       description:
@@ -412,9 +412,9 @@ export const defaultSiteData: SiteData = {
   sections: {
     faq: {
       eyebrow: "SSS",
-      heading: "Çanakkale Sosyal Medya Yönetimi SSS",
+      heading: "Çanakkale Sosyal Medya Ajansı SSS",
       description:
-        "Çanakkale sosyal medya yönetimi, Instagram, web tasarımı, gayrimenkul tanıtımı ve drone çekimi hizmetlerimizle ilgili en çok merak edilen soruların yanıtlarını aşağıda bulabilirsiniz.",
+        "Çanakkale sosyal medya ajansı, Instagram, web tasarımı, gayrimenkul tanıtımı ve drone çekimi hizmetlerimizle ilgili en çok merak edilen soruların yanıtlarını aşağıda bulabilirsiniz.",
     },
     references: {
       eyebrow: "Referanslar",
@@ -430,9 +430,9 @@ export const defaultSiteData: SiteData = {
     },
     about: {
       eyebrow: "Hakkımızda",
-      heading: "Çanakkale'de markalara yaratıcı ve sonuç odaklı dijital güç katıyoruz.",
+      heading: "Çanakkale Sosyal Medya Ajansı ile Markalara Yaratıcı Dijital Güç Katıyoruz",
       description:
-        "Sosyal medya, prodüksiyon ve dijital pazarlama süreçlerinde markanızın görünürlüğünü ve güven algısını birlikte güçlendiriyoruz.",
+        "Çanakkale sosyal medya ajansı olarak sosyal medya, prodüksiyon ve dijital pazarlama süreçlerinde markanızın görünürlüğünü ve güven algısını birlikte güçlendiriyoruz.",
     },
   },
   galleryItems: [
@@ -531,9 +531,9 @@ export const defaultSiteData: SiteData = {
     {
       id: 1,
       sortOrder: 1,
-      question: "Çanakkale sosyal medya yönetimi hizmetiniz neleri kapsıyor?",
+      question: "Çanakkale sosyal medya ajansı hizmetiniz neleri kapsıyor?",
       answer:
-        "Limia Dijital olarak Çanakkale sosyal medya ve sosyal medya yönetimi kapsamında Instagram, Facebook hesap yönetimi, içerik planı, Reels üretimi, topluluk yönetimi ve Meta reklam kampanyaları sunuyoruz. Çanakkale merkez başta olmak üzere Biga, Gelibolu, Ezine ve tüm çevre ilçelerde hizmet veriyoruz.",
+        "Limia Dijital olarak Çanakkale sosyal medya ajansı kapsamında Instagram, Facebook hesap yönetimi, içerik planı, Reels üretimi, topluluk yönetimi ve Meta reklam kampanyaları sunuyoruz. Çanakkale sosyal medya ve sosyal medya yönetimi ihtiyaçlarınız için Biga, Gelibolu, Ezine ve tüm çevre ilçelerde hizmet veriyoruz.",
       isActive: true,
     },
     {

@@ -37,7 +37,7 @@ export function StickyTimeline() {
             id="workflow-heading"
             className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
           >
-            Projeleri fikirden performansa kadar uçtan uca yönetiyoruz.
+            Çanakkale Sosyal Medya Ajansı Projelerini Fikirden Performansa Taşıyoruz
           </h2>
           <p className="mt-5 text-base leading-8 text-limia-dark/70">
             Keşiften yayına, optimizasyondan raporlamaya kadar her adımı markanızın

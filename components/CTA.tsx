@@ -9,11 +9,11 @@ export function CTA() {
           id="cta-heading"
           className="text-balance text-3xl font-bold leading-tight md:text-4xl"
         >
-          Çanakkale Sosyal Medya Yönetimi ile Hemen Başlayalım
+          Çanakkale Sosyal Medya Ajansı ile Hemen Başlayalım
         </h2>
         <p className="max-w-2xl text-base leading-8 text-white/70">
-          Çanakkale sosyal medya, gayrimenkul pazarlama, drone çekimi ve prodüksiyon
-          ihtiyaçlarınız için markanıza özel ölçülebilir çözümler üretelim.
+          Çanakkale sosyal medya ajansı olarak gayrimenkul pazarlama, drone çekimi ve
+          prodüksiyon ihtiyaçlarınız için markanıza özel ölçülebilir çözümler üretelim.
         </p>
         <Link
           href="/canakkale-sosyal-medya-yonetimi#iletisim"

@@ -13,23 +13,24 @@ import { siteUrl } from "@/lib/site-url";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Blog | Çanakkale Drone Çekimi ve Dijital Pazarlama Rehberleri",
+  title: "Çanakkale Sosyal Medya Ajansı Rehberleri",
   description:
-    "Çanakkale drone çekimi, emlak tanıtım filmi, gayrimenkul pazarlama ve sosyal medya yönetimi hakkında SEO odaklı rehberler. Limia Dijital blog.",
+    "Çanakkale sosyal medya ajansı rehberleri: Instagram, Reels, içerik planı, emlak sosyal medya ve dijital pazarlama ipuçları. Limia Dijital blog.",
   keywords: [
-    "Çanakkale drone çekimi",
-    "emlak drone çekimi",
-    "gayrimenkul tanıtım filmi",
-    "Çanakkale dijital pazarlama",
-    "villa drone çekimi",
+    "Çanakkale sosyal medya ajansı",
+    "Çanakkale sosyal medya",
+    "Çanakkale sosyal medya yönetimi",
+    "sosyal medya ajansı Çanakkale",
+    "Çanakkale emlak sosyal medya",
+    "Instagram Reels Çanakkale",
   ],
   alternates: {
     canonical: `${siteUrl}/blog`,
   },
   openGraph: {
-    title: "Limia Dijital Blog",
+    title: "Çanakkale Sosyal Medya Ajansı Rehberleri | Limia Dijital",
     description:
-      "Çanakkale'de drone çekimi, emlak tanıtımı ve dijital pazarlama rehberleri.",
+      "Çanakkale sosyal medya ajansı, içerik üretimi ve dijital pazarlama rehberleri.",
     url: `${siteUrl}/blog`,
     type: "website",
   },
@@ -54,12 +55,15 @@ export default async function BlogPage() {
                 Blog
               </p>
               <h1 className="mt-4 text-balance text-4xl font-bold leading-tight text-limia-dark md:text-6xl">
-                Çanakkale Drone Çekimi ve Dijital Pazarlama Rehberleri
+                Çanakkale Sosyal Medya Ajansı Rehberleri
               </h1>
               <p className="mt-6 text-base leading-8 text-limia-dark/70 md:text-lg">
-                Emlak ve gayrimenkul portföylerinizin daha hızlı ilgi görmesi için
-                havadan tanıtım, sosyal medya ve prodüksiyon stratejilerini burada
-                paylaşıyoruz.
+                <strong>Çanakkale sosyal medya ajansı</strong> arayan işletmeler için
+                Instagram yönetimi, Reels üretimi, emlak sosyal medya stratejileri ve
+                dijital pazarlama ipuçlarını burada paylaşıyoruz. Limia Dijital olarak
+                yerel markalar, emlak ofisleri ve inşaat firmalarına yönelik{" "}
+                <strong>Çanakkale sosyal medya ajansı</strong> içeriklerini düzenli
+                olarak güncelliyoruz.
               </p>
             </div>
 
@@ -77,17 +81,18 @@ export default async function BlogPage() {
 
             <div className="mt-16 rounded-4xl border border-primary/20 bg-white p-8 md:p-10">
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">
-                Drone çekimi teklifi
+                Sosyal medya ajansı
               </p>
               <h2 className="mt-4 text-2xl font-bold text-limia-dark md:text-3xl">
-                Portföyünüz için ücretsiz çekim planı alın
+                Çanakkale sosyal medya ajansı ile markanızı büyütün
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-8 text-limia-dark/70">
-                Çanakkale ve çevre ilçelerde villa, arsa ve proje tanıtımları için
-                4K drone prodüksiyonu.
+                İçerik planı, Reels prodüksiyonu ve Meta reklam yönetimi için Limia
+                Dijital&apos;den ücretsiz keşif görüşmesi alın. Çanakkale ve çevre
+                ilçelerde yerel işletmelere özel sosyal medya paketleri sunuyoruz.
               </p>
               <Link
-                href="/#iletisim"
+                href="/canakkale-sosyal-medya-yonetimi#iletisim"
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-limia-dark"
               >
                 İletişime geç

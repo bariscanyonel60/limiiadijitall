@@ -4,6 +4,11 @@ export const socialMediaLandingPath = SOCIAL_MEDIA_LANDING_PATH;
 
 export const socialMediaLandingFaq = [
   {
+    question: "Çanakkale sosyal medya ajansı olarak hangi hizmetleri sunuyorsunuz?",
+    answer:
+      "Limia Dijital, Çanakkale sosyal medya ajansı olarak Instagram, Facebook hesap yönetimi, içerik planı, Reels üretimi, topluluk yönetimi ve Meta reklam kampanyaları sunar. Çanakkale sosyal medya yönetimi süreçlerini yerel pazar dinamiklerine göre planlarız.",
+  },
+  {
     question: "Çanakkale sosyal medya yönetimi nedir?",
     answer:
       "Çanakkale sosyal medya yönetimi; işletmenizin Instagram, Facebook ve diğer platformlardaki hesaplarının strateji, içerik üretimi, paylaşım takvimi, topluluk yönetimi ve reklam optimizasyonu ile profesyonel şekilde yürütülmesidir. Limia Dijital bu süreci Çanakkale pazar dinamiklerine göre planlar.",

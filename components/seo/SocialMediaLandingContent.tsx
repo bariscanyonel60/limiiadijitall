@@ -36,14 +36,15 @@ export function SocialMediaLandingContent({ settings }: SocialMediaLandingConten
             Limia Dijital · Çanakkale
           </p>
           <h1 className="mt-4 text-balance text-4xl font-bold leading-tight text-limia-dark md:text-6xl">
-            Çanakkale Sosyal Medya Yönetimi
+            Çanakkale Sosyal Medya Ajansı ile Profesyonel Yönetim Hizmeti
           </h1>
           <p className="mt-6 text-lg leading-8 text-limia-dark/70">
-            <strong>Çanakkale sosyal medya</strong> ve{" "}
-            <strong>Çanakkale sosyal medya yönetimi</strong> arayan işletmeler için
+            <strong>Çanakkale sosyal medya ajansı</strong> arayan işletmeler için
             strateji, içerik üretimi, Reels prodüksiyonu ve Meta reklam yönetimini tek
-            çatı altında sunuyoruz. Yerel pazarı bilen ekibimizle markanızı
-            Instagram&apos;da güvenilir ve profesyonel konumlandırıyoruz.
+            çatı altında sunuyoruz. <strong>Çanakkale sosyal medya</strong> ve{" "}
+            <strong>Çanakkale sosyal medya yönetimi</strong> ihtiyaçlarınız için yerel
+            pazarı bilen ekibimizle markanızı Instagram&apos;da güvenilir ve profesyonel
+            konumlandırıyoruz.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <a
@@ -66,7 +67,7 @@ export function SocialMediaLandingContent({ settings }: SocialMediaLandingConten
 
         <section className="mx-auto mt-20 max-w-4xl">
           <h2 className="text-3xl font-bold text-limia-dark">
-            Çanakkale&apos;de Sosyal Medya Yönetimi Neden Kritik?
+            Çanakkale Sosyal Medya Yönetimi Neden Kritik?
           </h2>
           <p className="mt-6 text-base leading-8 text-limia-dark/70">
             Çanakkale&apos;de müşteriler satın alma kararını çoğu zaman Google aramasından
@@ -86,7 +87,7 @@ export function SocialMediaLandingContent({ settings }: SocialMediaLandingConten
 
         <section className="mt-20 rounded-4xl border border-primary/20 bg-white p-8 md:p-12">
           <h2 className="text-3xl font-bold text-limia-dark">
-            Çanakkale Sosyal Medya Yönetimi Hizmet Kapsamımız
+            Çanakkale Sosyal Medya Ajansı Hizmet Kapsamımız
           </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {socialMediaServiceItems.map((item) => (
@@ -100,7 +101,7 @@ export function SocialMediaLandingContent({ settings }: SocialMediaLandingConten
 
         <section className="mx-auto mt-20 max-w-4xl">
           <h2 className="text-3xl font-bold text-limia-dark">
-            Kimler İçin Çanakkale Sosyal Medya Hizmeti?
+            Kimler İçin Çanakkale Sosyal Medya Ajansı Hizmeti?
           </h2>
           <ul className="mt-8 grid gap-3 md:grid-cols-2">
             {socialMediaAudienceItems.map((item) => (
@@ -116,7 +117,7 @@ export function SocialMediaLandingContent({ settings }: SocialMediaLandingConten
 
         <section className="mx-auto mt-20 max-w-4xl">
           <h2 className="text-3xl font-bold text-limia-dark">
-            Çanakkale ve İlçelerde Sosyal Medya Yönetimi
+            Çanakkale Sosyal Medya ve İlçelerde Yönetim
           </h2>
           <p className="mt-6 text-base leading-8 text-limia-dark/70">
             Hizmet ağımız yalnızca Çanakkale merkezle sınırlı değildir. Aşağıdaki
@@ -136,7 +137,7 @@ export function SocialMediaLandingContent({ settings }: SocialMediaLandingConten
 
         <section className="mx-auto mt-20 max-w-4xl">
           <h2 className="text-3xl font-bold text-limia-dark">
-            Çanakkale Sosyal Medya Yönetimi SSS
+            Çanakkale Sosyal Medya Ajansı SSS
           </h2>
           <div className="mt-8 grid gap-4">
             {socialMediaLandingFaq.map((item) => (
@@ -161,10 +162,10 @@ export function SocialMediaLandingContent({ settings }: SocialMediaLandingConten
             Ücretsiz keşif görüşmesi
           </p>
           <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-            Çanakkale Sosyal Medya Yönetimi Teklifi Alın
+            Çanakkale Sosyal Medya Ajansı Teklifi Alın
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-8 text-white/75">
-            Markanızın hedeflerini dinleyelim; Çanakkale sosyal medya yönetimi için size
+            Markanızın hedeflerini dinleyelim; Çanakkale sosyal medya ajansı olarak size
             özel içerik planı ve bütçe dostu teklif hazırlayalım.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">

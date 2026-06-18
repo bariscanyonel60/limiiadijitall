@@ -22,16 +22,16 @@ import type { Metadata } from "next";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Çanakkale Sosyal Medya Yönetimi",
+  title: "Çanakkale Sosyal Medya Ajansı Hizmetleri",
   description:
-    "Çanakkale sosyal medya ve sosyal medya yönetimi hizmeti: Instagram, Reels, içerik planı ve Meta reklamları. Limia Dijital — yerel markalar için profesyonel ajans.",
+    "Çanakkale sosyal medya ajansı: Instagram, Reels, içerik planı ve Meta reklamları. Limia Dijital ile yerel markanız için profesyonel sosyal medya yönetimi.",
   alternates: {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Çanakkale Sosyal Medya Yönetimi | Limia Dijital",
+    title: "Çanakkale Sosyal Medya Ajansı | Limia Dijital",
     description:
-      "Çanakkale sosyal medya yönetimi ile markanızı Instagram'da büyütün. İçerik, Reels ve Meta reklam yönetimi.",
+      "Çanakkale sosyal medya ajansı olarak markanızı Instagram'da büyütün. İçerik, Reels ve Meta reklam yönetimi.",
     url: siteUrl,
   },
 };

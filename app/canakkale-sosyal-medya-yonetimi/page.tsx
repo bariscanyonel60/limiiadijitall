@@ -10,14 +10,15 @@ import { siteUrl } from "@/lib/site-url";
 
 export const revalidate = 60;
 
-const pageTitle = "Çanakkale Sosyal Medya Yönetimi";
+const pageTitle = "Çanakkale Sosyal Medya Ajansı Hizmetleri";
 const pageDescription =
-  "Çanakkale sosyal medya yönetimi ve Instagram ajans hizmeti: içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi. Limia Dijital ile yerel markanızı büyütün.";
+  "Çanakkale sosyal medya ajansı: içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi. Limia Dijital ile yerel markanızı Instagram'da büyütün.";
 
 export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
   keywords: [
+    "Çanakkale sosyal medya ajansı",
     "Çanakkale sosyal medya",
     "Çanakkale sosyal medya yönetimi",
     "Çanakkale Instagram yönetimi",

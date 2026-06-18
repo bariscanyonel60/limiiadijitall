@@ -22,12 +22,12 @@ export async function Blog() {
               id="blog-heading"
               className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
             >
-              Çanakkale Drone Çekimi ve Dijital Pazarlama İçerikleri
+              Çanakkale Sosyal Medya Ajansı Rehberleri
             </h2>
             <p className="mt-6 text-base leading-8 text-limia-dark/70">
-              Emlak ve gayrimenkul portföylerinde havadan tanıtım, sosyal medya ve
-              prodüksiyon stratejileri. Google&apos;da aranan drone ve emlak
-              tanıtım kelimelerine odaklı rehberler.
+              <strong>Çanakkale sosyal medya ajansı</strong> içerikleri, emlak sosyal
+              medya stratejileri ve dijital pazarlama ipuçları. Google&apos;da aranan
+              sosyal medya ve yerel marka büyüme kelimelerine odaklı rehberler.
             </p>
           </div>
           <Link

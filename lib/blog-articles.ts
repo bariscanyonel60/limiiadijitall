@@ -34,7 +34,7 @@ const droneArticle: BlogArticle = {
   readTime: "9 dk okuma",
   date: "12 Haziran 2026",
   publishedAt: "2026-06-12",
-  featured: true,
+  featured: false,
   keywords: [
     "Çanakkale drone çekimi",
     "emlak drone çekimi",
@@ -174,14 +174,17 @@ const supportingArticles: BlogArticle[] = [
   {
     slug: "canakkale-sosyal-medya-yonetimi-yerel-markalar",
     tag: "Sosyal Medya",
+    featured: true,
     title:
-      "Çanakkale Sosyal Medya Yönetimi: Yerel Markalar ve Emlak Ofisleri İçin Büyüme Rehberi",
+      "Çanakkale Sosyal Medya Ajansı: Yerel Markalar ve Emlak Ofisleri İçin Büyüme Rehberi",
     excerpt:
-      "Çanakkale sosyal medya yönetimi ile emlak ofisleri, inşaat firmaları ve yerel işletmeler güven veren içerik planı kurar. Instagram Reels, içerik takvimi ve emlak sosyal medya stratejileri bu rehberde.",
+      "Çanakkale sosyal medya ajansı arayan emlak ofisleri, inşaat firmaları ve yerel işletmeler için Instagram Reels, içerik takvimi ve güven veren sosyal medya stratejileri bu rehberde.",
     readTime: "10 dk okuma",
     date: "15 Ocak 2026",
     publishedAt: "2026-01-15",
     keywords: [
+      "Çanakkale sosyal medya ajansı",
+      "Çanakkale sosyal medya",
       "Çanakkale sosyal medya yönetimi",
       "Çanakkale emlak sosyal medya",
       "yerel işletme sosyal medya",
@@ -194,15 +197,15 @@ const supportingArticles: BlogArticle[] = [
     sections: [
       {
         type: "paragraph",
-        text: "Çanakkale'de bir emlak ofisi, inşaat firması, restoran veya butik işletme olarak sosyal medyada görünür olmak artık isteğe bağlı değil. Müşteriler sizi Google'da aradıktan sonra Instagram profilinize bakıyor; son paylaşım tarihinize, görsel kalitenize ve yorumlara güven kararı veriyor. Boş veya düzensiz bir profil, sahada güçlü bir marka olsanız bile dijitalde güven kaybettirir.",
+        text: "Çanakkale'de bir emlak ofisi, inşaat firması, restoran veya butik işletme olarak sosyal medyada görünür olmak artık isteğe bağlı değil. Müşteriler sizi Google'da aradıktan sonra Instagram profilinize bakıyor; son paylaşım tarihinize, görsel kalitenize ve yorumlara güven kararı veriyor. Boş veya düzensiz bir profil, sahada güçlü bir marka olsanız bile dijitalde güven kaybettirir. Doğru bir Çanakkale sosyal medya ajansı ile çalışmak bu güveni sistemli şekilde inşa eder.",
       },
       {
         type: "paragraph",
-        text: "Limia Dijital olarak Çanakkale ve çevre ilçelerde sosyal medya yönetimi, içerik üretimi ve reklam kampanyalarını tek çatı altında yürütüyoruz. Bu rehberde; yerel markaların hangi platformlara odaklanması gerektiğini, emlak sektörüne özel sosyal medya taktiklerini ve sürdürülebilir bir büyüme planını adım adım anlatıyoruz.",
+        text: "Limia Dijital, Çanakkale ve çevre ilçelerde faaliyet gösteren bir Çanakkale sosyal medya ajansı olarak sosyal medya yönetimi, içerik üretimi ve reklam kampanyalarını tek çatı altında yürütür. Bu rehberde; yerel markaların hangi platformlara odaklanması gerektiğini, emlak sektörüne özel sosyal medya taktiklerini ve sürdürülebilir bir büyüme planını adım adım anlatıyoruz.",
       },
       {
         type: "heading",
-        text: "Google'da en çok aranan sosyal medya kelimeleri",
+        text: "Google'da en çok aranan sosyal medya ajansı kelimeleri",
       },
       {
         type: "paragraph",
@@ -211,8 +214,8 @@ const supportingArticles: BlogArticle[] = [
       {
         type: "list",
         items: [
-          "Çanakkale sosyal medya yönetimi / sosyal medya ajansı Çanakkale",
-          "Çanakkale emlak sosyal medya / emlak ofisi Instagram yönetimi",
+          "Çanakkale sosyal medya ajansı / Çanakkale sosyal medya yönetimi",
+          "sosyal medya ajansı Çanakkale / Çanakkale emlak sosyal medya",
           "Instagram Reels çekimi Çanakkale / kısa video içerik üretimi",
           "yerel işletme sosyal medya / küçük işletme dijital pazarlama",
           "gayrimenkul Instagram / villa tanıtımı sosyal medya",
@@ -223,7 +226,15 @@ const supportingArticles: BlogArticle[] = [
       {
         type: "callout",
         title: "Yerel SEO ipucu",
-        text: "Yalnızca “sosyal medya yönetimi” yazmak yerine “Çanakkale emlak sosyal medya yönetimi” veya “Biga inşaat firması Instagram” gibi ilçe + sektör kombinasyonları hem Google hem platform içi aramalarda daha net eşleşme sağlar.",
+        text: "Yalnızca “sosyal medya yönetimi” yazmak yerine “Çanakkale sosyal medya ajansı” veya “Biga emlak sosyal medya yönetimi” gibi ilçe + sektör kombinasyonları hem Google hem platform içi aramalarda daha net eşleşme sağlar.",
+      },
+      {
+        type: "heading",
+        text: "Çanakkale sosyal medya ajansı ile çalışmanın avantajları",
+      },
+      {
+        type: "paragraph",
+        text: "Profesyonel bir Çanakkale sosyal medya ajansı; içerik takvimi, görsel üretim, reklam optimizasyonu ve topluluk yönetimini tek ekipte birleştirir. Ajans dışında her görevi ayrı freelancer veya iç ekip parçasıyla yürütmek hem maliyeti hem koordinasyon süresini artırır. Limia Dijital bu bütüncül modeli Çanakkale pazar dinamiklerine göre uygular.",
       },
       {
         type: "heading",
@@ -366,11 +377,11 @@ const supportingArticles: BlogArticle[] = [
       },
       {
         type: "heading",
-        text: "Limia Dijital sosyal medya yönetimi süreci",
+        text: "Limia Dijital: Çanakkale sosyal medya ajansı süreci",
       },
       {
         type: "paragraph",
-        text: "Çanakkale sosyal medya yönetimi hizmetimiz şu adımlarla ilerler: marka analizi ve rakip incelemesi, içerik stratejisi ve takvim oluşturma, profesyonel fotoğraf/video çekimi, paylaşım ve topluluk yönetimi, aylık performans raporu. Emlak ofisleri için drone çekimi ve portföy prodüksiyonunu sosyal medya planıyla birleştirerek tek çatı altında tutuyoruz; böylece görsel kalite ile paylaşım stratejisi birbirinden kopmuyor.",
+        text: "Çanakkale sosyal medya ajansı hizmetimiz şu adımlarla ilerler: marka analizi ve rakip incelemesi, içerik stratejisi ve takvim oluşturma, profesyonel fotoğraf/video çekimi, paylaşım ve topluluk yönetimi, aylık performans raporu. Emlak ofisleri için drone çekimi ve portföy prodüksiyonunu sosyal medya planıyla birleştirerek tek çatı altında tutuyoruz; böylece görsel kalite ile paylaşım stratejisi birbirinden kopmuyor.",
       },
       {
         type: "list",
@@ -389,12 +400,12 @@ const supportingArticles: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "Çanakkale sosyal medya yönetimi fiyatları; paylaşım sıklığı, çekim ihtiyacı, reklam bütçesi ve hesap sayısına göre değişir. Paket halinde sunmak hem sizin hem ajansın süreci netleştirir. İlk ay genellikle strateji ve profil düzenlemesi ağırlıklı geçer; ikinci aydan itibaren içerik ritmi oturur. Emlak sektöründe drone ve profesyonel fotoğraf çekimi sosyal medya paketine dahil edildiğinde ilan kalitesi ve etkileşim birlikte yükselir.",
+        text: "Çanakkale sosyal medya ajansı fiyatları; paylaşım sıklığı, çekim ihtiyacı, reklam bütçesi ve hesap sayısına göre değişir. Paket halinde sunmak hem sizin hem ajansın süreci netleştirir. İlk ay genellikle strateji ve profil düzenlemesi ağırlıklı geçer; ikinci aydan itibaren içerik ritmi oturur. Emlak sektöründe drone ve profesyonel fotoğraf çekimi sosyal medya paketine dahil edildiğinde ilan kalitesi ve etkileşim birlikte yükselir.",
       },
       {
         type: "callout",
         title: "Sonuç",
-        text: "Çanakkale'de yerel marka büyümesinin en hızlı yolu, güven veren ve düzenli bir sosyal medya varlığıdır. Emlak ofisleri için portföy odaklı Reels, inşaat firmaları için şantiye şeffaflığı, turizm işletmeleri için mevsimsel kampanyalar — hepsi aynı disiplinle yönetildiğinde sonuç verir. Limia Dijital ile ücretsiz ön analiz ve içerik planı için iletişime geçebilirsiniz.",
+        text: "Çanakkale'de yerel marka büyümesinin en hızlı yolu, güven veren ve düzenli bir sosyal medya varlığıdır. Emlak ofisleri için portföy odaklı Reels, inşaat firmaları için şantiye şeffaflığı, turizm işletmeleri için mevsimsel kampanyalar — hepsi doğru bir Çanakkale sosyal medya ajansı ile yönetildiğinde sonuç verir. Limia Dijital ile ücretsiz ön analiz ve içerik planı için iletişime geçebilirsiniz.",
       },
     ],
   },
@@ -516,7 +527,7 @@ const supportingArticles: BlogArticle[] = [
       },
       {
         type: "internalLink",
-        label: "Çanakkale Sosyal Medya Yönetimi Rehberi",
+        label: "Çanakkale Sosyal Medya Ajansı Rehberi",
         slug: "canakkale-sosyal-medya-yonetimi-yerel-markalar",
         description:
           "Yerel markalar için içerik takvimi, Reels stratejisi ve emlak odaklı sosyal medya planı.",
@@ -809,7 +820,7 @@ const supportingArticles: BlogArticle[] = [
       },
       {
         type: "internalLink",
-        label: "Çanakkale Sosyal Medya Yönetimi Rehberi",
+        label: "Çanakkale Sosyal Medya Ajansı Rehberi",
         slug: "canakkale-sosyal-medya-yonetimi-yerel-markalar",
         description: "Emlak ofisleri için haftalık içerik takvimi ve Reels stratejisi.",
       },

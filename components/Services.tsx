@@ -53,7 +53,7 @@ export function Services({
               id="services-heading"
               className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
             >
-              Çanakkale Sosyal Medya Yönetimi ve Dijital Hizmetler
+              Çanakkale Sosyal Medya Ajansı ve Dijital Hizmetler
             </h2>
           </div>
           <div>
@@ -63,9 +63,9 @@ export function Services({
                 href="/canakkale-sosyal-medya-yonetimi"
                 className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition hover:text-limia-dark"
               >
-                Çanakkale sosyal medya yönetimi
-              </Link>
-              , gayrimenkul tanıtımı, profesyonel çekim ve dijital marka oluşturma
+                Çanakkale sosyal medya ajansı
+              </Link>{" "}
+              hizmetimizle gayrimenkul tanıtımı, profesyonel çekim ve dijital marka oluşturma
               alanlarında markalara uçtan uca çözümler sunuyoruz. Her sektörün
               ihtiyacını analiz ediyor, markanıza özel içerik, tasarım ve dijital
               iletişim stratejileri geliştiriyoruz.

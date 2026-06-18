@@ -22,9 +22,9 @@ const CTA_BY_TAG: Record<string, CtaContent> = {
     button: "Portföy görüşmesi",
   },
   "Sosyal Medya": {
-    title: "Çanakkale sosyal medya yönetimi için teklif alın",
+    title: "Çanakkale sosyal medya ajansı için teklif alın",
     description:
-      "İçerik planı, Reels üretimi ve topluluk yönetimi ile markanızı düzenli ve güven veren şekilde büyütün.",
+      "Çanakkale sosyal medya ajansı hizmetimizle içerik planı, Reels üretimi ve topluluk yönetimi ile markanızı düzenli büyütün.",
     button: "Ücretsiz analiz",
   },
   "Dijital Strateji": {
