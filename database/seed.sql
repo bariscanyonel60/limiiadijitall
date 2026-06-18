@@ -23,14 +23,14 @@ INSERT INTO hero_content (
   image_alt
 ) VALUES (
   1,
-  'Çanakkale Dijital Pazarlama Ajansı',
-  'Dijitalde Görünür Olun,',
-  'Değerinizi Yansıtın.',
-  'Dijitalde görünür olun, değerinizi yansıtın. Limia Dijital; Çanakkale sosyal medya yönetimi, gayrimenkul pazarlama, video prodüksiyon ve yaratıcı içeriklerle markanızın her temas noktasında güçlü bir algı inşa eder.',
-  'Hizmetlerimiz',
-  '#hizmetlerimiz',
-  'Projeleri İncele',
-  '#projeler',
+  'Limia Dijital · Çanakkale',
+  'Çanakkale Sosyal Medya Yönetimi',
+  '',
+  'Çanakkale sosyal medya ve Instagram yönetiminde markanıza özel içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi. Yerel işletmeler, emlak ofisleri ve inşaat firmaları için ölçülebilir dijital büyüme.',
+  'Ücretsiz Teklif Al',
+  '/canakkale-sosyal-medya-yonetimi#iletisim',
+  'Hizmet Detayları',
+  '/canakkale-sosyal-medya-yonetimi',
   'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2400&q=85',
   NULL,
   'Profesyonel prodüksiyon kamerası ve set ışıkları'
@@ -89,15 +89,16 @@ INSERT INTO projects (id, sort_order, title, category, image_url, image_public_i
   (5, 5, 'Arsa Tanıtım Çekimi', 'Çanakkale Gayrimenkul Pazarlama', 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80', NULL, 1)
 ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), title = VALUES(title), category = VALUES(category), is_active = VALUES(is_active);
 
-INSERT INTO blog_posts (id, sort_order, tag, title, excerpt, read_time, published_year, is_active) VALUES
-  (1, 1, 'Sosyal Medya', 'Çanakkale Sosyal Medya Yönetimi ile Yerel Markalar Nasıl Büyür?', 'Çanakkale Emlak Sosyal Medya stratejileriyle emlak ofisleri, inşaat firmaları ve yerel işletmeler için güven veren içerik planları oluşturuyoruz.', '4 dk okuma', '2026', 1),
-  (2, 2, 'Dijital Strateji', 'Çanakkale Dijital Pazarlama Ajansı Seçerken Nelere Bakılmalı?', 'Google reklamları, kreatif içerik ve dönüşüm odaklı kampanya yapısını tek merkezden yöneten bir ajansla dijital yatırımınız daha ölçülebilir hale gelir.', '5 dk okuma', '2026', 1),
-  (3, 3, 'Prodüksiyon', 'Çanakkale Profesyonel Fotoğrafçı ve Çanakkale Video Çekimi Rehberi', 'Kurumsal tanıtım, villa çekimi, ürün fotoğrafı ve Gayrimenkul Tanıtım Filmi projelerinde doğru çekim planı marka algısını doğrudan güçlendirir.', '6 dk okuma', '2026', 1),
-  (4, 4, 'Gayrimenkul', 'Çanakkale Gayrimenkul Pazarlama ve Çanakkale Drone Çekimi', 'Arsa, tarla, villa ve konut projelerinde havadan görüntüleme; lokasyon, çevre ve yatırım değerini alıcıya daha hızlı anlatır.', '4 dk okuma', '2026', 1)
-ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), tag = VALUES(tag), title = VALUES(title), excerpt = VALUES(excerpt), read_time = VALUES(read_time), published_year = VALUES(published_year), is_active = VALUES(is_active);
+INSERT INTO blog_posts (id, sort_order, slug, tag, title, excerpt, read_time, published_year, published_at, keywords, is_active) VALUES
+  (5, 1, 'canakkale-drone-cekimi-emlak-satis-hizi', 'Drone Çekimi', 'Çanakkale Drone Çekimi: Emlak ve Gayrimenkul Satışını Hızlandıran Havadan Tanıtım Rehberi', 'Çanakkale''de villa, arsa ve konut projelerinde profesyonel drone çekimi; ilanlarınızın daha hızlı ilgi görmesini sağlar.', '9 dk okuma', '12 Haziran 2026', '2026-06-12', 'Çanakkale drone çekimi, emlak drone çekimi, gayrimenkul drone çekimi', 1),
+  (1, 2, 'canakkale-sosyal-medya-yonetimi-yerel-markalar', 'Sosyal Medya', 'Çanakkale Sosyal Medya Yönetimi: Yerel Markalar ve Emlak Ofisleri İçin Büyüme Rehberi', 'Çanakkale sosyal medya yönetimi ile emlak ofisleri ve yerel işletmeler için güven veren içerik planı.', '10 dk okuma', '15 Ocak 2026', '2026-01-15', 'Çanakkale sosyal medya yönetimi, Çanakkale emlak sosyal medya', 1),
+  (2, 3, 'canakkale-dijital-pazarlama-ajansi-secimi', 'Dijital Strateji', 'Çanakkale Dijital Pazarlama Ajansı Seçimi: 2026 Rehberi ve Kontrol Listesi', 'Çanakkale dijital pazarlama ajansı ararken portföy, raporlama ve yerel pazar deneyimini nasıl değerlendirirsiniz?', '9 dk okuma', '10 Şubat 2026', '2026-02-10', 'Çanakkale dijital pazarlama ajansı, Google Ads Çanakkale', 1),
+  (3, 4, 'canakkale-profesyonel-fotograf-video-cekimi', 'Prodüksiyon', 'Çanakkale Profesyonel Fotoğrafçı ve Video Çekimi: Prodüksiyon Rehberi', 'Villa, kurumsal tanıtım ve gayrimenkul prodüksiyonu için çekim planı ve teslim formatları.', '9 dk okuma', '5 Mart 2026', '2026-03-05', 'Çanakkale profesyonel fotoğrafçı, Çanakkale video çekimi', 1),
+  (4, 5, 'canakkale-gayrimenkul-pazarlama-drone', 'Gayrimenkul', 'Çanakkale Gayrimenkul Pazarlama: Drone, İlan ve Dijital Satış Stratejisi', 'Arsa, villa ve konut projelerinde drone çekimi ve ilan optimizasyonu ile hızlı satış stratejileri.', '10 dk okuma', '20 Nisan 2026', '2026-04-20', 'Çanakkale gayrimenkul pazarlama, Çanakkale drone çekimi', 1)
+ON DUPLICATE KEY UPDATE sort_order = VALUES(sort_order), slug = VALUES(slug), tag = VALUES(tag), title = VALUES(title), excerpt = VALUES(excerpt), read_time = VALUES(read_time), published_year = VALUES(published_year), published_at = VALUES(published_at), keywords = VALUES(keywords), is_active = VALUES(is_active);
 
 INSERT INTO faq_items (id, sort_order, question, answer, is_active) VALUES
-  (1, 1, 'Çanakkale ve çevre ilçelerinde sosyal medya danışmanlığı hizmetiniz neleri kapsıyor?', 'Limia Dijital olarak Çanakkale merkez başta olmak üzere Biga, Çan, Gelibolu, Ezine gibi tüm çevre ilçelerdeki işletmeler için kapsamlı sosyal medya yönetimi sunuyoruz. Markanızın hedef kitlesine uygun stratejiler oluşturuyor, profesyonel içerik üretimi, düzenli paylaşım, topluluk yönetimi ve hedef kitle odaklı sponsorlu reklam (Meta Ads) kampanyaları ile dijital görünürlüğünüzü artırıyoruz.', 1),
+  (1, 1, 'Çanakkale sosyal medya yönetimi hizmetiniz neleri kapsıyor?', 'Limia Dijital olarak Çanakkale sosyal medya ve sosyal medya yönetimi kapsamında Instagram, Facebook hesap yönetimi, içerik planı, Reels üretimi, topluluk yönetimi ve Meta reklam kampanyaları sunuyoruz. Çanakkale merkez başta olmak üzere Biga, Gelibolu, Ezine ve tüm çevre ilçelerde hizmet veriyoruz.', 1),
   (2, 2, 'İşletmem için nasıl bir web sitesi yaptırabilirim?', 'İşletmenizin ihtiyaçlarına özel, mobil cihazlarla tam uyumlu (responsive), hızlı açılan ve SEO altyapısı güçlü modern web siteleri geliştiriyoruz. Kurumsal tanıtım sitelerinden, gelişmiş listeleme altyapılarına kadar markanızı dijital dünyada en iyi şekilde temsil edecek, güncel yazılım teknolojileriyle desteklenen web tasarım çözümleri sunuyoruz.', 1),
   (3, 3, 'Gayrimenkul tanıtımı ve drone çekimi hizmetleriniz emlak satışlarını nasıl etkiler?', 'Profesyonel gayrimenkul çekimleri ve yüksek çözünürlüklü (4K) drone çekimleri, ilanlarınızın potansiyel alıcılar üzerinde çok daha etkileyici ve güven verici bir ilk izlenim bırakmasını sağlar. Çanakkale ve çevresindeki emlak projelerinizin, arazilerinizin ve villalarınızın havadan ve karadan profesyonel tanıtım videolarını hazırlayarak, satış sürecinizi hızlandırıyor ve portföyünüzün değerini ön plana çıkarıyoruz.', 1),
   (4, 4, 'Sadece Çanakkale merkeze mi hizmet veriyorsunuz, çevre ilçelerdeki projelere de geliyor musunuz?', 'Hizmet ağımız Çanakkale merkez ile sınırlı değildir. İl sınırı içerisindeki tüm çevre ilçelere (Biga, Çan, Gelibolu, Ayvacık, Bayramiç vb.) web tasarım, sosyal medya danışmanlığı ve özellikle sahada fiziki çalışma gerektiren drone ile gayrimenkul ve mekan çekimi hizmetlerimizi kesintisiz olarak ulaştırıyoruz.', 1),

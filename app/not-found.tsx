@@ -39,7 +39,7 @@ export default function NotFound() {
 
       <main
         id="main-content"
-        className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-[#050010] pt-28 text-white"
+        className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-[#050010] pt-[7.75rem] text-white sm:pt-[8.25rem]"
       >
         <div
           className="pointer-events-none absolute -right-24 top-1/4 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
@@ -92,7 +92,7 @@ export default function NotFound() {
             <Link href="/#projeler" className="transition-colors hover:text-primary">
               Projeler
             </Link>
-            <Link href="/#blog" className="transition-colors hover:text-primary">
+            <Link href="/blog" className="transition-colors hover:text-primary">
               Blog
             </Link>
             <Link href="/#sss" className="transition-colors hover:text-primary">

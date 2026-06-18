@@ -15,6 +15,7 @@ export function RevealOnScroll({ children, delayMs = 0, className = "" }: Reveal
 
   useEffect(() => {
     if (!ref.current) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -22,7 +23,7 @@ export function RevealOnScroll({ children, delayMs = 0, className = "" }: Reveal
           observer.disconnect();
         }
       },
-      { threshold: 0.14 },
+      { threshold: 0, rootMargin: "0px 0px -2% 0px" },
     );
 
     observer.observe(ref.current);

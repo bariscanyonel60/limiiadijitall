@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export function CTA() {
   return (
@@ -8,20 +9,19 @@ export function CTA() {
           id="cta-heading"
           className="text-balance text-3xl font-bold leading-tight md:text-4xl"
         >
-          Hemen Başlayalım / Markanızı Birlikte Zirveye Taşıyalım.
+          Çanakkale Sosyal Medya Yönetimi ile Hemen Başlayalım
         </h2>
         <p className="max-w-2xl text-base leading-8 text-white/70">
-          Çanakkale&apos;de sosyal medya, gayrimenkul pazarlama, drone çekimi ve
-          prodüksiyon ihtiyaçlarınız için markanıza özel ölçülebilir çözümler
-          üretelim.
+          Çanakkale sosyal medya, gayrimenkul pazarlama, drone çekimi ve prodüksiyon
+          ihtiyaçlarınız için markanıza özel ölçülebilir çözümler üretelim.
         </p>
-        <a
-          href="#iletisim"
+        <Link
+          href="/canakkale-sosyal-medya-yonetimi#iletisim"
           className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-soft-orange transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary"
         >
-          İletişime Geçin
+          Teklif Alın
           <ArrowRight size={18} />
-        </a>
+        </Link>
       </div>
     </section>
   );

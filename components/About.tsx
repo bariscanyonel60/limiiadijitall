@@ -3,11 +3,12 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { defaultSiteData } from "@/lib/content";
-import type { AboutItem, SectionContent } from "@/lib/types";
+import type { AboutItem, SectionContent, SiteSettings } from "@/lib/types";
 
 type AboutProps = {
   items?: AboutItem[];
   section?: SectionContent;
+  settings?: SiteSettings;
 };
 
 function useInView(threshold = 0.12, rootMargin = "0px 0px -6% 0px") {
@@ -38,6 +39,7 @@ function useInView(threshold = 0.12, rootMargin = "0px 0px -6% 0px") {
 export function About({
   items = defaultSiteData.aboutItems,
   section = defaultSiteData.sections.about,
+  settings = defaultSiteData.settings,
 }: AboutProps) {
   const visibleItems = items.filter((item) => item.isActive !== false);
   const [introRef, introVisible] = useInView(0.18);
@@ -47,7 +49,7 @@ export function About({
     <section
       id="hakkimizda"
       aria-labelledby="about-heading"
-      className="section-padding bg-white py-16 md:py-24"
+      className="section-padding bg-white py-14 md:py-24"
     >
       <div className="mx-auto grid max-w-7xl gap-8 md:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
         <div
@@ -68,6 +70,17 @@ export function About({
           </h2>
           <p className="mt-4 text-sm leading-7 text-white/75 md:mt-5 md:text-base md:leading-8">
             {section.description}
+          </p>
+          <p className="mt-4 text-xs leading-6 text-white/55 md:text-sm md:leading-7">
+            Prodüksiyon kredisi:{" "}
+            <a
+              href={settings.mediaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline decoration-primary/50 underline-offset-4 transition hover:text-white"
+            >
+              {settings.mediaLabel}
+            </a>
           </p>
           <a
             href="#iletisim"

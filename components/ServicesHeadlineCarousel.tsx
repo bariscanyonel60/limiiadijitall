@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useState } from "react";
 import type { CSSProperties } from "react";
 import type { ServiceHeadlineItem } from "@/lib/types";
@@ -65,10 +66,11 @@ export function ServicesHeadlineCarousel({ items }: ServicesHeadlineCarouselProp
                 >
                   {hasImage ? (
                     <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={item.imageUrl}
                         alt={item.title}
+                        fill
+                        sizes="320px"
                         className="services-3d-card-image"
                         draggable={false}
                       />

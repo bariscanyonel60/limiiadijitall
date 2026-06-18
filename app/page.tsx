@@ -4,7 +4,6 @@ import { CreativeShowcase } from "@/components/CreativeShowcase";
 import { CTA } from "@/components/CTA";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
-import { Gallery } from "@/components/Gallery";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { References } from "@/components/References";
@@ -17,8 +16,25 @@ import { StructuredData } from "@/components/StructuredData";
 import { TrustAndBrands } from "@/components/TrustAndBrands";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getSiteData } from "@/lib/site-data";
+import { siteUrl } from "@/lib/site-url";
+import type { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Çanakkale Sosyal Medya Yönetimi",
+  description:
+    "Çanakkale sosyal medya ve sosyal medya yönetimi hizmeti: Instagram, Reels, içerik planı ve Meta reklamları. Limia Dijital — yerel markalar için profesyonel ajans.",
+  alternates: {
+    canonical: siteUrl,
+  },
+  openGraph: {
+    title: "Çanakkale Sosyal Medya Yönetimi | Limia Dijital",
+    description:
+      "Çanakkale sosyal medya yönetimi ile markanızı Instagram'da büyütün. İçerik, Reels ve Meta reklam yönetimi.",
+    url: siteUrl,
+  },
+};
 
 export default async function Home() {
   const data = await getSiteData();
@@ -39,15 +55,20 @@ export default async function Home() {
         <RevealOnScroll delayMs={60}>
           <StickyTimeline />
         </RevealOnScroll>
-        <About items={data.aboutItems} section={data.sections.about} />
+        <About
+          items={data.aboutItems}
+          section={data.sections.about}
+          settings={data.settings}
+        />
         <RevealOnScroll delayMs={60}>
-          <Services items={data.services} headlineItems={data.serviceHeadlineItems} />
+          <Services
+            items={data.services}
+            headlineItems={data.serviceHeadlineItems}
+            settings={data.settings}
+          />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>
           <Projects items={data.projects} />
-        </RevealOnScroll>
-        <RevealOnScroll delayMs={60}>
-          <Gallery galleryItems={data.galleryItems} section={data.sections.gallery} />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>
           <References
@@ -58,7 +79,7 @@ export default async function Home() {
         </RevealOnScroll>
         <FAQ items={data.faqItems} section={data.sections.faq} />
         <RevealOnScroll delayMs={60}>
-          <Blog posts={data.blogPosts} />
+          <Blog />
         </RevealOnScroll>
         <CTA />
       </main>

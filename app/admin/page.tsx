@@ -517,11 +517,40 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
                   <input type="hidden" name="id" value={item.id} />
                   <Field label="Sıra" name="sortOrder" type="number" defaultValue={item.sortOrder} />
                   <div className="mt-3 grid gap-3">
+                    <Field label="Slug (URL)" name="slug" defaultValue={item.slug ?? ""} />
+                    {item.slug ? (
+                      <p className="text-xs text-limia-dark/60">
+                        Canlı önizleme:{" "}
+                        <a
+                          href={`/blog/${item.slug}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold text-primary underline"
+                        >
+                          /blog/{item.slug}
+                        </a>
+                      </p>
+                    ) : null}
                     <Field label="Kategori" name="tag" defaultValue={item.tag} />
                     <Field label="Başlık" name="title" defaultValue={item.title} />
                     <TextArea label="Özet" name="excerpt" defaultValue={item.excerpt} />
                     <Field label="Okuma Süresi" name="readTime" defaultValue={item.readTime} />
-                    <Field label="Yıl" name="date" defaultValue={item.date} />
+                    <Field label="Görünen Tarih" name="date" defaultValue={item.date} />
+                    <Field
+                      label="Yayın Tarihi (ISO)"
+                      name="publishedAt"
+                      type="date"
+                      defaultValue={item.publishedAt ?? ""}
+                    />
+                    <TextArea
+                      label="Anahtar Kelimeler (virgülle)"
+                      name="keywords"
+                      defaultValue={item.keywords ?? ""}
+                    />
+                    <p className="text-xs leading-6 text-limia-dark/55">
+                      Tam makale içeriği kod tabanında yönetilir; buradan başlık, özet, slug ve
+                      SEO alanları canlı sayfaya yansır.
+                    </p>
                     <ActiveField defaultChecked={item.isActive} />
                     <SaveButton />
                   </div>

@@ -399,13 +399,6 @@ a {
   }
 }
 
-@media (max-width: 768px) {
-  .services-3d-stage {
-    max-width: 30rem;
-    padding-inline: 2.75rem;
-  }
-}
-
 .services-image-stack {
   position: relative;
   height: 520px;
@@ -501,7 +494,7 @@ a {
   opacity: 1;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .services-image-stack {
     height: auto;
     width: 100%;
@@ -518,13 +511,18 @@ a {
     right: auto !important;
     bottom: auto !important;
     width: 100% !important;
-    height: 240px !important;
+    height: 220px !important;
     border: none;
   }
 
   .services-stack-description {
     max-height: 140px;
     opacity: 1;
+  }
+
+  .services-3d-stage {
+    max-width: 30rem;
+    padding-inline: 2.75rem;
   }
 }
 
@@ -798,7 +796,18 @@ a {
   }
 }
 
+@media (max-width: 1023px) {
+  .reveal-on-scroll,
+  .about-intro,
+  .about-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
   .about-intro,
   .about-card {
     opacity: 1;
@@ -969,27 +978,30 @@ a {
   }
 }
 
-/* 360° property tour (Photo Sphere Viewer) */
-.psv-container {
-  cursor: grab;
+/* Aevum Troia — scroll senkron bilgi kartları */
+.aevum-scroll-card {
+  opacity: 0.15;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
 }
 
-.psv-container:active {
-  cursor: grabbing;
+@supports (animation-timeline: view()) {
+  .aevum-scroll-card {
+    animation: aevum-card-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
 }
 
-.property-tour-root:fullscreen {
-  width: 100vw;
-  height: 100vh;
-  max-width: none;
-  max-height: none;
-  background: #050010;
-}
-
-.property-tour-root:-webkit-full-screen {
-  width: 100vw;
-  height: 100vh;
-  max-width: none;
-  max-height: none;
-  background: #050010;
+@keyframes aevum-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

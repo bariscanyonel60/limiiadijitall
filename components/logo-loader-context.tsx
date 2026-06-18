@@ -8,10 +8,9 @@ export type LogoLoaderContextValue = {
 
 export const LogoLoaderContext = createContext<LogoLoaderContextValue | null>(null);
 
+const noopNavTransition = () => {};
+
 export function useNavLogoLoader() {
   const context = useContext(LogoLoaderContext);
-  if (!context) {
-    throw new Error("useNavLogoLoader must be used within LogoLoaderProvider");
-  }
-  return context;
+  return context ?? { showNavTransition: noopNavTransition };
 }

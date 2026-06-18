@@ -108,21 +108,22 @@ function Slide({
       {isPageBackground && isActive && (
         <div className="hero-slide-bg">
           <Image
-            key={slide.image}
+            key={`${slide.id ?? slide.title}-bg`}
             src={slide.image}
-            alt={slide.alt || slide.title}
+            alt=""
             fill
             priority
             loading="eager"
             sizes="100vw"
             className="object-cover"
+            aria-hidden
           />
         </div>
       )}
 
       <div className="hero-slide-content">
         <Image
-          key={slide.image}
+          key={`${slide.id ?? slide.title}-content`}
           src={slide.image}
           alt={slide.alt || slide.title}
           fill

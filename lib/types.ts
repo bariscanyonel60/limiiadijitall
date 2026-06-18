@@ -101,11 +101,14 @@ export type GalleryItem = {
 export type BlogPost = {
   id?: number;
   sortOrder: number;
+  slug?: string;
   tag: string;
   title: string;
   excerpt: string;
   readTime: string;
   date: string;
+  publishedAt?: string;
+  keywords?: string;
   isActive?: boolean;
 };
 

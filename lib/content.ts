@@ -11,15 +11,15 @@ export const defaultSiteData: SiteData = {
     mediaUrl: "https://bariscanyonel.com",
   },
   hero: {
-    eyebrow: "Çanakkale Dijital Pazarlama Ajansı",
-    title: "Dijitalde Görünür Olun,",
-    highlight: "Değerinizi Yansıtın.",
+    eyebrow: "Limia Dijital · Çanakkale",
+    title: "Çanakkale Sosyal Medya Yönetimi",
+    highlight: "",
     description:
-      "Dijitalde görünür olun, değerinizi yansıtın. Limia Dijital; Çanakkale sosyal medya yönetimi, gayrimenkul pazarlama, video prodüksiyon ve yaratıcı içeriklerle markanızın her temas noktasında güçlü bir algı inşa eder.",
-    primaryButtonLabel: "Hizmetlerimiz",
-    primaryButtonHref: "#hizmetlerimiz",
-    secondaryButtonLabel: "Projeleri İncele",
-    secondaryButtonHref: "#projeler",
+      "Çanakkale sosyal medya ve Instagram yönetiminde markanıza özel içerik planı, Reels üretimi, Meta reklamları ve topluluk yönetimi. Yerel işletmeler, emlak ofisleri ve inşaat firmaları için ölçülebilir dijital büyüme.",
+    primaryButtonLabel: "Ücretsiz Teklif Al",
+    primaryButtonHref: "/canakkale-sosyal-medya-yonetimi#iletisim",
+    secondaryButtonLabel: "Hizmet Detayları",
+    secondaryButtonHref: "/canakkale-sosyal-medya-yonetimi",
     imageUrl:
       "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2400&q=85",
     imagePublicId: null,
@@ -412,9 +412,9 @@ export const defaultSiteData: SiteData = {
   sections: {
     faq: {
       eyebrow: "SSS",
-      heading: "Sıkça Sorulan Sorular",
+      heading: "Çanakkale Sosyal Medya Yönetimi SSS",
       description:
-        "Çanakkale ve çevre ilçelerde sosyal medya danışmanlığı, web tasarımı, gayrimenkul tanıtımı, drone çekimi ve yerel SEO hizmetlerimizle ilgili en çok merak edilen soruların yanıtlarını aşağıda bulabilirsiniz.",
+        "Çanakkale sosyal medya yönetimi, Instagram, web tasarımı, gayrimenkul tanıtımı ve drone çekimi hizmetlerimizle ilgili en çok merak edilen soruların yanıtlarını aşağıda bulabilirsiniz.",
     },
     references: {
       eyebrow: "Referanslar",
@@ -531,10 +531,9 @@ export const defaultSiteData: SiteData = {
     {
       id: 1,
       sortOrder: 1,
-      question:
-        "Çanakkale ve çevre ilçelerinde sosyal medya danışmanlığı hizmetiniz neleri kapsıyor?",
+      question: "Çanakkale sosyal medya yönetimi hizmetiniz neleri kapsıyor?",
       answer:
-        "Limia Dijital olarak Çanakkale merkez başta olmak üzere Biga, Çan, Gelibolu, Ezine gibi tüm çevre ilçelerdeki işletmeler için kapsamlı sosyal medya yönetimi sunuyoruz. Markanızın hedef kitlesine uygun stratejiler oluşturuyor, profesyonel içerik üretimi, düzenli paylaşım, topluluk yönetimi ve hedef kitle odaklı sponsorlu reklam (Meta Ads) kampanyaları ile dijital görünürlüğünüzü artırıyoruz.",
+        "Limia Dijital olarak Çanakkale sosyal medya ve sosyal medya yönetimi kapsamında Instagram, Facebook hesap yönetimi, içerik planı, Reels üretimi, topluluk yönetimi ve Meta reklam kampanyaları sunuyoruz. Çanakkale merkez başta olmak üzere Biga, Gelibolu, Ezine ve tüm çevre ilçelerde hizmet veriyoruz.",
       isActive: true,
     },
     {

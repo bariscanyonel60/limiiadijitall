@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-url";
 
 const siteName = "Limia Dijital";
-const defaultTitle = "Limia Dijital | Çanakkale Dijital Pazarlama Ajansı ve Prodüksiyon";
+const defaultTitle = "Çanakkale Sosyal Medya Yönetimi | Limia Dijital";
 const defaultDescription =
-  "Limia Dijital; Çanakkale sosyal medya yönetimi, gayrimenkul pazarlama, drone çekimi, video prodüksiyon ve web tasarımı ile markanızı dijitalde görünür kılar.";
+  "Çanakkale sosyal medya ve sosyal medya yönetimi: Instagram, Reels, Meta reklamları ve içerik üretimi. Limia Dijital ile yerel markanızı dijitalde büyütün.";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,8 +15,11 @@ export const siteMetadata: Metadata = {
   },
   description: defaultDescription,
   keywords: [
-    "Limia Dijital",
+    "Çanakkale sosyal medya",
     "Çanakkale Sosyal Medya Yönetimi",
+    "Çanakkale Instagram yönetimi",
+    "sosyal medya ajansı Çanakkale",
+    "Limia Dijital",
     "Çanakkale Dijital Pazarlama Ajansı",
     "Çanakkale Profesyonel Fotoğrafçı",
     "Çanakkale Video Çekimi",

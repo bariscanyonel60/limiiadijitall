@@ -8,9 +8,11 @@ import {
   UserRound,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { defaultSiteData } from "@/lib/content";
-import type { ServiceHeadlineItem, ServiceItem } from "@/lib/types";
+import type { ServiceHeadlineItem, ServiceItem, SiteSettings } from "@/lib/types";
 import { toServiceAnchor } from "@/lib/anchors";
+import { getServicePageHref } from "@/lib/service-pages";
 import { ServicesHeadlineSection } from "./ServicesHeadlineSection";
 
 const serviceIcons: Record<ServiceItem["iconKey"], LucideIcon> = {
@@ -25,11 +27,13 @@ const serviceIcons: Record<ServiceItem["iconKey"], LucideIcon> = {
 type ServicesProps = {
   items?: ServiceItem[];
   headlineItems?: ServiceHeadlineItem[];
+  settings?: SiteSettings;
 };
 
 export function Services({
   items = defaultSiteData.services,
   headlineItems = defaultSiteData.serviceHeadlineItems,
+  settings = defaultSiteData.settings,
 }: ServicesProps) {
   const featuredRows = [items.slice(0, 3), items.slice(3, 6)].filter((group) => group.length === 3);
 
@@ -37,7 +41,7 @@ export function Services({
     <section
       id="hizmetlerimiz"
       aria-labelledby="services-heading"
-      className="section-padding bg-limia-light py-24"
+      className="section-padding bg-limia-light py-16 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
@@ -49,16 +53,22 @@ export function Services({
               id="services-heading"
               className="mt-4 text-balance text-3xl font-bold leading-tight text-limia-dark md:text-5xl"
             >
-              Markanızı Dijitalde Güçlü, Etkili ve Profesyonel Anlatıyoruz.
+              Çanakkale Sosyal Medya Yönetimi ve Dijital Hizmetler
             </h2>
           </div>
           <div>
             <p className="text-base leading-8 text-limia-dark/70">
-              Çanakkale merkezli Limia Dijital olarak; özellikle gayrimenkul
-              tanıtımı, sosyal medya yönetimi, profesyonel çekim ve dijital
-              marka oluşturma alanlarında markalara uçtan uca çözümler
-              sunuyoruz. Her sektörün ihtiyacını analiz ediyor, markanıza özel
-              içerik, tasarım ve dijital iletişim stratejileri geliştiriyoruz.
+              Çanakkale merkezli Limia Dijital olarak{" "}
+              <Link
+                href="/canakkale-sosyal-medya-yonetimi"
+                className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition hover:text-limia-dark"
+              >
+                Çanakkale sosyal medya yönetimi
+              </Link>
+              , gayrimenkul tanıtımı, profesyonel çekim ve dijital marka oluşturma
+              alanlarında markalara uçtan uca çözümler sunuyoruz. Her sektörün
+              ihtiyacını analiz ediyor, markanıza özel içerik, tasarım ve dijital
+              iletişim stratejileri geliştiriyoruz.
             </p>
             <a
               href="#iletisim"
@@ -70,13 +80,18 @@ export function Services({
           </div>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:mt-14 md:gap-8 lg:grid-cols-2">
           {featuredRows.map((group, rowIndex) => (
-            <div key={`services-stack-row-${rowIndex}`} className="flex justify-center lg:justify-start">
+            <div
+              key={`services-stack-row-${rowIndex}`}
+              className={`flex justify-center lg:justify-start ${rowIndex > 0 ? "hidden lg:flex" : ""}`}
+            >
               <div className="services-image-stack bg-white">
                 {group.map(({ id, title, shortDescription, imageUrl, iconKey }, index) => {
                   const Icon = serviceIcons[iconKey] ?? Megaphone;
                   const serviceAnchor = `#${toServiceAnchor(title)}`;
+                  const serviceHref = getServicePageHref(title, serviceAnchor);
+                  const isPageLink = serviceHref.startsWith("/");
                   const cardClass =
                     index === 0
                       ? "services-stack-card services-stack-card-main"
@@ -98,14 +113,25 @@ export function Services({
                         </span>
                         <p className="services-stack-title">{title}</p>
                         <p className="services-stack-description">{shortDescription}</p>
-                        <a
-                          href={serviceAnchor}
-                          className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.16em] text-primary"
-                          aria-label={`${title} hizmet detayına git`}
-                        >
-                          Detay
-                          <ArrowRight size={14} />
-                        </a>
+                        {isPageLink ? (
+                          <Link
+                            href={serviceHref}
+                            className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.16em] text-primary"
+                            aria-label={`${title} hizmet detayına git`}
+                          >
+                            Detay
+                            <ArrowRight size={14} />
+                          </Link>
+                        ) : (
+                          <a
+                            href={serviceHref}
+                            className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.16em] text-primary"
+                            aria-label={`${title} hizmet detayına git`}
+                          >
+                            Detay
+                            <ArrowRight size={14} />
+                          </a>
+                        )}
                       </div>
                     </article>
                   );
@@ -133,7 +159,12 @@ export function Services({
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
-          {items.map(({ id, title, details }, index) => (
+          {items.map(({ id, title, details }, index) => {
+            const serviceAnchor = `#${toServiceAnchor(title)}`;
+            const serviceHref = getServicePageHref(title, serviceAnchor);
+            const isPageLink = serviceHref.startsWith("/");
+
+            return (
             <article
               key={`${id ?? title}-details`}
               id={toServiceAnchor(title)}
@@ -143,7 +174,13 @@ export function Services({
                 0{index + 1}
               </span>
               <h3 className="mt-3 text-2xl font-bold text-limia-dark">
-                {title}
+                {isPageLink ? (
+                  <Link href={serviceHref} className="transition hover:text-primary">
+                    {title}
+                  </Link>
+                ) : (
+                  title
+                )}
               </h3>
               <div className="mt-4 grid gap-4">
                 {details.map((detail) => (
@@ -154,9 +191,23 @@ export function Services({
                     {detail}
                   </p>
                 ))}
+                {title === "Tanıtım Film Çekimleri ve Kurgusu" ? (
+                  <p className="text-sm leading-7 text-limia-dark/70">
+                    Sahada prodüksiyon kredisi:{" "}
+                    <a
+                      href={settings.mediaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition hover:text-limia-dark"
+                    >
+                      {settings.mediaLabel}
+                    </a>
+                  </p>
+                ) : null}
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

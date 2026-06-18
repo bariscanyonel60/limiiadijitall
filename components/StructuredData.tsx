@@ -1,4 +1,5 @@
 import { defaultSiteData } from "@/lib/content";
+import { socialMediaLandingPath } from "@/lib/social-media-landing";
 import { siteUrl } from "@/lib/site-url";
 import type { FaqItem, SiteSettings } from "@/lib/types";
 
@@ -55,8 +56,9 @@ export function StructuredData({
       addressCountry: "TR",
     },
     description:
-      "Limia Dijital; Çanakkale sosyal medya yönetimi, dijital pazarlama, drone çekimi, video prodüksiyon ve gayrimenkul tanıtım hizmetleri sunar.",
+      "Limia Dijital; Çanakkale sosyal medya, Çanakkale sosyal medya yönetimi, dijital pazarlama, drone çekimi, video prodüksiyon ve gayrimenkul tanıtım hizmetleri sunar.",
     knowsAbout: [
+      "Çanakkale sosyal medya",
       "Çanakkale Sosyal Medya Yönetimi",
       "Çanakkale Dijital Pazarlama Ajansı",
       "Çanakkale Profesyonel Fotoğrafçı",
@@ -68,6 +70,22 @@ export function StructuredData({
       "Web Sitesi Tasarımı",
     ],
     sameAs: [settings.instagramUrl],
+  };
+
+  const socialMediaServiceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteUrl}${socialMediaLandingPath}#service`,
+    name: "Çanakkale Sosyal Medya Yönetimi",
+    serviceType: "Sosyal Medya Yönetimi",
+    url: `${siteUrl}${socialMediaLandingPath}`,
+    provider: {
+      "@id": `${siteUrl}/#localbusiness`,
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Çanakkale",
+    },
   };
 
   const faqSchema = {
@@ -87,6 +105,7 @@ export function StructuredData({
     organizationSchema,
     websiteSchema,
     localBusinessSchema,
+    socialMediaServiceSchema,
     faqSchema,
   ];
 

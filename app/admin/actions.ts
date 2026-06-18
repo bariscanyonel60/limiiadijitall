@@ -4,7 +4,8 @@ import { readFile } from "fs/promises";
 import path from "path";
 import type { RowDataPacket } from "mysql2";
 import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { SITE_DATA_CACHE_TAG } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import {
@@ -91,7 +92,10 @@ async function runAdminMutation(section: string, mutation: () => Promise<void>) 
 }
 
 function finishAdmin(section: string) {
-  revalidatePath("/");
+  revalidateTag(SITE_DATA_CACHE_TAG, "max");
+  revalidatePath("/", "layout");
+  revalidatePath("/galeri");
+  revalidatePath("/blog", "layout");
   revalidatePath("/admin");
   redirect(`/admin?saved=${encodeURIComponent(section)}#${section}`);
 }
@@ -387,21 +391,32 @@ export async function deleteProjectAction(formData: FormData) {
 
 export async function updateBlogPostAction(formData: FormData) {
   await requireAdmin();
+  const slug = getString(formData, "slug").trim() || null;
+  const publishedAt = getString(formData, "publishedAt").trim() || null;
+  const keywords = getString(formData, "keywords").trim() || null;
+
   await executeQuery(
     `UPDATE blog_posts
-     SET sort_order = ?, tag = ?, title = ?, excerpt = ?, read_time = ?, published_year = ?, is_active = ?
+     SET sort_order = ?, slug = ?, tag = ?, title = ?, excerpt = ?, read_time = ?, published_year = ?, published_at = ?, keywords = ?, is_active = ?
      WHERE id = ?`,
     [
       getNumber(formData, "sortOrder"),
+      slug,
       getString(formData, "tag"),
       getString(formData, "title"),
       getString(formData, "excerpt"),
       getString(formData, "readTime"),
       getString(formData, "date"),
+      publishedAt,
+      keywords,
       getActive(formData),
       getNumber(formData, "id"),
     ],
   );
+
+  if (slug) {
+    revalidatePath(`/blog/${slug}`);
+  }
   finishAdmin("blog");
 }
 

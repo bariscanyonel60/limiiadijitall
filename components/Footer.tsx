@@ -1,6 +1,6 @@
 import { defaultSiteData } from "@/lib/content";
 import { toServiceAnchor } from "@/lib/anchors";
-import { navLinks } from "@/lib/navigation";
+import { footerQuickLinks } from "@/lib/navigation";
 import type { ServiceItem, SiteSettings } from "@/lib/types";
 import { Logo } from "./Logo";
 
@@ -93,7 +93,7 @@ export function Footer({
         </h2>
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Logo inverted priority />
+            <Logo inverted priority size="footer" />
             <p className="mt-6 max-w-xs text-sm leading-7 text-white/60">
               Çanakkale&apos;de dijital medya, yaratıcı prodüksiyon ve stratejik
               içerik üretimiyle markanızın değerini görünür kılıyoruz.
@@ -106,7 +106,7 @@ export function Footer({
           <div>
             <p className="text-lg font-bold">Hızlı Linkler</p>
             <ul className="mt-6 grid gap-3">
-              {navLinks.map((link) => (
+              {footerQuickLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -125,7 +125,7 @@ export function Footer({
               {services.map((service) => (
                 <li key={service.id ?? service.title}>
                   <a
-                    href={`#${toServiceAnchor(service.title)}`}
+                    href={`/#${toServiceAnchor(service.title)}`}
                     className="text-sm text-white/60 transition-all duration-300 hover:text-primary"
                     aria-label={`${service.title} hizmeti`}
                   >

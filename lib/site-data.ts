@@ -1,6 +1,8 @@
 import type { RowDataPacket } from "mysql2";
+import { unstable_cache } from "next/cache";
 import { defaultSiteData } from "./content";
 import { ensureHeroSlides, ensureServiceHeadlineTable, selectRows } from "./db";
+import { PUBLIC_PAGE_REVALIDATE, SITE_DATA_CACHE_TAG } from "./revalidate";
 import type {
   AboutItem,
   BlogPost,
@@ -124,11 +126,14 @@ type GalleryRow = RowDataPacket & {
 type BlogRow = RowDataPacket & {
   id: number;
   sort_order: number;
+  slug: string | null;
   tag: string;
   title: string;
   excerpt: string;
   read_time: string;
   published_year: string;
+  published_at: string | null;
+  keywords: string | null;
   is_active: number;
 };
 
@@ -250,7 +255,7 @@ function mapSections(rows: SectionRow[]): SiteSections {
   return sections;
 }
 
-export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteData> {
+async function loadSiteData(options: SiteDataOptions = {}): Promise<SiteData> {
   try {
     await ensureServiceHeadlineTable();
     await ensureHeroSlides();
@@ -421,11 +426,14 @@ export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteDa
       blogPosts: blogRows.map<BlogPost>((row) => ({
         id: row.id,
         sortOrder: row.sort_order,
+        slug: row.slug ?? undefined,
         tag: row.tag,
         title: row.title,
         excerpt: row.excerpt,
         readTime: row.read_time,
         date: row.published_year,
+        publishedAt: row.published_at ?? undefined,
+        keywords: row.keywords ?? undefined,
         isActive: toBoolean(row.is_active),
       })),
     };
@@ -436,4 +444,19 @@ export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteDa
 
     return defaultSiteData;
   }
+}
+
+export async function getSiteData(options: SiteDataOptions = {}): Promise<SiteData> {
+  if (options.includeInactive || options.throwOnError) {
+    return loadSiteData(options);
+  }
+
+  return unstable_cache(
+    () => loadSiteData(options),
+    [SITE_DATA_CACHE_TAG],
+    {
+      revalidate: PUBLIC_PAGE_REVALIDATE,
+      tags: [SITE_DATA_CACHE_TAG],
+    },
+  )();
 }

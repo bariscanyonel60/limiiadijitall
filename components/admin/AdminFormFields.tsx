@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
+import { isRemoteImageUrl } from "@/lib/image";
 
 export const inputClass =
   "rounded-2xl border border-limia-dark/10 bg-white px-4 py-3 text-sm outline-none transition-all duration-300 focus:border-primary";
@@ -125,8 +127,16 @@ export function ImageUploadFields({
       <input type="hidden" name="currentImagePublicId" value={imagePublicId ?? ""} />
       <div className="overflow-hidden rounded-2xl border border-limia-dark/10 bg-limia-light">
         {imageUrl.trim() ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={imageUrl} alt="" className={previewClassName} />
+          <div className="relative h-48 w-full">
+            <Image
+              src={imageUrl}
+              alt=""
+              fill
+              sizes="800px"
+              className="object-cover"
+              unoptimized={!imageUrl.startsWith("/") && !isRemoteImageUrl(imageUrl)}
+            />
+          </div>
         ) : (
           <div className={`flex items-center justify-center bg-limia-light text-sm text-limia-dark/45 ${previewClassName}`}>
             Görsel yok
