@@ -207,12 +207,6 @@ function mapSettings(rows: SettingRow[]): SiteSettings {
     if (row.setting_key === "email") settings.email = row.setting_value;
     if (row.setting_key === "instagram_url") settings.instagramUrl = row.setting_value;
     if (row.setting_key === "location") settings.location = row.setting_value;
-    if (row.setting_key === "developer_label" || row.setting_key === "media_label") {
-      settings.developerLabel = row.setting_value;
-    }
-    if (row.setting_key === "developer_url" || row.setting_key === "media_url") {
-      settings.developerUrl = row.setting_value;
-    }
   }
 
   return settings;

@@ -174,8 +174,6 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
               <Field label="E-posta" name="email" defaultValue={data.settings.email} />
               <Field label="Instagram URL" name="instagramUrl" defaultValue={data.settings.instagramUrl} />
               <Field label="Konum" name="location" defaultValue={data.settings.location} />
-              <Field label="Geliştirici Etiketi" name="developerLabel" defaultValue={data.settings.developerLabel} />
-              <Field label="Geliştirici URL" name="developerUrl" defaultValue={data.settings.developerUrl} />
               <div className="md:col-span-2">
                 <SaveButton />
               </div>

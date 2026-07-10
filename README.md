@@ -136,10 +136,6 @@ public/fonts/Gilroy-Bold.woff2
 | Instagram | [@limiadijital](https://www.instagram.com/limiadijital) |
 | Konum | Çanakkale, Türkiye |
 
-## Geliştirici
-
-**GitHub:** [bariscanyonel60](https://github.com/bariscanyonel60)
-
 ---
 
 © Limia Dijital — Tüm hakları saklıdır.

@@ -4,8 +4,6 @@ export type SiteSettings = {
   email: string;
   instagramUrl: string;
   location: string;
-  developerLabel: string;
-  developerUrl: string;
 };
 
 export type HeroContent = {
