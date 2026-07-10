@@ -7,8 +7,8 @@ export const defaultSiteData: SiteData = {
     email: "destek@limiadijital.com",
     instagramUrl: "https://www.instagram.com/limiadijital?igsh=eXhqcWJ5cnJhaTFy",
     location: "Türkiye / Çanakkale",
-    mediaLabel: "BARIŞ CAN YÖNEL",
-    mediaUrl: "https://bariscanyonel.com",
+    developerLabel: "bariscanyonel60",
+    developerUrl: "https://github.com/bariscanyonel60",
   },
   hero: {
     eyebrow: "Limia Dijital · Çanakkale",

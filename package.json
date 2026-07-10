@@ -2,6 +2,10 @@
   "name": "limia-dijital-landing",
   "version": "0.1.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bariscanyonel60/limiiadijitall.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

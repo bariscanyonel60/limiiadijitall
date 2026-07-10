@@ -228,12 +228,12 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
 
             <div className="relative z-30 ml-auto flex shrink-0 items-center justify-end gap-2 lg:ml-0 lg:w-[13.5rem] xl:w-[15.5rem]">
                 <a
-                  href={settings.mediaUrl}
+                  href={settings.developerUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="hidden rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-slate-900"
+                  className="hidden rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-slate-900 lg:inline-flex"
                 >
-                  {settings.mediaLabel}
+                  {settings.developerLabel}
                 </a>
                 <button
                   type="button"
@@ -309,13 +309,13 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                 Ücretsiz Teklif
               </button>
               <a
-                href={settings.mediaUrl}
+                href={settings.developerUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setIsOpen(false)}
                 className="rounded-2xl border border-white/35 bg-white/10 px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-slate-900"
               >
-                {settings.mediaLabel}
+                {settings.developerLabel}
               </a>
             </nav>
           </div>

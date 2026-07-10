@@ -138,7 +138,7 @@ public/fonts/Gilroy-Bold.woff2
 
 ## Geliştirici
 
-**Media:** [BARIŞ CAN YÖNEL](https://bariscanyonel.com)
+**GitHub:** [bariscanyonel60](https://github.com/bariscanyonel60)
 
 ---
 

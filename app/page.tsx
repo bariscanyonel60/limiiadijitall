@@ -58,13 +58,11 @@ export default async function Home() {
         <About
           items={data.aboutItems}
           section={data.sections.about}
-          settings={data.settings}
         />
         <RevealOnScroll delayMs={60}>
           <Services
             items={data.services}
             headlineItems={data.serviceHeadlineItems}
-            settings={data.settings}
           />
         </RevealOnScroll>
         <RevealOnScroll delayMs={60}>

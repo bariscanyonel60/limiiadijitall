@@ -683,13 +683,7 @@ const supportingArticles: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "Çanakkale'de uyguladığımız prodüksiyon standardı; ışık, kadraj ve kurgu disiplinini sahada bir arada tutar — bu çizgi, prodüksiyon ortağımız ",
-        link: {
-          href: "https://bariscanyonel.com",
-          label: "Barış Can Yönel",
-        },
-        suffix:
-          " portföyündeki villa, kurumsal ve gayrimenkul işleriyle de aynı profesyonel anlatım dilini paylaşır.",
+        text: "Çanakkale'de uyguladığımız prodüksiyon standardı; ışık, kadraj ve kurgu disiplinini sahada bir arada tutar. Villa, kurumsal ve gayrimenkul projelerinde aynı profesyonel anlatım dilini koruyarak teslim ediyoruz.",
       },
       {
         type: "callout",

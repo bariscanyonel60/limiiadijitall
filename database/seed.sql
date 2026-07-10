@@ -4,8 +4,8 @@ INSERT INTO site_settings (setting_key, setting_value) VALUES
   ('email', 'destek@limiadijital.com'),
   ('instagram_url', 'https://www.instagram.com/limiadijital?igsh=eXhqcWJ5cnJhaTFy'),
   ('location', 'Türkiye / Çanakkale'),
-  ('media_label', 'BARIŞ CAN YÖNEL'),
-  ('media_url', 'https://bariscanyonel.com')
+  ('developer_label', 'bariscanyonel60'),
+  ('developer_url', 'https://github.com/bariscanyonel60')
 ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value);
 
 INSERT INTO hero_content (

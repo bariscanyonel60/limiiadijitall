@@ -154,8 +154,8 @@ export async function updateSettingsAction(formData: FormData) {
     ["email", getString(formData, "email")],
     ["instagram_url", getString(formData, "instagramUrl")],
     ["location", getString(formData, "location")],
-    ["media_label", getString(formData, "mediaLabel")],
-    ["media_url", getString(formData, "mediaUrl")],
+    ["developer_label", getString(formData, "developerLabel")],
+    ["developer_url", getString(formData, "developerUrl")],
   ];
 
   for (const [key, value] of settings) {

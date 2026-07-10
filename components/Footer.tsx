@@ -200,14 +200,14 @@ export function Footer({
         </div>
 
         <div className="mt-8 rounded-2xl border border-primary/40 bg-primary px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-white shadow-soft-orange">
-          Media:{" "}
+          Geliştirici:{" "}
           <a
-            href={settings.mediaUrl}
+            href={settings.developerUrl}
             target="_blank"
             rel="noreferrer"
             className="underline decoration-white/60 underline-offset-4 transition-all duration-300 hover:text-limia-dark hover:decoration-limia-dark"
           >
-            {settings.mediaLabel}
+            {settings.developerLabel}
           </a>
         </div>
       </div>

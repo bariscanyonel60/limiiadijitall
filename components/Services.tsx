@@ -10,7 +10,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { defaultSiteData } from "@/lib/content";
-import type { ServiceHeadlineItem, ServiceItem, SiteSettings } from "@/lib/types";
+import type { ServiceHeadlineItem, ServiceItem } from "@/lib/types";
 import { toServiceAnchor } from "@/lib/anchors";
 import { getServicePageHref } from "@/lib/service-pages";
 import { ServicesHeadlineSection } from "./ServicesHeadlineSection";
@@ -27,13 +27,11 @@ const serviceIcons: Record<ServiceItem["iconKey"], LucideIcon> = {
 type ServicesProps = {
   items?: ServiceItem[];
   headlineItems?: ServiceHeadlineItem[];
-  settings?: SiteSettings;
 };
 
 export function Services({
   items = defaultSiteData.services,
   headlineItems = defaultSiteData.serviceHeadlineItems,
-  settings = defaultSiteData.settings,
 }: ServicesProps) {
   const featuredRows = [items.slice(0, 3), items.slice(3, 6)].filter((group) => group.length === 3);
 
@@ -191,19 +189,6 @@ export function Services({
                     {detail}
                   </p>
                 ))}
-                {title === "Tanıtım Film Çekimleri ve Kurgusu" ? (
-                  <p className="text-sm leading-7 text-limia-dark/70">
-                    Sahada prodüksiyon kredisi:{" "}
-                    <a
-                      href={settings.mediaUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition hover:text-limia-dark"
-                    >
-                      {settings.mediaLabel}
-                    </a>
-                  </p>
-                ) : null}
               </div>
             </article>
             );
