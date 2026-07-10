@@ -2,7 +2,7 @@
 
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { defaultSiteData } from "@/lib/content";
 import type { SiteSettings } from "@/lib/types";
 import {
@@ -62,6 +62,10 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
     setIsContactOpen(true);
     setIsOpen(false);
   };
+
+  const closeContactForm = useCallback(() => {
+    setIsContactOpen(false);
+  }, []);
 
   useEffect(() => {
     if (pathnameRef.current !== "/") return;
@@ -170,7 +174,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
               aria-label="Ana menü"
             >
               {navLinks.map((link, index) => (
-                <span key={link.href} className="contents">
+                <Fragment key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => handleNavClick(link.href)}
@@ -222,7 +226,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                       ) : null}
                     </div>
                   ) : null}
-                </span>
+                </Fragment>
               ))}
             </nav>
 
@@ -244,7 +248,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
           >
             <nav className="grid gap-2" aria-label="Mobil menü">
               {navLinks.map((link, index) => (
-                <div key={link.href} className="contents">
+                <Fragment key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => handleNavClick(link.href)}
@@ -291,7 +295,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
                       ) : null}
                     </div>
                   ) : null}
-                </div>
+                </Fragment>
               ))}
               <button
                 type="button"
@@ -307,7 +311,7 @@ export function Header({ settings = defaultSiteData.settings }: HeaderProps) {
 
       <ContactFormModal
         isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
+        onClose={closeContactForm}
         whatsappUrl={settings.whatsappUrl}
         email={settings.email}
       />

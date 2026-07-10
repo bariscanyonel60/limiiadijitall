@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 
 type ContactFormModalProps = {
   isOpen: boolean;
@@ -36,6 +37,7 @@ export function ContactFormModal({
   const [form, setForm] = useState<FormState>(initialFormState);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
 
   const resetForm = useCallback(() => {
     setIsSent(false);
@@ -47,6 +49,10 @@ export function ContactFormModal({
     resetForm();
     onClose();
   }, [onClose, resetForm]);
+
+  useEffect(() => {
+    setPortalRoot(document.body);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -66,7 +72,7 @@ export function ContactFormModal({
     };
   }, [isOpen, handleClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !portalRoot) return null;
 
   const updateField = (field: keyof FormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -109,7 +115,7 @@ export function ContactFormModal({
     }, 900);
   };
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
       role="presentation"
@@ -237,6 +243,7 @@ export function ContactFormModal({
           </form>
         </div>
       </div>
-    </div>
+    </div>,
+    portalRoot,
   );
 }

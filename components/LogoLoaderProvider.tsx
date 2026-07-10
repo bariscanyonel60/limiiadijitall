@@ -14,14 +14,21 @@ import { LogoLoaderContext } from "./logo-loader-context";
 
 export { useNavLogoLoader } from "./logo-loader-context";
 
-const INITIAL_SPLASH_MS = 400;
+/** Logo en az bu kadar görünür (marka flaşı) */
+const MIN_INITIAL_SPLASH_MS = 160;
+/** İlk açılışta logo en fazla bu kadar bekler — tüm sayfa yüklenmesini beklemez */
+const MAX_INITIAL_SPLASH_MS = 420;
+/** Gizlenme animasyonu */
+const HIDE_TRANSITION_MS = 180;
 /** Navigasyon overlay — tıklamadan itibaren en fazla bu kadar görünür */
-const NAV_OVERLAY_MS = 1000;
+const NAV_OVERLAY_MS = 650;
+const PORTAL_ROOT_ID = "limia-logo-loader-root";
+const SPLASH_SEEN_KEY = "limia-initial-splash-seen";
 
 function NavLogoOverlay({ visible }: { visible: boolean }) {
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-120 flex items-center justify-center bg-slate-900/25 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-200 ${
+      className={`pointer-events-none fixed inset-0 z-120 flex items-center justify-center bg-slate-900/20 backdrop-blur-md backdrop-saturate-150 transition-opacity duration-150 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
       aria-hidden={!visible}
@@ -32,6 +39,7 @@ function NavLogoOverlay({ visible }: { visible: boolean }) {
         alt=""
         aria-hidden
         decoding="async"
+        fetchPriority="high"
         className="max-h-[42vh] w-auto max-w-[min(88vw,720px)] object-contain drop-shadow-[0_18px_48px_rgba(15,23,42,0.28)] sm:max-h-[46vh] sm:max-w-[min(76vw,720px)] md:max-w-[min(64vw,720px)] lg:max-w-[min(52vw,720px)] xl:max-w-[min(46vw,720px)]"
       />
     </div>
@@ -41,8 +49,9 @@ function NavLogoOverlay({ visible }: { visible: boolean }) {
 export function LogoLoaderProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
-  const [isClient, setIsClient] = useState(false);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const hideTimerRef = useRef<number | null>(null);
+  const maxSplashTimerRef = useRef<number | null>(null);
   const hasHandledInitialLoadRef = useRef(false);
   const previousPathnameRef = useRef(pathname);
   const overlayStartedAtRef = useRef<number | null>(null);
@@ -57,16 +66,28 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const clearMaxSplashTimer = useCallback(() => {
+    if (maxSplashTimerRef.current !== null) {
+      window.clearTimeout(maxSplashTimerRef.current);
+      maxSplashTimerRef.current = null;
+    }
+  }, []);
+
+  const hideOverlay = useCallback(() => {
+    clearHideTimer();
+    clearMaxSplashTimer();
+    setIsVisible(false);
+    overlayStartedAtRef.current = null;
+  }, [clearHideTimer, clearMaxSplashTimer]);
+
   const scheduleHide = useCallback(
-    (delay = INITIAL_SPLASH_MS) => {
+    (delay = HIDE_TRANSITION_MS) => {
       clearHideTimer();
       hideTimerRef.current = window.setTimeout(() => {
-        setIsVisible(false);
-        hideTimerRef.current = null;
-        overlayStartedAtRef.current = null;
+        hideOverlay();
       }, delay);
     },
-    [clearHideTimer],
+    [clearHideTimer, hideOverlay],
   );
 
   const scheduleHideForOverlay = useCallback(() => {
@@ -74,7 +95,7 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
     if (!startedAt) return;
 
     const remaining = Math.max(0, NAV_OVERLAY_MS - (Date.now() - startedAt));
-    scheduleHide(remaining > 0 ? remaining : 120);
+    scheduleHide(remaining > 0 ? remaining : 100);
   }, [scheduleHide]);
 
   const showNavTransition = useCallback(() => {
@@ -85,11 +106,15 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
 
   const scheduleHideRef = useRef(scheduleHide);
   const scheduleHideForOverlayRef = useRef(scheduleHideForOverlay);
+  const hideOverlayRef = useRef(hideOverlay);
   const clearHideTimerRef = useRef(clearHideTimer);
+  const clearMaxSplashTimerRef = useRef(clearMaxSplashTimer);
 
   scheduleHideRef.current = scheduleHide;
   scheduleHideForOverlayRef.current = scheduleHideForOverlay;
+  hideOverlayRef.current = hideOverlay;
   clearHideTimerRef.current = clearHideTimer;
+  clearMaxSplashTimerRef.current = clearMaxSplashTimer;
 
   const contextValue = useMemo(
     () => ({ showNavTransition }),
@@ -97,27 +122,55 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    setIsClient(true);
+    let root = document.getElementById(PORTAL_ROOT_ID);
+    if (!root) {
+      root = document.createElement("div");
+      root.id = PORTAL_ROOT_ID;
+      document.body.appendChild(root);
+    }
+
+    setPortalRoot(root);
   }, []);
 
   useEffect(() => {
-    if (!isClient || hasHandledInitialLoadRef.current) return;
+    if (!portalRoot || hasHandledInitialLoadRef.current) return;
 
     hasHandledInitialLoadRef.current = true;
+
+    const hasSeenSplash = sessionStorage.getItem(SPLASH_SEEN_KEY) === "1";
+    if (hasSeenSplash) {
+      return;
+    }
+
+    sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
+    const splashStartedAt = Date.now();
     setIsVisible(true);
 
-    const hideWhenReady = () => scheduleHideRef.current(INITIAL_SPLASH_MS);
+    const hideInitialSplash = () => {
+      const elapsed = Date.now() - splashStartedAt;
+      const remaining = Math.max(0, MIN_INITIAL_SPLASH_MS - elapsed);
+      scheduleHideRef.current(remaining + HIDE_TRANSITION_MS);
+    };
 
-    if (document.readyState === "complete") {
-      hideWhenReady();
+    maxSplashTimerRef.current = window.setTimeout(() => {
+      hideOverlayRef.current();
+    }, MAX_INITIAL_SPLASH_MS);
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", hideInitialSplash, { once: true });
     } else {
-      window.addEventListener("load", hideWhenReady, { once: true });
-      return () => window.removeEventListener("load", hideWhenReady);
+      hideInitialSplash();
     }
-  }, [isClient]);
+
+    return () => {
+      document.removeEventListener("DOMContentLoaded", hideInitialSplash);
+      clearMaxSplashTimerRef.current();
+      clearHideTimerRef.current();
+    };
+  }, [portalRoot]);
 
   useEffect(() => {
-    if (!isClient) return;
+    if (!portalRoot) return;
 
     const currentPathname = pathnameRef.current;
     if (previousPathnameRef.current === currentPathname) return;
@@ -129,21 +182,25 @@ export function LogoLoaderProvider({ children }: { children: ReactNode }) {
     if (!startedAt) return;
 
     if (Date.now() - startedAt >= NAV_OVERLAY_MS) {
-      setIsVisible(false);
-      clearHideTimerRef.current();
-      overlayStartedAtRef.current = null;
+      hideOverlayRef.current();
       return;
     }
 
     setIsVisible(true);
     scheduleHideForOverlayRef.current();
-  }, [isClient, pathname]);
+  }, [portalRoot, pathname]);
 
-  useEffect(() => () => clearHideTimerRef.current(), []);
+  useEffect(
+    () => () => {
+      clearHideTimerRef.current();
+      clearMaxSplashTimerRef.current();
+    },
+    [],
+  );
 
   const overlay =
-    isClient && typeof document !== "undefined"
-      ? createPortal(<NavLogoOverlay visible={isVisible} />, document.body)
+    portalRoot && isVisible
+      ? createPortal(<NavLogoOverlay visible={isVisible} />, portalRoot)
       : null;
 
   return (

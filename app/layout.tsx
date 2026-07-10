@@ -13,6 +13,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        <link rel="preload" href="/renkliseffaf.png" as="image" type="image/png" />
+      </head>
       <body suppressHydrationWarning>
         <LogoLoaderProvider>{children}</LogoLoaderProvider>
         <SpeedInsightsClient />
